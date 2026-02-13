@@ -1,0 +1,5 @@
+# field=proc.aname[1]
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=48 op=startswith val_norm=google_accounts falco_rule=Read sensitive file untrusted
+20063, /^google_accounts/s

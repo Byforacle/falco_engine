@@ -1,0 +1,5 @@
+# field=fd.filename
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=200 op=in val_norm=access_logauth.logcrondpkg.logkern.loglast.logmysql.logmysqld.logsecuresysloguser.logyum.log falco_rule=Clear Log Activities
+20044, /^(?:access_log|auth\.log|cron|dpkg\.log|kern\.log|last\.log|mysql\.log|mysqld\.log|secure|syslog|user\.log|yum\.log)$/s

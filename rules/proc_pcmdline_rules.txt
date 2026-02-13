@@ -1,0 +1,31 @@
+# field=proc.pcmdline
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=59 op=startswith val_norm=perl /opt/psa/admin/bin/plesk_agent_manager falco_rule=Read sensitive file untrusted
+20144, /^perl\ \/opt\/psa\/admin\/bin\/plesk_agent_manager/s
+# predicate_id=78 op=contains val_norm=org.apache.zookeeper.server falco_rule=Run shell untrusted
+20145, /org\.apache\.zookeeper\.server/s
+# predicate_id=80 op=contains val_norm=kafka.Kafka falco_rule=Run shell untrusted
+20146, /kafka\.Kafka/s
+# predicate_id=82 op=contains val_norm=org.elasticsearch.bootstrap.Elasticsearch falco_rule=Run shell untrusted
+20147, /org\.elasticsearch\.bootstrap\.Elasticsearch/s
+# predicate_id=84 op=contains val_norm=activemq.jar falco_rule=Run shell untrusted
+20148, /activemq\.jar/s
+# predicate_id=86 op=contains val_norm=-Dcassandra.config.loader falco_rule=Run shell untrusted
+20149, /\-Dcassandra\.config\.loader/s
+# predicate_id=87 op=contains val_norm=org.apache.cassandra.service.CassandraDaemon falco_rule=Run shell untrusted
+20150, /org\.apache\.cassandra\.service\.CassandraDaemon/s
+# predicate_id=89 op=contains val_norm=org.jboss falco_rule=Run shell untrusted
+20151, /org\.jboss/s
+# predicate_id=91 op=contains val_norm=com.sun.enterprise.glassfish falco_rule=Run shell untrusted
+20152, /com\.sun\.enterprise\.glassfish/s
+# predicate_id=93 op=contains val_norm=org.apache.hadoop falco_rule=Run shell untrusted
+20153, /org\.apache\.hadoop/s
+# predicate_id=95 op=contains val_norm=com.datastax falco_rule=Run shell untrusted
+20154, /com\.datastax/s
+# predicate_id=98 op=contains val_norm=org.apache.catalina.startup.Bootstrap falco_rule=Run shell untrusted
+20155, /org\.apache\.catalina\.startup\.Bootstrap/s
+# predicate_id=122 op=startswith val_norm=python3 /marathon-lb/marathon_lb.py falco_rule=Run shell untrusted
+20156, /^python3\ \/marathon\-lb\/marathon_lb\.py/s
+# predicate_id=139 op=contains val_norm= -jar -Dappdynamics falco_rule=Run shell untrusted
+20157, /\ \-jar\ \-Dappdynamics/s

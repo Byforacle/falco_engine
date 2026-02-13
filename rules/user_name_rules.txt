@@ -1,0 +1,5 @@
+# field=user.name
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=143 op=in val_norm=bindaemongameslpmailnobodysshdsyncuucpwww-data falco_rule=System user interactive
+20178, /^(?:bin|daemon|games|lp|mail|nobody|sshd|sync|uucp|www\-data)$/s

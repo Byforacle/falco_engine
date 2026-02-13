@@ -1,0 +1,37 @@
+# field=proc.name
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=23 op=in val_norm=apacheapache2containerd-shimdockerdocker-composedocker-currentdocker-entrypoidocker-runc-curdockerddockerd-currentexehttpdhttpd-foregrounlighttpdmysqldnginxpausepostgresrunc:[1:CHILD]sqlplussshd falco_rule=Read sensitive file trusted after startup
+20127, /^(?:apache|apache2|containerd\-shim|docker|docker\-compose|docker\-current|docker\-entrypoi|docker\-runc\-cur|dockerd|dockerd\-current|exe|httpd|httpd\-foregroun|lighttpd|mysqld|nginx|pause|postgres|runc:\[1:CHILD\]|sqlplus|sshd)$/s
+# predicate_id=33 op=in val_norm=<NA>N/A falco_rule=Read sensitive file untrusted
+20128, /^(?:<NA>|N\/A)$/s
+# predicate_id=34 op=in val_norm=/usr/sbin/spamd10_etc_sudoers.10_passwd_groupaccounts-daemonadclientaideaide.wrapperalternativesanacronapkashbashcheck-new-releachef-clientcockpit-sessioncritical-stackcroncrondcrontabcshdashdeb_binariesdebconf-showdumpe2fsdzdofilegemgoogle_oslogin_in.proftpdiptableskshlogchecklogin_binarieslsattrlsb_releasemailqmakemap_hashmandbmysql_install_dnewaliasesnpmnxclient.binnxexecnxnode.binnxserver.binopenvpnosquerydossec-syscheckdpam-auth-updatepam-configparse_mcpasswd_binariespg_ctlpg_ctlclusterpg_dumpallpg_lsclusterspolkit-agent-hepostaliaspostconfpostfix-scriptpostfix.configpostfix.config.pspsqlpython_package_managersrpm_binariesrtvscandsa-updatesalt-callsalt-minionsane-utils.postscreenscxcimserverashshadowutils_binariessnapdsosreportsshdssmtp.postinstsusudosuexecsyslog-summarysystemdtcshupdate-aide.conupdate-alternatupdate_confupdate_dbupdate_mcupdate_mkupdate_tlsm4userhelpervsftpdzsh falco_rule=Read sensitive file untrusted
+20129, /^(?:\/usr\/sbin\/spamd|10_etc_sudoers\.|10_passwd_group|accounts\-daemon|adclient|aide|aide\.wrapper|alternatives|anacron|apk|ash|bash|check\-new\-relea|chef\-client|cockpit\-session|critical\-stack|cron|crond|crontab|csh|dash|deb_binaries|debconf\-show|dumpe2fs|dzdo|file|gem|google_oslogin_|in\.proftpd|iptables|ksh|logcheck|login_binaries|lsattr|lsb_release|mailq|makemap_hash|mandb|mysql_install_d|newaliases|npm|nxclient\.bin|nxexec|nxnode\.bin|nxserver\.bin|openvpn|osqueryd|ossec\-syscheckd|pam\-auth\-update|pam\-config|parse_mc|passwd_binaries|pg_ctl|pg_ctlcluster|pg_dumpall|pg_lsclusters|polkit\-agent\-he|postalias|postconf|postfix\-script|postfix\.config|postfix\.config\.|ps|psql|python_package_managers|rpm_binaries|rtvscand|sa\-update|salt\-call|salt\-minion|sane\-utils\.post|screen|scxcimservera|sh|shadowutils_binaries|snapd|sosreport|sshd|ssmtp\.postinst|su|sudo|suexec|syslog\-summary|systemd|tcsh|update\-aide\.con|update\-alternat|update_conf|update_db|update_mc|update_mk|update_tlsm4|userhelper|vsftpd|zsh)$/s
+# predicate_id=35 op=in val_norm=cmpcp falco_rule=Read sensitive file untrusted
+20130, /^(?:cmp|cp)$/s
+# predicate_id=37 op=in val_norm=pypypythonpython3 falco_rule=Read sensitive file untrusted
+20131, /^(?:pypy|python|python3)$/s
+# predicate_id=51 op=in val_norm=cmpcp falco_rule=Read sensitive file untrusted
+20132, /^(?:cmp|cp)$/s
+# predicate_id=66 op=in val_norm=awkcutgrep falco_rule=Read sensitive file untrusted
+20133, /^(?:awk|cut|grep)$/s
+# predicate_id=74 op=in val_norm=ashbashcshdashkshshtcshzsh falco_rule=Run shell untrusted
+20134, /^(?:ash|bash|csh|dash|ksh|sh|tcsh|zsh)$/s
+# predicate_id=152 op=in val_norm=ashbashcshdashkshshtcshzsh falco_rule=Terminal shell in container
+20135, /^(?:ash|bash|csh|dash|ksh|sh|tcsh|zsh)$/s
+# predicate_id=180 op=in val_norm=egrepfgrepgrep falco_rule=Search Private Keys or Passwords
+20136, /^(?:egrep|fgrep|grep)$/s
+# predicate_id=212 op=in val_norm=mke2fsmkfsshred falco_rule=Remove Bulk Data from Disk
+20137, /^(?:mke2fs|mkfs|shred)$/s
+# predicate_id=258 op=in val_norm=<NA>N/A falco_rule=PTRACE attached to process
+20138, /^(?:<NA>|N\/A)$/s
+# predicate_id=263 op=in val_norm=<NA>N/A falco_rule=PTRACE anti-debug attempt
+20139, /^(?:<NA>|N\/A)$/s
+# predicate_id=266 op=in val_norm=egrepfgrepgrep falco_rule=Find AWS Credentials
+20140, /^(?:egrep|fgrep|grep)$/s
+# predicate_id=279 op=in val_norm=ashbashcshdashkshshtcshzsh falco_rule=Execution from /dev/shm
+20141, /^(?:ash|bash|csh|dash|ksh|sh|tcsh|zsh)$/s
+# predicate_id=281 op=in val_norm=ashbashcshdashkshshtcshzsh falco_rule=Execution from /dev/shm
+20142, /^(?:ash|bash|csh|dash|ksh|sh|tcsh|zsh)$/s
+# predicate_id=283 op=in val_norm=ashbashcshdashkshshtcshzsh falco_rule=Execution from /dev/shm
+20143, /^(?:ash|bash|csh|dash|ksh|sh|tcsh|zsh)$/s

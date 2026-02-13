@@ -1,0 +1,21 @@
+# All rules are found and parsed. We detect block boundaries and property lines.
+
+# Top-level rule start (capture full line; value cut on CPU by removing "- rule: ")
+3000, /^- rule:\s+.*$/
+
+# Within a rule block: property lines
+3001, /^\s*enabled:\s*(true|false)\s*$/
+3002, /^\s*priority:\s*[A-Z]+\s*$/
+3003, /^\s*tags:\s*\[.*\]\s*$/
+
+# Description and condition blocks start (multi-line)
+3004, /^\s*desc:\s*>\s*$/
+3005, /^\s*condition:\s*>\s*$/
+
+# Block ends/boundaries (to slice desc/condition/output sections)
+3006, /^\s*output:\s*.*$/
+# next rule start (also block boundary)
+3007, /^- rule:\s+.*$/   
+
+# Optional: catch a single-line desc (not common but safe)
+3008, /^\s*desc:\s+.*$/

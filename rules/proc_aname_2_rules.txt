@@ -1,0 +1,7 @@
+# field=proc.aname[2]
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=49 op=startswith val_norm=google_accounts falco_rule=Read sensitive file untrusted
+20064, /^google_accounts/s
+# predicate_id=121 op=in val_norm=tfm-raketfm-ruby falco_rule=Run shell untrusted
+20065, /^(?:tfm\-rake|tfm\-ruby)$/s

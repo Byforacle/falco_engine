@@ -1,0 +1,65 @@
+# field=proc.args
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=54 op=startswith val_norm=-e falco_rule=Read sensitive file untrusted
+20068, /^\-e/s
+# predicate_id=55 op=contains val_norm=@pwd = getpwnam( falco_rule=Read sensitive file untrusted
+20069, /@pwd\ =\ getpwnam\(/s
+# predicate_id=56 op=contains val_norm=exec  falco_rule=Read sensitive file untrusted
+20070, /exec\ /s
+# predicate_id=57 op=contains val_norm=/usr/bin/mandb falco_rule=Read sensitive file untrusted
+20071, /\/usr\/bin\/mandb/s
+# predicate_id=173 op=contains val_norm=--sh-exec falco_rule=Netcat Remote Code Execution in Container
+20072, /\-\-sh\-exec/s
+# predicate_id=174 op=contains val_norm=--exec falco_rule=Netcat Remote Code Execution in Container
+20073, /\-\-exec/s
+# predicate_id=175 op=contains val_norm=-e  falco_rule=Netcat Remote Code Execution in Container
+20074, /\-e\ /s
+# predicate_id=176 op=contains val_norm=-c  falco_rule=Netcat Remote Code Execution in Container
+20075, /\-c\ /s
+# predicate_id=177 op=contains val_norm=--lua-exec falco_rule=Netcat Remote Code Execution in Container
+20076, /\-\-lua\-exec/s
+# predicate_id=181 op=icontains val_norm=BEGIN PRIVATE falco_rule=Search Private Keys or Passwords
+20077, /(?i)BEGIN\ PRIVATE/s
+# predicate_id=182 op=icontains val_norm=BEGIN OPENSSH PRIVATE falco_rule=Search Private Keys or Passwords
+20078, /(?i)BEGIN\ OPENSSH\ PRIVATE/s
+# predicate_id=183 op=icontains val_norm=BEGIN RSA PRIVATE falco_rule=Search Private Keys or Passwords
+20079, /(?i)BEGIN\ RSA\ PRIVATE/s
+# predicate_id=184 op=icontains val_norm=BEGIN DSA PRIVATE falco_rule=Search Private Keys or Passwords
+20080, /(?i)BEGIN\ DSA\ PRIVATE/s
+# predicate_id=185 op=icontains val_norm=BEGIN EC PRIVATE falco_rule=Search Private Keys or Passwords
+20081, /(?i)BEGIN\ EC\ PRIVATE/s
+# predicate_id=187 op=icontains val_norm= pass  falco_rule=Search Private Keys or Passwords
+20082, /(?i)\ pass\ /s
+# predicate_id=188 op=icontains val_norm= ssh  falco_rule=Search Private Keys or Passwords
+20083, /(?i)\ ssh\ /s
+# predicate_id=189 op=icontains val_norm= user  falco_rule=Search Private Keys or Passwords
+20084, /(?i)\ user\ /s
+# predicate_id=191 op=contains val_norm=id_rsa falco_rule=Search Private Keys or Passwords
+20085, /id_rsa/s
+# predicate_id=192 op=contains val_norm=id_dsa falco_rule=Search Private Keys or Passwords
+20086, /id_dsa/s
+# predicate_id=193 op=contains val_norm=id_ed25519 falco_rule=Search Private Keys or Passwords
+20087, /id_ed25519/s
+# predicate_id=194 op=contains val_norm=id_ecdsa falco_rule=Search Private Keys or Passwords
+20088, /id_ecdsa/s
+# predicate_id=267 op=icontains val_norm=aws_access_key_id falco_rule=Find AWS Credentials
+20089, /(?i)aws_access_key_id/s
+# predicate_id=268 op=icontains val_norm=aws_secret_access_key falco_rule=Find AWS Credentials
+20090, /(?i)aws_secret_access_key/s
+# predicate_id=269 op=icontains val_norm=aws_session_token falco_rule=Find AWS Credentials
+20091, /(?i)aws_session_token/s
+# predicate_id=270 op=icontains val_norm=accesskeyid falco_rule=Find AWS Credentials
+20092, /(?i)accesskeyid/s
+# predicate_id=271 op=icontains val_norm=secretaccesskey falco_rule=Find AWS Credentials
+20093, /(?i)secretaccesskey/s
+# predicate_id=273 op=endswith val_norm=.aws/credentials falco_rule=Find AWS Credentials
+20094, /\.aws\/credentials$/s
+# predicate_id=280 op=startswith val_norm=-c /dev/shm falco_rule=Execution from /dev/shm
+20095, /^\-c\ \/dev\/shm/s
+# predicate_id=282 op=startswith val_norm=-i /dev/shm falco_rule=Execution from /dev/shm
+20096, /^\-i\ \/dev\/shm/s
+# predicate_id=284 op=startswith val_norm=/dev/shm falco_rule=Execution from /dev/shm
+20097, /^\/dev\/shm/s
+# predicate_id=286 op=startswith val_norm=./ falco_rule=Execution from /dev/shm
+20098, /^\.\//s

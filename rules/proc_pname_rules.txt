@@ -1,0 +1,15 @@
+# field=proc.pname
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=16 op=in val_norm=ashbashcshdashkshshtcshzsh falco_rule=Directory traversal monitored file read
+20169, /^(?:ash|bash|csh|dash|ksh|sh|tcsh|zsh)$/s
+# predicate_id=36 op=in val_norm=passwdrun-parts falco_rule=Read sensitive file untrusted
+20170, /^(?:passwd|run\-parts)$/s
+# predicate_id=52 op=in val_norm=passwdrun-parts falco_rule=Read sensitive file untrusted
+20171, /^(?:passwd|run\-parts)$/s
+# predicate_id=102 op=in val_norm=10-dpkg20-rpm30-pacmanPM2PassengerWatchdanacronashbashc_rehashcalico-nodecroncrondcrontabcshdasherl_child_setuperlexecexechealthzgitgitlab-mongitlab-runner-bgitlab-shellhhvmkshlb-controllerlogrotatemesos-docker-exmesos-health-chmesos-slaveneedrestartnvidia-installepuma reactorrunsvserfshstatsitesvlogdtcshzsh falco_rule=Run shell untrusted
+20172, /^(?:10\-dpkg|20\-rpm|30\-pacman|PM2|PassengerWatchd|anacron|ash|bash|c_rehash|calico\-node|cron|crond|crontab|csh|dash|erl_child_setup|erlexec|exechealthz|git|gitlab\-mon|gitlab\-runner\-b|gitlab\-shell|hhvm|ksh|lb\-controller|logrotate|mesos\-docker\-ex|mesos\-health\-ch|mesos\-slave|needrestart|nvidia\-installe|puma\ reactor|runsv|serf|sh|statsite|svlogd|tcsh|zsh)$/s
+# predicate_id=118 op=in val_norm=rakerubyscl falco_rule=Run shell untrusted
+20173, /^(?:rake|ruby|scl)$/s
+# predicate_id=155 op=in val_norm=containerd-shimcriodocker-runcdocker-runc-curexeruncrunc:[0:PARENT]runc:[1:CHILD]systemd falco_rule=Terminal shell in container
+20174, /^(?:containerd\-shim|crio|docker\-runc|docker\-runc\-cur|exe|runc|runc:\[0:PARENT\]|runc:\[1:CHILD\]|systemd)$/s

@@ -1,0 +1,3 @@
+option('DPU_REGEX_DEBUG', type: 'integer', value: 0,
+       min: 0, max: 3,
+       description: 'DPU regex debug verbosity level (0=off)')

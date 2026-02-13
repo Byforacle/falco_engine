@@ -1,0 +1,1 @@
+cmd='CFLAGS=-O3;./configure;--prefix=/home/alice/falco/build/zlib-prefix/src/zlib;--static'

@@ -1,0 +1,9 @@
+# field=fd.directory
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=22 op=in val_norm=/etc/pam.d/etc/sudoers.d falco_rule=Read sensitive file trusted after startup
+20041, /^(?:\/etc\/pam\.d|\/etc\/sudoers\.d)$/s
+# predicate_id=32 op=in val_norm=/etc/pam.d/etc/sudoers.d falco_rule=Read sensitive file untrusted
+20042, /^(?:\/etc\/pam\.d|\/etc\/sudoers\.d)$/s
+# predicate_id=199 op=in val_norm=/dev/log/var/log falco_rule=Clear Log Activities
+20043, /^(?:\/dev\/log|\/var\/log)$/s

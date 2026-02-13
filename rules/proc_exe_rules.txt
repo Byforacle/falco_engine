@@ -1,0 +1,9 @@
+# field=proc.exe
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=276 op=startswith val_norm=/dev/shm/ falco_rule=Execution from /dev/shm
+20124, /^\/dev\/shm\//s
+# predicate_id=278 op=startswith val_norm=./ falco_rule=Execution from /dev/shm
+20125, /^\.\//s
+# predicate_id=308 op=endswith val_norm=ssh falco_rule=Disallowed SSH Connection Non Standard Port
+20126, /ssh$/s

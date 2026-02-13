@@ -1,0 +1,15 @@
+# field=evt.arg.request
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=253 op=contains val_norm=PTRACE_POKETEXT falco_rule=PTRACE attached to process
+20009, /PTRACE_POKETEXT/s
+# predicate_id=254 op=contains val_norm=PTRACE_POKEDATA falco_rule=PTRACE attached to process
+20010, /PTRACE_POKEDATA/s
+# predicate_id=255 op=contains val_norm=PTRACE_ATTACH falco_rule=PTRACE attached to process
+20011, /PTRACE_ATTACH/s
+# predicate_id=256 op=contains val_norm=PTRACE_SEIZE falco_rule=PTRACE attached to process
+20012, /PTRACE_SEIZE/s
+# predicate_id=257 op=contains val_norm=PTRACE_SETREGS falco_rule=PTRACE attached to process
+20013, /PTRACE_SETREGS/s
+# predicate_id=262 op=contains val_norm=PTRACE_TRACEME falco_rule=PTRACE anti-debug attempt
+20014, /PTRACE_TRACEME/s

@@ -1,0 +1,2305 @@
+{
+  "count": 134,
+  "rules": [
+    {
+      "rule_id": 20000,
+      "field": "container.image.repository",
+      "predicate_id": 163,
+      "falco_rule": "Contact K8S API Server From Container",
+      "op": "in",
+      "val": [
+        "gcr.io/google_containers/hyperkube-amd64",
+        "gcr.io/google_containers/kube2sky",
+        "docker.io/sysdig/sysdig",
+        "sysdig/sysdig",
+        "fluent/fluentd-kubernetes-daemonset",
+        "prom/prometheus",
+        "falcosecurity/falco",
+        "docker.io/falcosecurity/falco",
+        "public.ecr.aws/falcosecurity/falco",
+        "falcosecurity/falco-no-driver",
+        "docker.io/falcosecurity/falco-no-driver",
+        "public.ecr.aws/falcosecurity/falco-no-driver",
+        "icr.io/ext/sysdig/agent",
+        "registry.ng.bluemix.net/armada-master/metrics-server-amd64",
+        "registry.ng.bluemix.net/armada-master/olm",
+        "velero/velero",
+        "quay.io/jetstack/cert-manager-cainjector",
+        "weaveworks/kured",
+        "quay.io/prometheus-operator/prometheus-operator",
+        "registry.k8s.io/ingress-nginx/kube-webhook-certgen",
+        "quay.io/spotahome/redis-operator",
+        "registry.opensource.zalan.do/acid/postgres-operator",
+        "registry.opensource.zalan.do/acid/postgres-operator-ui",
+        "rabbitmqoperator/cluster-operator",
+        "quay.io/kubecost1/kubecost-cost-model",
+        "docker.io/bitnami/prometheus",
+        "docker.io/bitnami/kube-state-metrics",
+        "mcr.microsoft.com/oss/azure/aad-pod-identity/nmi"
+      ],
+      "text": "container.image.repository in(gcr.io/google_containers/hyperkube-amd64, gcr.io/google_containers/kube2sky, docker.io/sysdig/sysdig, sysdig/sysdig, fluent/fluentd-kubernetes-daemonset, prom/prometheus, falco_containers, falco_no_driver_containers, ibm_cloud_containers, velero/velero, quay.io/jetstack/cert-manager-cainjector, weaveworks/kured, quay.io/prometheus-operator/prometheus-operator, registry.k8s.io/ingress-nginx/kube-webhook-certgen, quay.io/spotahome/redis-operator, registry.opensource.zalan.do/acid/postgres-operator, registry.opensource.zalan.do/acid/postgres-operator-ui, rabbitmqoperator/cluster-operator, quay.io/kubecost1/kubecost-cost-model, docker.io/bitnami/prometheus, docker.io/bitnami/kube-state-metrics, mcr.microsoft.com/oss/azure/aad-pod-identity/nmi)",
+      "regex": {
+        "pattern": "^(?:gcr\\.io\\/google_containers\\/hyperkube\\-amd64|gcr\\.io\\/google_containers\\/kube2sky|docker\\.io\\/sysdig\\/sysdig|sysdig\\/sysdig|fluent\\/fluentd\\-kubernetes\\-daemonset|prom\\/prometheus|falcosecurity\\/falco|docker\\.io\\/falcosecurity\\/falco|public\\.ecr\\.aws\\/falcosecurity\\/falco|falcosecurity\\/falco\\-no\\-driver|docker\\.io\\/falcosecurity\\/falco\\-no\\-driver|public\\.ecr\\.aws\\/falcosecurity\\/falco\\-no\\-driver|icr\\.io\\/ext\\/sysdig\\/agent|registry\\.ng\\.bluemix\\.net\\/armada\\-master\\/metrics\\-server\\-amd64|registry\\.ng\\.bluemix\\.net\\/armada\\-master\\/olm|velero\\/velero|quay\\.io\\/jetstack\\/cert\\-manager\\-cainjector|weaveworks\\/kured|quay\\.io\\/prometheus\\-operator\\/prometheus\\-operator|registry\\.k8s\\.io\\/ingress\\-nginx\\/kube\\-webhook\\-certgen|quay\\.io\\/spotahome\\/redis\\-operator|registry\\.opensource\\.zalan\\.do\\/acid\\/postgres\\-operator|registry\\.opensource\\.zalan\\.do\\/acid\\/postgres\\-operator\\-ui|rabbitmqoperator\\/cluster\\-operator|quay\\.io\\/kubecost1\\/kubecost\\-cost\\-model|docker\\.io\\/bitnami\\/prometheus|docker\\.io\\/bitnami\\/kube\\-state\\-metrics|mcr\\.microsoft\\.com\\/oss\\/azure\\/aad\\-pod\\-identity\\/nmi)$",
+        "flags": "s"
+      },
+      "meta": {
+        "lists": [
+          "falco_containers",
+          "falco_no_driver_containers",
+          "ibm_cloud_containers"
+        ]
+      }
+    },
+    {
+      "rule_id": 20001,
+      "field": "container.image.repository",
+      "predicate_id": 205,
+      "falco_rule": "Clear Log Activities",
+      "op": "endswith",
+      "val": "splunk/fluentd-hec",
+      "text": "container.image.repository endswith \"splunk/fluentd-hec\"",
+      "regex": {
+        "pattern": "splunk\\/fluentd\\-hec$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20002,
+      "field": "container.image.repository",
+      "predicate_id": 206,
+      "falco_rule": "Clear Log Activities",
+      "op": "endswith",
+      "val": "fluent/fluentd-kubernetes-daemonset",
+      "text": "container.image.repository endswith \"fluent/fluentd-kubernetes-daemonset\"",
+      "regex": {
+        "pattern": "fluent\\/fluentd\\-kubernetes\\-daemonset$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20003,
+      "field": "container.image.repository",
+      "predicate_id": 207,
+      "falco_rule": "Clear Log Activities",
+      "op": "endswith",
+      "val": "openshift3/ose-logging-fluentd",
+      "text": "container.image.repository endswith \"openshift3/ose-logging-fluentd\"",
+      "regex": {
+        "pattern": "openshift3\\/ose\\-logging\\-fluentd$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20004,
+      "field": "container.image.repository",
+      "predicate_id": 208,
+      "falco_rule": "Clear Log Activities",
+      "op": "endswith",
+      "val": "containernetworking/azure-npm",
+      "text": "container.image.repository endswith \"containernetworking/azure-npm\"",
+      "regex": {
+        "pattern": "containernetworking\\/azure\\-npm$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20005,
+      "field": "container.image.repository",
+      "predicate_id": 287,
+      "falco_rule": "Execution from /dev/shm",
+      "op": "in",
+      "val": [
+        "falco_containers",
+        "docker.io/calico/node",
+        "calico/node",
+        "docker.io/cloudnativelabs/kube-router",
+        "docker.io/docker/ucp-agent",
+        "docker.io/mesosphere/mesos-slave",
+        "docker.io/rook/toolbox",
+        "docker.io/sysdig/sysdig",
+        "gcr.io/google_containers/kube-proxy",
+        "gcr.io/google-containers/startup-script",
+        "gcr.io/projectcalico-org/node",
+        "gke.gcr.io/kube-proxy",
+        "gke.gcr.io/gke-metadata-server",
+        "gke.gcr.io/netd-amd64",
+        "gke.gcr.io/watcher-daemonset",
+        "gcr.io/google-containers/prometheus-to-sd",
+        "registry.k8s.io/ip-masq-agent-amd64",
+        "registry.k8s.io/kube-proxy",
+        "registry.k8s.io/prometheus-to-sd",
+        "quay.io/calico/node",
+        "sysdig/sysdig",
+        "sematext_images",
+        "registry.k8s.io/dns/k8s-dns-node-cache",
+        "mcr.microsoft.com/oss/kubernetes/kube-proxy"
+      ],
+      "text": "container.image.repository in(falco_privileged_images, trusted_images)",
+      "regex": {
+        "pattern": "^(?:falco_containers|docker\\.io\\/calico\\/node|calico\\/node|docker\\.io\\/cloudnativelabs\\/kube\\-router|docker\\.io\\/docker\\/ucp\\-agent|docker\\.io\\/mesosphere\\/mesos\\-slave|docker\\.io\\/rook\\/toolbox|docker\\.io\\/sysdig\\/sysdig|gcr\\.io\\/google_containers\\/kube\\-proxy|gcr\\.io\\/google\\-containers\\/startup\\-script|gcr\\.io\\/projectcalico\\-org\\/node|gke\\.gcr\\.io\\/kube\\-proxy|gke\\.gcr\\.io\\/gke\\-metadata\\-server|gke\\.gcr\\.io\\/netd\\-amd64|gke\\.gcr\\.io\\/watcher\\-daemonset|gcr\\.io\\/google\\-containers\\/prometheus\\-to\\-sd|registry\\.k8s\\.io\\/ip\\-masq\\-agent\\-amd64|registry\\.k8s\\.io\\/kube\\-proxy|registry\\.k8s\\.io\\/prometheus\\-to\\-sd|quay\\.io\\/calico\\/node|sysdig\\/sysdig|sematext_images|registry\\.k8s\\.io\\/dns\\/k8s\\-dns\\-node\\-cache|mcr\\.microsoft\\.com\\/oss\\/kubernetes\\/kube\\-proxy)$",
+        "flags": "s"
+      },
+      "meta": {
+        "lists": [
+          "falco_privileged_images",
+          "trusted_images"
+        ]
+      }
+    },
+    {
+      "rule_id": 20006,
+      "field": "evt.type",
+      "predicate_id": 1,
+      "falco_rule": "Directory traversal monitored file read",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "text": "evt.type in(open,openat,openat2)",
+      "regex": {
+        "pattern": "^(?:open|openat|openat2)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20007,
+      "field": "evt.type",
+      "predicate_id": 5,
+      "falco_rule": "Directory traversal monitored file read",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "text": "evt.type in(open,openat,openat2)",
+      "regex": {
+        "pattern": "^(?:open|openat|openat2)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20008,
+      "field": "evt.type",
+      "predicate_id": 17,
+      "falco_rule": "Read sensitive file trusted after startup",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "text": "evt.type in(open,openat,openat2)",
+      "regex": {
+        "pattern": "^(?:open|openat|openat2)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20009,
+      "field": "evt.type",
+      "predicate_id": 27,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "text": "evt.type in(open,openat,openat2)",
+      "regex": {
+        "pattern": "^(?:open|openat|openat2)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20010,
+      "field": "evt.type",
+      "predicate_id": 72,
+      "falco_rule": "Run shell untrusted",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20011,
+      "field": "evt.type",
+      "predicate_id": 141,
+      "falco_rule": "System user interactive",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20012,
+      "field": "evt.type",
+      "predicate_id": 149,
+      "falco_rule": "Terminal shell in container",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20013,
+      "field": "evt.type",
+      "predicate_id": 166,
+      "falco_rule": "Netcat Remote Code Execution in Container",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20014,
+      "field": "evt.type",
+      "predicate_id": 178,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20015,
+      "field": "evt.type",
+      "predicate_id": 195,
+      "falco_rule": "Clear Log Activities",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "text": "evt.type in(open,openat,openat2)",
+      "regex": {
+        "pattern": "^(?:open|openat|openat2)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20016,
+      "field": "evt.type",
+      "predicate_id": 210,
+      "falco_rule": "Remove Bulk Data from Disk",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20017,
+      "field": "evt.type",
+      "predicate_id": 214,
+      "falco_rule": "Create Symlink Over Sensitive Files",
+      "op": "in",
+      "val": [
+        "symlink",
+        "symlinkat"
+      ],
+      "text": "evt.type in(symlink, symlinkat)",
+      "regex": {
+        "pattern": "^(?:symlink|symlinkat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20018,
+      "field": "evt.type",
+      "predicate_id": 218,
+      "falco_rule": "Create Hardlink Over Sensitive Files",
+      "op": "in",
+      "val": [
+        "link",
+        "linkat"
+      ],
+      "text": "evt.type in(link, linkat)",
+      "regex": {
+        "pattern": "^(?:link|linkat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20019,
+      "field": "evt.type",
+      "predicate_id": 226,
+      "falco_rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+      "op": "in",
+      "val": [
+        "dup",
+        "dup2",
+        "dup3"
+      ],
+      "text": "evt.type in(dup, dup2, dup3)",
+      "regex": {
+        "pattern": "^(?:dup|dup2|dup3)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20020,
+      "field": "evt.type",
+      "predicate_id": 232,
+      "falco_rule": "Linux Kernel Module Injection Detected",
+      "op": "in",
+      "val": [
+        "init_module",
+        "finit_module"
+      ],
+      "text": "evt.type in(init_module, finit_module)",
+      "regex": {
+        "pattern": "^(?:init_module|finit_module)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20021,
+      "field": "evt.type",
+      "predicate_id": 237,
+      "falco_rule": "Debugfs Launched in Privileged Container",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20022,
+      "field": "evt.type",
+      "predicate_id": 242,
+      "falco_rule": "Detect release_agent File Container Escapes",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "text": "evt.type in(open,openat,openat2)",
+      "regex": {
+        "pattern": "^(?:open|openat|openat2)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20023,
+      "field": "evt.type",
+      "predicate_id": 264,
+      "falco_rule": "Find AWS Credentials",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20024,
+      "field": "evt.type",
+      "predicate_id": 274,
+      "falco_rule": "Execution from /dev/shm",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20025,
+      "field": "evt.type",
+      "predicate_id": 288,
+      "falco_rule": "Drop and execute new binary in container",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20026,
+      "field": "evt.type",
+      "predicate_id": 296,
+      "falco_rule": "Disallowed SSH Connection Non Standard Port",
+      "op": "in",
+      "val": [
+        "sendto",
+        "sendmsg"
+      ],
+      "text": "evt.type in(sendto,sendmsg)",
+      "regex": {
+        "pattern": "^(?:sendto|sendmsg)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20027,
+      "field": "evt.type",
+      "predicate_id": 311,
+      "falco_rule": "Fileless execution via memfd_create",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "text": "evt.type in(execve, execveat)",
+      "regex": {
+        "pattern": "^(?:execve|execveat)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20028,
+      "field": "fd.name",
+      "predicate_id": 9,
+      "falco_rule": "Directory traversal monitored file read",
+      "op": "startswith",
+      "val": "/etc/",
+      "text": "fd.name startswith /etc/",
+      "regex": {
+        "pattern": "^\\/etc\\/",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20029,
+      "field": "fd.name",
+      "predicate_id": 10,
+      "falco_rule": "Directory traversal monitored file read",
+      "op": "contains",
+      "val": "/.ssh/",
+      "text": "fd.name contains '/.ssh/'",
+      "regex": {
+        "pattern": "\\/\\.ssh\\/",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20030,
+      "field": "fd.name",
+      "predicate_id": 11,
+      "falco_rule": "Directory traversal monitored file read",
+      "op": "glob",
+      "val": "/home/*/.ssh/*",
+      "text": "fd.name glob '/home/*/.ssh/*'",
+      "regex": {
+        "pattern": "^\\/home\\/.*\\/\\.ssh\\/.*$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20031,
+      "field": "fd.name",
+      "predicate_id": 12,
+      "falco_rule": "Directory traversal monitored file read",
+      "op": "startswith",
+      "val": "/root/.ssh",
+      "text": "fd.name startswith /root/.ssh",
+      "regex": {
+        "pattern": "^\\/root\\/\\.ssh",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20032,
+      "field": "fd.name",
+      "predicate_id": 13,
+      "falco_rule": "Directory traversal monitored file read",
+      "op": "contains",
+      "val": "id_rsa",
+      "text": "fd.name contains \"id_rsa\"",
+      "regex": {
+        "pattern": "id_rsa",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20033,
+      "field": "fd.name",
+      "predicate_id": 21,
+      "falco_rule": "Read sensitive file trusted after startup",
+      "op": "in",
+      "val": [
+        "/etc/shadow",
+        "/etc/sudoers",
+        "/etc/pam.conf",
+        "/etc/security/pwquality.conf"
+      ],
+      "text": "fd.name in(sensitive_file_names)",
+      "regex": {
+        "pattern": "^(?:\\/etc\\/shadow|\\/etc\\/sudoers|\\/etc\\/pam\\.conf|\\/etc\\/security\\/pwquality\\.conf)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "sensitive_file_names"
+      }
+    },
+    {
+      "rule_id": 20034,
+      "field": "fd.name",
+      "predicate_id": 31,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "in",
+      "val": [
+        "/etc/shadow",
+        "/etc/sudoers",
+        "/etc/pam.conf",
+        "/etc/security/pwquality.conf"
+      ],
+      "text": "fd.name in(sensitive_file_names)",
+      "regex": {
+        "pattern": "^(?:\\/etc\\/shadow|\\/etc\\/sudoers|\\/etc\\/pam\\.conf|\\/etc\\/security\\/pwquality\\.conf)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "sensitive_file_names"
+      }
+    },
+    {
+      "rule_id": 20035,
+      "field": "fd.name",
+      "predicate_id": 203,
+      "falco_rule": "Clear Log Activities",
+      "op": "startswith",
+      "val": "/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/",
+      "text": "fd.name startswith \"/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/\"",
+      "regex": {
+        "pattern": "^\\/var\\/lib\\/containerd\\/io\\.containerd\\.snapshotter\\.v1\\.overlayfs\\/snapshots\\/",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20036,
+      "field": "fd.name",
+      "predicate_id": 204,
+      "falco_rule": "Clear Log Activities",
+      "op": "startswith",
+      "val": "/var/lib/containerd/tmpmounts/",
+      "text": "fd.name startswith \"/var/lib/containerd/tmpmounts/\"",
+      "regex": {
+        "pattern": "^\\/var\\/lib\\/containerd\\/tmpmounts\\/",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20037,
+      "field": "fd.name",
+      "predicate_id": 247,
+      "falco_rule": "Detect release_agent File Container Escapes",
+      "op": "endswith",
+      "val": "release_agent",
+      "text": "fd.name endswith release_agent",
+      "regex": {
+        "pattern": "release_agent$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20038,
+      "field": "proc.args",
+      "predicate_id": 54,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "startswith",
+      "val": "-e",
+      "text": "proc.args startswith \"-e\"",
+      "regex": {
+        "pattern": "^\\-e",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20039,
+      "field": "proc.args",
+      "predicate_id": 55,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "contains",
+      "val": "@pwd = getpwnam(",
+      "text": "proc.args contains \"@pwd = getpwnam(\"",
+      "regex": {
+        "pattern": "@pwd\\ =\\ getpwnam\\(",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20040,
+      "field": "proc.args",
+      "predicate_id": 56,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "contains",
+      "val": "exec ",
+      "text": "proc.args contains \"exec \"",
+      "regex": {
+        "pattern": "exec\\ ",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20041,
+      "field": "proc.args",
+      "predicate_id": 57,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "contains",
+      "val": "/usr/bin/mandb",
+      "text": "proc.args contains \"/usr/bin/mandb\"",
+      "regex": {
+        "pattern": "\\/usr\\/bin\\/mandb",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20042,
+      "field": "proc.args",
+      "predicate_id": 173,
+      "falco_rule": "Netcat Remote Code Execution in Container",
+      "op": "contains",
+      "val": "--sh-exec",
+      "text": "proc.args contains \"--sh-exec\"",
+      "regex": {
+        "pattern": "\\-\\-sh\\-exec",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20043,
+      "field": "proc.args",
+      "predicate_id": 174,
+      "falco_rule": "Netcat Remote Code Execution in Container",
+      "op": "contains",
+      "val": "--exec",
+      "text": "proc.args contains \"--exec\"",
+      "regex": {
+        "pattern": "\\-\\-exec",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20044,
+      "field": "proc.args",
+      "predicate_id": 175,
+      "falco_rule": "Netcat Remote Code Execution in Container",
+      "op": "contains",
+      "val": "-e ",
+      "text": "proc.args contains \"-e \"",
+      "regex": {
+        "pattern": "\\-e\\ ",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20045,
+      "field": "proc.args",
+      "predicate_id": 176,
+      "falco_rule": "Netcat Remote Code Execution in Container",
+      "op": "contains",
+      "val": "-c ",
+      "text": "proc.args contains \"-c \"",
+      "regex": {
+        "pattern": "\\-c\\ ",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20046,
+      "field": "proc.args",
+      "predicate_id": 177,
+      "falco_rule": "Netcat Remote Code Execution in Container",
+      "op": "contains",
+      "val": "--lua-exec",
+      "text": "proc.args contains \"--lua-exec\"",
+      "regex": {
+        "pattern": "\\-\\-lua\\-exec",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20047,
+      "field": "proc.args",
+      "predicate_id": 181,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "icontains",
+      "val": "BEGIN PRIVATE",
+      "text": "proc.args icontains \"BEGIN PRIVATE\"",
+      "regex": {
+        "pattern": "(?i)BEGIN\\ PRIVATE",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20048,
+      "field": "proc.args",
+      "predicate_id": 182,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "icontains",
+      "val": "BEGIN OPENSSH PRIVATE",
+      "text": "proc.args icontains \"BEGIN OPENSSH PRIVATE\"",
+      "regex": {
+        "pattern": "(?i)BEGIN\\ OPENSSH\\ PRIVATE",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20049,
+      "field": "proc.args",
+      "predicate_id": 183,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "icontains",
+      "val": "BEGIN RSA PRIVATE",
+      "text": "proc.args icontains \"BEGIN RSA PRIVATE\"",
+      "regex": {
+        "pattern": "(?i)BEGIN\\ RSA\\ PRIVATE",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20050,
+      "field": "proc.args",
+      "predicate_id": 184,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "icontains",
+      "val": "BEGIN DSA PRIVATE",
+      "text": "proc.args icontains \"BEGIN DSA PRIVATE\"",
+      "regex": {
+        "pattern": "(?i)BEGIN\\ DSA\\ PRIVATE",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20051,
+      "field": "proc.args",
+      "predicate_id": 185,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "icontains",
+      "val": "BEGIN EC PRIVATE",
+      "text": "proc.args icontains \"BEGIN EC PRIVATE\"",
+      "regex": {
+        "pattern": "(?i)BEGIN\\ EC\\ PRIVATE",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20052,
+      "field": "proc.args",
+      "predicate_id": 187,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "icontains",
+      "val": " pass ",
+      "text": "proc.args icontains \" pass \"",
+      "regex": {
+        "pattern": "(?i)\\ pass\\ ",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20053,
+      "field": "proc.args",
+      "predicate_id": 188,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "icontains",
+      "val": " ssh ",
+      "text": "proc.args icontains \" ssh \"",
+      "regex": {
+        "pattern": "(?i)\\ ssh\\ ",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20054,
+      "field": "proc.args",
+      "predicate_id": 189,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "icontains",
+      "val": " user ",
+      "text": "proc.args icontains \" user \"",
+      "regex": {
+        "pattern": "(?i)\\ user\\ ",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20055,
+      "field": "proc.args",
+      "predicate_id": 191,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "contains",
+      "val": "id_rsa",
+      "text": "proc.args contains \"id_rsa\"",
+      "regex": {
+        "pattern": "id_rsa",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20056,
+      "field": "proc.args",
+      "predicate_id": 192,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "contains",
+      "val": "id_dsa",
+      "text": "proc.args contains \"id_dsa\"",
+      "regex": {
+        "pattern": "id_dsa",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20057,
+      "field": "proc.args",
+      "predicate_id": 193,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "contains",
+      "val": "id_ed25519",
+      "text": "proc.args contains \"id_ed25519\"",
+      "regex": {
+        "pattern": "id_ed25519",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20058,
+      "field": "proc.args",
+      "predicate_id": 194,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "contains",
+      "val": "id_ecdsa",
+      "text": "proc.args contains \"id_ecdsa\"",
+      "regex": {
+        "pattern": "id_ecdsa",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20059,
+      "field": "proc.args",
+      "predicate_id": 267,
+      "falco_rule": "Find AWS Credentials",
+      "op": "icontains",
+      "val": "aws_access_key_id",
+      "text": "proc.args icontains \"aws_access_key_id\"",
+      "regex": {
+        "pattern": "(?i)aws_access_key_id",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20060,
+      "field": "proc.args",
+      "predicate_id": 268,
+      "falco_rule": "Find AWS Credentials",
+      "op": "icontains",
+      "val": "aws_secret_access_key",
+      "text": "proc.args icontains \"aws_secret_access_key\"",
+      "regex": {
+        "pattern": "(?i)aws_secret_access_key",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20061,
+      "field": "proc.args",
+      "predicate_id": 269,
+      "falco_rule": "Find AWS Credentials",
+      "op": "icontains",
+      "val": "aws_session_token",
+      "text": "proc.args icontains \"aws_session_token\"",
+      "regex": {
+        "pattern": "(?i)aws_session_token",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20062,
+      "field": "proc.args",
+      "predicate_id": 270,
+      "falco_rule": "Find AWS Credentials",
+      "op": "icontains",
+      "val": "accesskeyid",
+      "text": "proc.args icontains \"accesskeyid\"",
+      "regex": {
+        "pattern": "(?i)accesskeyid",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20063,
+      "field": "proc.args",
+      "predicate_id": 271,
+      "falco_rule": "Find AWS Credentials",
+      "op": "icontains",
+      "val": "secretaccesskey",
+      "text": "proc.args icontains \"secretaccesskey\"",
+      "regex": {
+        "pattern": "(?i)secretaccesskey",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20064,
+      "field": "proc.args",
+      "predicate_id": 273,
+      "falco_rule": "Find AWS Credentials",
+      "op": "endswith",
+      "val": ".aws/credentials",
+      "text": "proc.args endswith \".aws/credentials\"",
+      "regex": {
+        "pattern": "\\.aws\\/credentials$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20065,
+      "field": "proc.args",
+      "predicate_id": 280,
+      "falco_rule": "Execution from /dev/shm",
+      "op": "startswith",
+      "val": "-c /dev/shm",
+      "text": "proc.args startswith \"-c /dev/shm\"",
+      "regex": {
+        "pattern": "^\\-c\\ \\/dev\\/shm",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20066,
+      "field": "proc.args",
+      "predicate_id": 282,
+      "falco_rule": "Execution from /dev/shm",
+      "op": "startswith",
+      "val": "-i /dev/shm",
+      "text": "proc.args startswith \"-i /dev/shm\"",
+      "regex": {
+        "pattern": "^\\-i\\ \\/dev\\/shm",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20067,
+      "field": "proc.args",
+      "predicate_id": 284,
+      "falco_rule": "Execution from /dev/shm",
+      "op": "startswith",
+      "val": "/dev/shm",
+      "text": "proc.args startswith \"/dev/shm\"",
+      "regex": {
+        "pattern": "^\\/dev\\/shm",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20068,
+      "field": "proc.args",
+      "predicate_id": 286,
+      "falco_rule": "Execution from /dev/shm",
+      "op": "startswith",
+      "val": "./",
+      "text": "proc.args startswith \"./\"",
+      "regex": {
+        "pattern": "^\\.\\/",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20069,
+      "field": "proc.cmdline",
+      "predicate_id": 38,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "contains",
+      "val": "ansible",
+      "text": "proc.cmdline contains ansible",
+      "regex": {
+        "pattern": "ansible",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20070,
+      "field": "proc.cmdline",
+      "predicate_id": 58,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "startswith",
+      "val": "perl /opt/psa/admin/bin/plesk_agent_manager",
+      "text": "proc.cmdline startswith \"perl /opt/psa/admin/bin/plesk_agent_manager\"",
+      "regex": {
+        "pattern": "^perl\\ \\/opt\\/psa\\/admin\\/bin\\/plesk_agent_manager",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20071,
+      "field": "proc.cmdline",
+      "predicate_id": 60,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "startswith",
+      "val": "perl /usr/bin/updmap",
+      "text": "proc.cmdline startswith \"perl /usr/bin/updmap\"",
+      "regex": {
+        "pattern": "^perl\\ \\/usr\\/bin\\/updmap",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20072,
+      "field": "proc.cmdline",
+      "predicate_id": 61,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "startswith",
+      "val": "perl /opt/VRTSsfmh/bin/mh_driver.pl",
+      "text": "proc.cmdline startswith \"perl /opt/VRTSsfmh/bin/mh_driver.pl\"",
+      "regex": {
+        "pattern": "^perl\\ \\/opt\\/VRTSsfmh\\/bin\\/mh_driver\\.pl",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20073,
+      "field": "proc.cmdline",
+      "predicate_id": 62,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "startswith",
+      "val": "perl /usr/share/centrifydc",
+      "text": "proc.cmdline startswith \"perl /usr/share/centrifydc\"",
+      "regex": {
+        "pattern": "^perl\\ \\/usr\\/share\\/centrifydc",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20074,
+      "field": "proc.cmdline",
+      "predicate_id": 103,
+      "falco_rule": "Run shell untrusted",
+      "op": "in",
+      "val": [
+        "sh -c uname -p 2> /dev/null",
+        "sh -c uname -s 2>&1",
+        "sh -c uname -r 2>&1",
+        "sh -c uname -v 2>&1",
+        "sh -c uname -a 2>&1",
+        "sh -c ruby -v 2>&1",
+        "sh -c getconf CLK_TCK",
+        "sh -c getconf PAGESIZE",
+        "sh -c LC_ALL=C LANG=C /sbin/ldconfig -p 2>/dev/null",
+        "sh -c LANG=C /sbin/ldconfig -p 2>/dev/null",
+        "sh -c /sbin/ldconfig -p 2>/dev/null",
+        "sh -c stty -a 2>/dev/null",
+        "sh -c stty -a < /dev/tty",
+        "sh -c stty -g < /dev/tty",
+        "sh -c node index.js",
+        "sh -c node index",
+        "sh -c node ./src/start.js",
+        "sh -c node app.js",
+        "sh -c node -e \\\"require('nan')\\\"",
+        "sh -c node -e \\\"require('nan')\\\")",
+        "sh -c node $NODE_DEBUG_OPTION index.js ",
+        "sh -c crontab -l 2",
+        "sh -c lsb_release -a",
+        "sh -c lsb_release -is 2>/dev/null",
+        "sh -c whoami",
+        "sh -c node_modules/.bin/bower-installer",
+        "sh -c /bin/hostname -f 2> /dev/null",
+        "sh -c locale -a",
+        "sh -c  -t -i",
+        "sh -c openssl version",
+        "bash -c id -Gn kafadmin",
+        "sh -c /bin/sh -c 'date +%%s'",
+        "sh -c /usr/share/lighttpd/create-mime.conf.pl"
+      ],
+      "text": "proc.cmdline in(known_shell_spawn_cmdlines)",
+      "regex": {
+        "pattern": "^(?:sh\\ \\-c\\ uname\\ \\-p\\ 2>\\ \\/dev\\/null|sh\\ \\-c\\ uname\\ \\-s\\ 2>\\&1|sh\\ \\-c\\ uname\\ \\-r\\ 2>\\&1|sh\\ \\-c\\ uname\\ \\-v\\ 2>\\&1|sh\\ \\-c\\ uname\\ \\-a\\ 2>\\&1|sh\\ \\-c\\ ruby\\ \\-v\\ 2>\\&1|sh\\ \\-c\\ getconf\\ CLK_TCK|sh\\ \\-c\\ getconf\\ PAGESIZE|sh\\ \\-c\\ LC_ALL=C\\ LANG=C\\ \\/sbin\\/ldconfig\\ \\-p\\ 2>\\/dev\\/null|sh\\ \\-c\\ LANG=C\\ \\/sbin\\/ldconfig\\ \\-p\\ 2>\\/dev\\/null|sh\\ \\-c\\ \\/sbin\\/ldconfig\\ \\-p\\ 2>\\/dev\\/null|sh\\ \\-c\\ stty\\ \\-a\\ 2>\\/dev\\/null|sh\\ \\-c\\ stty\\ \\-a\\ <\\ \\/dev\\/tty|sh\\ \\-c\\ stty\\ \\-g\\ <\\ \\/dev\\/tty|sh\\ \\-c\\ node\\ index\\.js|sh\\ \\-c\\ node\\ index|sh\\ \\-c\\ node\\ \\.\\/src\\/start\\.js|sh\\ \\-c\\ node\\ app\\.js|sh\\ \\-c\\ node\\ \\-e\\ \\\\\"require\\('nan'\\)\\\\\"|sh\\ \\-c\\ node\\ \\-e\\ \\\\\"require\\('nan'\\)\\\\\"\\)|sh\\ \\-c\\ node\\ \\$NODE_DEBUG_OPTION\\ index\\.js\\ |sh\\ \\-c\\ crontab\\ \\-l\\ 2|sh\\ \\-c\\ lsb_release\\ \\-a|sh\\ \\-c\\ lsb_release\\ \\-is\\ 2>\\/dev\\/null|sh\\ \\-c\\ whoami|sh\\ \\-c\\ node_modules\\/\\.bin\\/bower\\-installer|sh\\ \\-c\\ \\/bin\\/hostname\\ \\-f\\ 2>\\ \\/dev\\/null|sh\\ \\-c\\ locale\\ \\-a|sh\\ \\-c\\ \\ \\-t\\ \\-i|sh\\ \\-c\\ openssl\\ version|bash\\ \\-c\\ id\\ \\-Gn\\ kafadmin|sh\\ \\-c\\ \\/bin\\/sh\\ \\-c\\ 'date\\ \\+%%s'|sh\\ \\-c\\ \\/usr\\/share\\/lighttpd\\/create\\-mime\\.conf\\.pl)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "known_shell_spawn_cmdlines"
+      }
+    },
+    {
+      "rule_id": 20075,
+      "field": "proc.cmdline",
+      "predicate_id": 106,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c curl",
+      "text": "proc.cmdline startswith \"sh -c curl\"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ curl",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20076,
+      "field": "proc.cmdline",
+      "predicate_id": 107,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c nc",
+      "text": "proc.cmdline startswith \"sh -c nc\"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ nc",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20077,
+      "field": "proc.cmdline",
+      "predicate_id": 109,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c /bin/consul-alerts",
+      "text": "proc.cmdline startswith \"sh -c /bin/consul-alerts\"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ \\/bin\\/consul\\-alerts",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20078,
+      "field": "proc.cmdline",
+      "predicate_id": 111,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "/usr/sbin/nginx -c /etc/nginx/nginx.conf",
+      "text": "proc.cmdline contains \"/usr/sbin/nginx -c /etc/nginx/nginx.conf\"",
+      "regex": {
+        "pattern": "\\/usr\\/sbin\\/nginx\\ \\-c\\ \\/etc\\/nginx\\/nginx\\.conf",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20079,
+      "field": "proc.cmdline",
+      "predicate_id": 113,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c /usr/local/bin/aws s3 cp",
+      "text": "proc.cmdline startswith \"sh -c /usr/local/bin/aws s3 cp\"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ \\/usr\\/local\\/bin\\/aws\\ s3\\ cp",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20080,
+      "field": "proc.cmdline",
+      "predicate_id": 115,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c serf",
+      "text": "proc.cmdline startswith \"sh -c serf\"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ serf",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20081,
+      "field": "proc.cmdline",
+      "predicate_id": 116,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c kill -0 ",
+      "text": "proc.cmdline startswith \"sh -c kill -0 \"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ kill\\ \\-0\\ ",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20082,
+      "field": "proc.cmdline",
+      "predicate_id": 124,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c /opt/splunkforwarder",
+      "text": "proc.cmdline startswith \"sh -c /opt/splunkforwarder\"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ \\/opt\\/splunkforwarder",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20083,
+      "field": "proc.cmdline",
+      "predicate_id": 126,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c envdir /etc/wal-e.d/env /usr/local/bin/wal-e",
+      "text": "proc.cmdline startswith \"sh -c envdir /etc/wal-e.d/env /usr/local/bin/wal-e\"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ envdir\\ \\/etc\\/wal\\-e\\.d\\/env\\ \\/usr\\/local\\/bin\\/wal\\-e",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20084,
+      "field": "proc.cmdline",
+      "predicate_id": 127,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c envdir \\\"/run/etc/wal-e.d/env\\\" wal-g wal-push",
+      "text": "proc.cmdline startswith \"sh -c envdir \\\"/run/etc/wal-e.d/env\\\" wal-g wal-push\"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ envdir\\ \\\\\"\\/run\\/etc\\/wal\\-e\\.d\\/env\\\\\"\\ wal\\-g\\ wal\\-push",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20085,
+      "field": "proc.cmdline",
+      "predicate_id": 129,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "redis-server.post-up.d",
+      "text": "proc.cmdline contains \"redis-server.post-up.d\"",
+      "regex": {
+        "pattern": "redis\\-server\\.post\\-up\\.d",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20086,
+      "field": "proc.cmdline",
+      "predicate_id": 130,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "redis-server.pre-up.d",
+      "text": "proc.cmdline contains \"redis-server.pre-up.d\"",
+      "regex": {
+        "pattern": "redis\\-server\\.pre\\-up\\.d",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20087,
+      "field": "proc.cmdline",
+      "predicate_id": 132,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c exec ps",
+      "text": "proc.cmdline startswith \"sh -c exec ps\"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ exec\\ ps",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20088,
+      "field": "proc.cmdline",
+      "predicate_id": 133,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c exec inet_gethost",
+      "text": "proc.cmdline startswith \"sh -c exec inet_gethost\"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ exec\\ inet_gethost",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20089,
+      "field": "proc.cmdline",
+      "predicate_id": 137,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "sh -c ",
+      "text": "proc.cmdline startswith \"sh -c \"",
+      "regex": {
+        "pattern": "^sh\\ \\-c\\ ",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20090,
+      "field": "proc.cmdline",
+      "predicate_id": 170,
+      "falco_rule": "Netcat Remote Code Execution in Container",
+      "op": "contains",
+      "val": " -e",
+      "text": "proc.cmdline contains \" -e\"",
+      "regex": {
+        "pattern": "\\ \\-e",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20091,
+      "field": "proc.cmdline",
+      "predicate_id": 171,
+      "falco_rule": "Netcat Remote Code Execution in Container",
+      "op": "contains",
+      "val": " -c",
+      "text": "proc.cmdline contains \" -c\"",
+      "regex": {
+        "pattern": "\\ \\-c",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20092,
+      "field": "proc.name",
+      "predicate_id": 23,
+      "falco_rule": "Read sensitive file trusted after startup",
+      "op": "in",
+      "val": [
+        "nginx",
+        "httpd",
+        "httpd-foregroun",
+        "lighttpd",
+        "apache",
+        "apache2",
+        "mysqld",
+        "postgres",
+        "sqlplus",
+        "docker",
+        "dockerd",
+        "containerd-shim",
+        "runc:[1:CHILD]",
+        "pause",
+        "exe",
+        "docker-compose",
+        "docker-entrypoi",
+        "docker-runc-cur",
+        "docker-current",
+        "dockerd-current",
+        "sshd"
+      ],
+      "text": "proc.name in(http_server_binaries, db_server_binaries, docker_binaries, sshd)",
+      "regex": {
+        "pattern": "^(?:nginx|httpd|httpd\\-foregroun|lighttpd|apache|apache2|mysqld|postgres|sqlplus|docker|dockerd|containerd\\-shim|runc:\\[1:CHILD\\]|pause|exe|docker\\-compose|docker\\-entrypoi|docker\\-runc\\-cur|docker\\-current|dockerd\\-current|sshd)$",
+        "flags": "s"
+      },
+      "meta": {
+        "lists": [
+          "http_server_binaries",
+          "db_server_binaries",
+          "docker_binaries"
+        ]
+      }
+    },
+    {
+      "rule_id": 20093,
+      "field": "proc.name",
+      "predicate_id": 33,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "in",
+      "val": [
+        "<NA>",
+        "N/A"
+      ],
+      "text": "proc.name in(\"<NA>\" ,\"N/A\")",
+      "regex": {
+        "pattern": "^(?:<NA>|N\\/A)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20094,
+      "field": "proc.name",
+      "predicate_id": 34,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "in",
+      "val": [
+        "login_binaries",
+        "passwd_binaries",
+        "shadowutils_binaries",
+        "sudo",
+        "su",
+        "suexec",
+        "critical-stack",
+        "dzdo",
+        "rpm_binaries",
+        "deb_binaries",
+        "update-alternat",
+        "gem",
+        "npm",
+        "python_package_managers",
+        "sane-utils.post",
+        "alternatives",
+        "chef-client",
+        "apk",
+        "snapd",
+        "anacron",
+        "cron",
+        "crond",
+        "crontab",
+        "iptables",
+        "ps",
+        "lsb_release",
+        "check-new-relea",
+        "dumpe2fs",
+        "accounts-daemon",
+        "sshd",
+        "vsftpd",
+        "systemd",
+        "mysql_install_d",
+        "psql",
+        "screen",
+        "debconf-show",
+        "sa-update",
+        "pam-auth-update",
+        "pam-config",
+        "/usr/sbin/spamd",
+        "polkit-agent-he",
+        "lsattr",
+        "file",
+        "sosreport",
+        "scxcimservera",
+        "adclient",
+        "rtvscand",
+        "cockpit-session",
+        "userhelper",
+        "ossec-syscheckd",
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash",
+        "aide",
+        "aide.wrapper",
+        "update-aide.con",
+        "logcheck",
+        "syslog-summary",
+        "osqueryd",
+        "ossec-syscheckd",
+        "openvpn",
+        "update_conf",
+        "parse_mc",
+        "makemap_hash",
+        "newaliases",
+        "update_mk",
+        "update_tlsm4",
+        "update_db",
+        "update_mc",
+        "ssmtp.postinst",
+        "mailq",
+        "postalias",
+        "postfix.config.",
+        "postfix.config",
+        "postfix-script",
+        "postconf",
+        "nxexec",
+        "nxnode.bin",
+        "nxserver.bin",
+        "nxclient.bin",
+        "10_etc_sudoers.",
+        "10_passwd_group",
+        "in.proftpd",
+        "mandb",
+        "salt-call",
+        "salt-minion",
+        "pg_dumpall",
+        "pg_ctl",
+        "pg_lsclusters",
+        "pg_ctlcluster",
+        "google_oslogin_"
+      ],
+      "text": "proc.name in(user_mgmt_binaries, userexec_binaries, package_mgmt_binaries, cron_binaries, read_sensitive_file_binaries, shell_binaries, hids_binaries, vpn_binaries, mail_config_binaries, nomachine_binaries, sshkit_script_binaries, in.proftpd, mandb, salt-call, salt-minion, postgres_mgmt_binaries, google_oslogin_)",
+      "regex": {
+        "pattern": "^(?:login_binaries|passwd_binaries|shadowutils_binaries|sudo|su|suexec|critical\\-stack|dzdo|rpm_binaries|deb_binaries|update\\-alternat|gem|npm|python_package_managers|sane\\-utils\\.post|alternatives|chef\\-client|apk|snapd|anacron|cron|crond|crontab|iptables|ps|lsb_release|check\\-new\\-relea|dumpe2fs|accounts\\-daemon|sshd|vsftpd|systemd|mysql_install_d|psql|screen|debconf\\-show|sa\\-update|pam\\-auth\\-update|pam\\-config|\\/usr\\/sbin\\/spamd|polkit\\-agent\\-he|lsattr|file|sosreport|scxcimservera|adclient|rtvscand|cockpit\\-session|userhelper|ossec\\-syscheckd|ash|bash|csh|ksh|sh|tcsh|zsh|dash|aide|aide\\.wrapper|update\\-aide\\.con|logcheck|syslog\\-summary|osqueryd|ossec\\-syscheckd|openvpn|update_conf|parse_mc|makemap_hash|newaliases|update_mk|update_tlsm4|update_db|update_mc|ssmtp\\.postinst|mailq|postalias|postfix\\.config\\.|postfix\\.config|postfix\\-script|postconf|nxexec|nxnode\\.bin|nxserver\\.bin|nxclient\\.bin|10_etc_sudoers\\.|10_passwd_group|in\\.proftpd|mandb|salt\\-call|salt\\-minion|pg_dumpall|pg_ctl|pg_lsclusters|pg_ctlcluster|google_oslogin_)$",
+        "flags": "s"
+      },
+      "meta": {
+        "lists": [
+          "user_mgmt_binaries",
+          "userexec_binaries",
+          "package_mgmt_binaries",
+          "cron_binaries",
+          "read_sensitive_file_binaries",
+          "shell_binaries",
+          "hids_binaries",
+          "vpn_binaries",
+          "mail_config_binaries",
+          "nomachine_binaries",
+          "sshkit_script_binaries",
+          "postgres_mgmt_binaries"
+        ]
+      }
+    },
+    {
+      "rule_id": 20095,
+      "field": "proc.name",
+      "predicate_id": 35,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "in",
+      "val": [
+        "cmp",
+        "cp"
+      ],
+      "text": "proc.name in(cmp, cp)",
+      "regex": {
+        "pattern": "^(?:cmp|cp)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20096,
+      "field": "proc.name",
+      "predicate_id": 37,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "in",
+      "val": [
+        "python",
+        "pypy",
+        "python3"
+      ],
+      "text": "proc.name in(python, pypy, python3)",
+      "regex": {
+        "pattern": "^(?:python|pypy|python3)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20097,
+      "field": "proc.name",
+      "predicate_id": 51,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "in",
+      "val": [
+        "cmp",
+        "cp"
+      ],
+      "text": "proc.name in(cmp, cp)",
+      "regex": {
+        "pattern": "^(?:cmp|cp)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20098,
+      "field": "proc.name",
+      "predicate_id": 66,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "in",
+      "val": [
+        "awk",
+        "cut",
+        "grep"
+      ],
+      "text": "proc.name in(awk,cut,grep)",
+      "regex": {
+        "pattern": "^(?:awk|cut|grep)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20099,
+      "field": "proc.name",
+      "predicate_id": 74,
+      "falco_rule": "Run shell untrusted",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "text": "proc.name in(shell_binaries)",
+      "regex": {
+        "pattern": "^(?:ash|bash|csh|ksh|sh|tcsh|zsh|dash)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "rule_id": 20100,
+      "field": "proc.name",
+      "predicate_id": 152,
+      "falco_rule": "Terminal shell in container",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "text": "proc.name in(shell_binaries)",
+      "regex": {
+        "pattern": "^(?:ash|bash|csh|ksh|sh|tcsh|zsh|dash)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "rule_id": 20101,
+      "field": "proc.name",
+      "predicate_id": 180,
+      "falco_rule": "Search Private Keys or Passwords",
+      "op": "in",
+      "val": [
+        "grep",
+        "egrep",
+        "fgrep"
+      ],
+      "text": "proc.name in(grep_binaries)",
+      "regex": {
+        "pattern": "^(?:grep|egrep|fgrep)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "grep_binaries"
+      }
+    },
+    {
+      "rule_id": 20102,
+      "field": "proc.name",
+      "predicate_id": 212,
+      "falco_rule": "Remove Bulk Data from Disk",
+      "op": "in",
+      "val": [
+        "shred",
+        "mkfs",
+        "mke2fs"
+      ],
+      "text": "proc.name in(data_remove_commands)",
+      "regex": {
+        "pattern": "^(?:shred|mkfs|mke2fs)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "data_remove_commands"
+      }
+    },
+    {
+      "rule_id": 20103,
+      "field": "proc.name",
+      "predicate_id": 258,
+      "falco_rule": "PTRACE attached to process",
+      "op": "in",
+      "val": [
+        "<NA>",
+        "N/A"
+      ],
+      "text": "proc.name in(\"<NA>\" ,\"N/A\")",
+      "regex": {
+        "pattern": "^(?:<NA>|N\\/A)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20104,
+      "field": "proc.name",
+      "predicate_id": 263,
+      "falco_rule": "PTRACE anti-debug attempt",
+      "op": "in",
+      "val": [
+        "<NA>",
+        "N/A"
+      ],
+      "text": "proc.name in(\"<NA>\" ,\"N/A\")",
+      "regex": {
+        "pattern": "^(?:<NA>|N\\/A)$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20105,
+      "field": "proc.name",
+      "predicate_id": 266,
+      "falco_rule": "Find AWS Credentials",
+      "op": "in",
+      "val": [
+        "grep",
+        "egrep",
+        "fgrep"
+      ],
+      "text": "proc.name in(grep_binaries)",
+      "regex": {
+        "pattern": "^(?:grep|egrep|fgrep)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "grep_binaries"
+      }
+    },
+    {
+      "rule_id": 20106,
+      "field": "proc.name",
+      "predicate_id": 279,
+      "falco_rule": "Execution from /dev/shm",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "text": "proc.name in(shell_binaries)",
+      "regex": {
+        "pattern": "^(?:ash|bash|csh|ksh|sh|tcsh|zsh|dash)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "rule_id": 20107,
+      "field": "proc.name",
+      "predicate_id": 281,
+      "falco_rule": "Execution from /dev/shm",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "text": "proc.name in(shell_binaries)",
+      "regex": {
+        "pattern": "^(?:ash|bash|csh|ksh|sh|tcsh|zsh|dash)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "rule_id": 20108,
+      "field": "proc.name",
+      "predicate_id": 283,
+      "falco_rule": "Execution from /dev/shm",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "text": "proc.name in(shell_binaries)",
+      "regex": {
+        "pattern": "^(?:ash|bash|csh|ksh|sh|tcsh|zsh|dash)$",
+        "flags": "s"
+      },
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "rule_id": 20109,
+      "field": "proc.pcmdline",
+      "predicate_id": 59,
+      "falco_rule": "Read sensitive file untrusted",
+      "op": "startswith",
+      "val": "perl /opt/psa/admin/bin/plesk_agent_manager",
+      "text": "proc.pcmdline startswith \"perl /opt/psa/admin/bin/plesk_agent_manager\"",
+      "regex": {
+        "pattern": "^perl\\ \\/opt\\/psa\\/admin\\/bin\\/plesk_agent_manager",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20110,
+      "field": "proc.pcmdline",
+      "predicate_id": 78,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "org.apache.zookeeper.server",
+      "text": "proc.pcmdline contains org.apache.zookeeper.server",
+      "regex": {
+        "pattern": "org\\.apache\\.zookeeper\\.server",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20111,
+      "field": "proc.pcmdline",
+      "predicate_id": 80,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "kafka.Kafka",
+      "text": "proc.pcmdline contains kafka.Kafka",
+      "regex": {
+        "pattern": "kafka\\.Kafka",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20112,
+      "field": "proc.pcmdline",
+      "predicate_id": 82,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "org.elasticsearch.bootstrap.Elasticsearch",
+      "text": "proc.pcmdline contains org.elasticsearch.bootstrap.Elasticsearch",
+      "regex": {
+        "pattern": "org\\.elasticsearch\\.bootstrap\\.Elasticsearch",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20113,
+      "field": "proc.pcmdline",
+      "predicate_id": 84,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "activemq.jar",
+      "text": "proc.pcmdline contains activemq.jar",
+      "regex": {
+        "pattern": "activemq\\.jar",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20114,
+      "field": "proc.pcmdline",
+      "predicate_id": 86,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "-Dcassandra.config.loader",
+      "text": "proc.pcmdline contains \"-Dcassandra.config.loader\"",
+      "regex": {
+        "pattern": "\\-Dcassandra\\.config\\.loader",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20115,
+      "field": "proc.pcmdline",
+      "predicate_id": 87,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "org.apache.cassandra.service.CassandraDaemon",
+      "text": "proc.pcmdline contains org.apache.cassandra.service.CassandraDaemon",
+      "regex": {
+        "pattern": "org\\.apache\\.cassandra\\.service\\.CassandraDaemon",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20116,
+      "field": "proc.pcmdline",
+      "predicate_id": 89,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "org.jboss",
+      "text": "proc.pcmdline contains org.jboss",
+      "regex": {
+        "pattern": "org\\.jboss",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20117,
+      "field": "proc.pcmdline",
+      "predicate_id": 91,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "com.sun.enterprise.glassfish",
+      "text": "proc.pcmdline contains com.sun.enterprise.glassfish",
+      "regex": {
+        "pattern": "com\\.sun\\.enterprise\\.glassfish",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20118,
+      "field": "proc.pcmdline",
+      "predicate_id": 93,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "org.apache.hadoop",
+      "text": "proc.pcmdline contains org.apache.hadoop",
+      "regex": {
+        "pattern": "org\\.apache\\.hadoop",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20119,
+      "field": "proc.pcmdline",
+      "predicate_id": 95,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "com.datastax",
+      "text": "proc.pcmdline contains com.datastax",
+      "regex": {
+        "pattern": "com\\.datastax",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20120,
+      "field": "proc.pcmdline",
+      "predicate_id": 98,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": "org.apache.catalina.startup.Bootstrap",
+      "text": "proc.pcmdline contains org.apache.catalina.startup.Bootstrap",
+      "regex": {
+        "pattern": "org\\.apache\\.catalina\\.startup\\.Bootstrap",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20121,
+      "field": "proc.pcmdline",
+      "predicate_id": 122,
+      "falco_rule": "Run shell untrusted",
+      "op": "startswith",
+      "val": "python3 /marathon-lb/marathon_lb.py",
+      "text": "proc.pcmdline startswith \"python3 /marathon-lb/marathon_lb.py\"",
+      "regex": {
+        "pattern": "^python3\\ \\/marathon\\-lb\\/marathon_lb\\.py",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20122,
+      "field": "proc.pcmdline",
+      "predicate_id": 139,
+      "falco_rule": "Run shell untrusted",
+      "op": "contains",
+      "val": " -jar -Dappdynamics",
+      "text": "proc.pcmdline contains \" -jar -Dappdynamics\"",
+      "regex": {
+        "pattern": "\\ \\-jar\\ \\-Dappdynamics",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20123,
+      "field": "proc.pexe",
+      "predicate_id": 77,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20124,
+      "field": "proc.pexe",
+      "predicate_id": 79,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20125,
+      "field": "proc.pexe",
+      "predicate_id": 81,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20126,
+      "field": "proc.pexe",
+      "predicate_id": 83,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20127,
+      "field": "proc.pexe",
+      "predicate_id": 85,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20128,
+      "field": "proc.pexe",
+      "predicate_id": 88,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20129,
+      "field": "proc.pexe",
+      "predicate_id": 90,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20130,
+      "field": "proc.pexe",
+      "predicate_id": 92,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20131,
+      "field": "proc.pexe",
+      "predicate_id": 94,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20132,
+      "field": "proc.pexe",
+      "predicate_id": 97,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    },
+    {
+      "rule_id": 20133,
+      "field": "proc.pexe",
+      "predicate_id": 138,
+      "falco_rule": "Run shell untrusted",
+      "op": "endswith",
+      "val": "java",
+      "text": "proc.pexe endswith java",
+      "regex": {
+        "pattern": "java$",
+        "flags": "s"
+      },
+      "meta": null
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# field=fd.snet
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=305 op=in val_norm=10.0.0.0/8172.16.0.0/12192.168.0.0/16 falco_rule=Disallowed SSH Connection Non Standard Port
+20057, /^(?:10\.0\.0\.0\/8|172\.16\.0\.0\/12|192\.168\.0\.0\/16)$/s

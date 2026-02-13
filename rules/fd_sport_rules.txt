@@ -1,0 +1,5 @@
+# field=fd.sport
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=310 op=in val_norm=443444453808080844388 falco_rule=Disallowed SSH Connection Non Standard Port
+20058, /^(?:443|4444|53|80|8080|8443|88)$/s

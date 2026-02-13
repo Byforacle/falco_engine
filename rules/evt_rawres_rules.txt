@@ -1,0 +1,5 @@
+# field=evt.rawres
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=229 op=in val_norm=012 falco_rule=Redirect STDOUT/STDIN to Network Connection in Container
+20017, /^(?:0|1|2)$/s

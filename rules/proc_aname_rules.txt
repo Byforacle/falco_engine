@@ -1,0 +1,9 @@
+# field=proc.aname
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=76 op=in val_norm=PM2consuldb_server_binariesflanneldfluentdhttp_server_binariesmail_binariesnosql_server_binariesrunsvsmbdsplunkd falco_rule=Run shell untrusted
+20060, /^(?:PM2|consul|db_server_binaries|flanneld|fluentd|http_server_binaries|mail_binaries|nosql_server_binaries|runsv|smbd|splunkd)$/s
+# predicate_id=104 op=in val_norm=unicorn_launche falco_rule=Run shell untrusted
+20061, /^(?:unicorn_launche)$/s
+# predicate_id=114 op=in val_norm=alternativesapkchef-clientdeb_binariesgemneedrestartnpmpython_package_managersrpm_binariessane-utils.postsnapdupdate-alternat falco_rule=Run shell untrusted
+20062, /^(?:alternatives|apk|chef\-client|deb_binaries|gem|needrestart|npm|python_package_managers|rpm_binaries|sane\-utils\.post|snapd|update\-alternat)$/s

@@ -1,0 +1,47 @@
+# field=evt.type
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=1 op=in val_norm=openopenatopenat2 falco_rule=Directory traversal monitored file read
+20019, /^(?:open|openat|openat2)$/s
+# predicate_id=5 op=in val_norm=openopenatopenat2 falco_rule=Directory traversal monitored file read
+20020, /^(?:open|openat|openat2)$/s
+# predicate_id=17 op=in val_norm=openopenatopenat2 falco_rule=Read sensitive file trusted after startup
+20021, /^(?:open|openat|openat2)$/s
+# predicate_id=27 op=in val_norm=openopenatopenat2 falco_rule=Read sensitive file untrusted
+20022, /^(?:open|openat|openat2)$/s
+# predicate_id=72 op=in val_norm=execveexecveat falco_rule=Run shell untrusted
+20023, /^(?:execve|execveat)$/s
+# predicate_id=141 op=in val_norm=execveexecveat falco_rule=System user interactive
+20024, /^(?:execve|execveat)$/s
+# predicate_id=149 op=in val_norm=execveexecveat falco_rule=Terminal shell in container
+20025, /^(?:execve|execveat)$/s
+# predicate_id=166 op=in val_norm=execveexecveat falco_rule=Netcat Remote Code Execution in Container
+20026, /^(?:execve|execveat)$/s
+# predicate_id=178 op=in val_norm=execveexecveat falco_rule=Search Private Keys or Passwords
+20027, /^(?:execve|execveat)$/s
+# predicate_id=195 op=in val_norm=openopenatopenat2 falco_rule=Clear Log Activities
+20028, /^(?:open|openat|openat2)$/s
+# predicate_id=210 op=in val_norm=execveexecveat falco_rule=Remove Bulk Data from Disk
+20029, /^(?:execve|execveat)$/s
+# predicate_id=214 op=in val_norm=symlinksymlinkat falco_rule=Create Symlink Over Sensitive Files
+20030, /^(?:symlink|symlinkat)$/s
+# predicate_id=218 op=in val_norm=linklinkat falco_rule=Create Hardlink Over Sensitive Files
+20031, /^(?:link|linkat)$/s
+# predicate_id=226 op=in val_norm=dupdup2dup3 falco_rule=Redirect STDOUT/STDIN to Network Connection in Container
+20032, /^(?:dup|dup2|dup3)$/s
+# predicate_id=232 op=in val_norm=finit_moduleinit_module falco_rule=Linux Kernel Module Injection Detected
+20033, /^(?:finit_module|init_module)$/s
+# predicate_id=237 op=in val_norm=execveexecveat falco_rule=Debugfs Launched in Privileged Container
+20034, /^(?:execve|execveat)$/s
+# predicate_id=242 op=in val_norm=openopenatopenat2 falco_rule=Detect release_agent File Container Escapes
+20035, /^(?:open|openat|openat2)$/s
+# predicate_id=264 op=in val_norm=execveexecveat falco_rule=Find AWS Credentials
+20036, /^(?:execve|execveat)$/s
+# predicate_id=274 op=in val_norm=execveexecveat falco_rule=Execution from /dev/shm
+20037, /^(?:execve|execveat)$/s
+# predicate_id=288 op=in val_norm=execveexecveat falco_rule=Drop and execute new binary in container
+20038, /^(?:execve|execveat)$/s
+# predicate_id=296 op=in val_norm=sendmsgsendto falco_rule=Disallowed SSH Connection Non Standard Port
+20039, /^(?:sendmsg|sendto)$/s
+# predicate_id=311 op=in val_norm=execveexecveat falco_rule=Fileless execution via memfd_create
+20040, /^(?:execve|execveat)$/s

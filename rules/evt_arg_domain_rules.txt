@@ -1,0 +1,5 @@
+# field=evt.arg.domain
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=224 op=contains val_norm=AF_PACKET falco_rule=Packet socket created in container
+20006, /AF_PACKET/s

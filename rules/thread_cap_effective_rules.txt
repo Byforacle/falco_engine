@@ -1,0 +1,9 @@
+# field=thread.cap_effective
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=235 op=icontains val_norm=sys_module falco_rule=Linux Kernel Module Injection Detected
+20175, /(?i)sys_module/s
+# predicate_id=249 op=contains val_norm=CAP_DAC_OVERRIDE falco_rule=Detect release_agent File Container Escapes
+20176, /CAP_DAC_OVERRIDE/s
+# predicate_id=250 op=contains val_norm=CAP_SYS_ADMIN falco_rule=Detect release_agent File Container Escapes
+20177, /CAP_SYS_ADMIN/s

@@ -1,0 +1,5 @@
+# field=evt.res
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=8 op=startswith val_norm=E falco_rule=Directory traversal monitored file read
+20018, /^E/s

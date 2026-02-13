@@ -1,0 +1,7 @@
+# field=evt.arg.target
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=216 op=in val_norm=/etc/pam.conf/etc/security/pwquality.conf/etc/shadow/etc/sudoers falco_rule=Create Symlink Over Sensitive Files
+20015, /^(?:\/etc\/pam\.conf|\/etc\/security\/pwquality\.conf|\/etc\/shadow|\/etc\/sudoers)$/s
+# predicate_id=217 op=in val_norm=//etc/etc//root/root/ falco_rule=Create Symlink Over Sensitive Files
+20016, /^(?:\/|\/etc|\/etc\/|\/root|\/root\/)$/s

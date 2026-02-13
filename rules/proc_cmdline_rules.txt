@@ -1,0 +1,49 @@
+# field=proc.cmdline
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=38 op=contains val_norm=ansible falco_rule=Read sensitive file untrusted
+20099, /ansible/s
+# predicate_id=58 op=startswith val_norm=perl /opt/psa/admin/bin/plesk_agent_manager falco_rule=Read sensitive file untrusted
+20100, /^perl\ \/opt\/psa\/admin\/bin\/plesk_agent_manager/s
+# predicate_id=60 op=startswith val_norm=perl /usr/bin/updmap falco_rule=Read sensitive file untrusted
+20101, /^perl\ \/usr\/bin\/updmap/s
+# predicate_id=61 op=startswith val_norm=perl /opt/VRTSsfmh/bin/mh_driver.pl falco_rule=Read sensitive file untrusted
+20102, /^perl\ \/opt\/VRTSsfmh\/bin\/mh_driver\.pl/s
+# predicate_id=62 op=startswith val_norm=perl /usr/share/centrifydc falco_rule=Read sensitive file untrusted
+20103, /^perl\ \/usr\/share\/centrifydc/s
+# predicate_id=103 op=in val_norm=bash -c id -Gn kafadminsh -c  -t -ish -c /bin/hostname -f 2> /dev/nullsh -c /bin/sh -c 'date +%%s'sh -c /sbin/ldconfig -p 2>/dev/nullsh -c /usr/share/lighttpd/create-mime.conf.plsh -c LANG=C /sbin/ldconfig -p 2>/dev/nullsh -c LC_ALL=C LANG=C /sbin/ldconfig -p 2>/dev/nullsh -c crontab -l 2sh -c getconf CLK_TCKsh -c getconf PAGESIZEsh -c locale -ash -c lsb_release -ash -c lsb_release -is 2>/dev/nullsh -c node $NODE_DEBUG_OPTION index.js sh -c node -e \"require('nan')\"sh -c node -e \"require('nan')\")sh -c node ./src/start.jssh -c node app.jssh -c node indexsh -c node index.jssh -c node_modules/.bin/bower-installersh -c openssl versionsh -c ruby -v 2>&1sh -c stty -a 2>/dev/nullsh -c stty -a < /dev/ttysh -c stty -g < /dev/ttysh -c uname -a 2>&1sh -c uname -p 2> /dev/nullsh -c uname -r 2>&1sh -c uname -s 2>&1sh -c uname -v 2>&1sh -c whoami falco_rule=Run shell untrusted
+20104, /^(?:bash\ \-c\ id\ \-Gn\ kafadmin|sh\ \-c\ \ \-t\ \-i|sh\ \-c\ \/bin\/hostname\ \-f\ 2>\ \/dev\/null|sh\ \-c\ \/bin\/sh\ \-c\ 'date\ \+%%s'|sh\ \-c\ \/sbin\/ldconfig\ \-p\ 2>\/dev\/null|sh\ \-c\ \/usr\/share\/lighttpd\/create\-mime\.conf\.pl|sh\ \-c\ LANG=C\ \/sbin\/ldconfig\ \-p\ 2>\/dev\/null|sh\ \-c\ LC_ALL=C\ LANG=C\ \/sbin\/ldconfig\ \-p\ 2>\/dev\/null|sh\ \-c\ crontab\ \-l\ 2|sh\ \-c\ getconf\ CLK_TCK|sh\ \-c\ getconf\ PAGESIZE|sh\ \-c\ locale\ \-a|sh\ \-c\ lsb_release\ \-a|sh\ \-c\ lsb_release\ \-is\ 2>\/dev\/null|sh\ \-c\ node\ \$NODE_DEBUG_OPTION\ index\.js\ |sh\ \-c\ node\ \-e\ \\"require\('nan'\)\\"|sh\ \-c\ node\ \-e\ \\"require\('nan'\)\\"\)|sh\ \-c\ node\ \.\/src\/start\.js|sh\ \-c\ node\ app\.js|sh\ \-c\ node\ index|sh\ \-c\ node\ index\.js|sh\ \-c\ node_modules\/\.bin\/bower\-installer|sh\ \-c\ openssl\ version|sh\ \-c\ ruby\ \-v\ 2>\&1|sh\ \-c\ stty\ \-a\ 2>\/dev\/null|sh\ \-c\ stty\ \-a\ <\ \/dev\/tty|sh\ \-c\ stty\ \-g\ <\ \/dev\/tty|sh\ \-c\ uname\ \-a\ 2>\&1|sh\ \-c\ uname\ \-p\ 2>\ \/dev\/null|sh\ \-c\ uname\ \-r\ 2>\&1|sh\ \-c\ uname\ \-s\ 2>\&1|sh\ \-c\ uname\ \-v\ 2>\&1|sh\ \-c\ whoami)$/s
+# predicate_id=106 op=startswith val_norm=sh -c curl falco_rule=Run shell untrusted
+20105, /^sh\ \-c\ curl/s
+# predicate_id=107 op=startswith val_norm=sh -c nc falco_rule=Run shell untrusted
+20106, /^sh\ \-c\ nc/s
+# predicate_id=109 op=startswith val_norm=sh -c /bin/consul-alerts falco_rule=Run shell untrusted
+20107, /^sh\ \-c\ \/bin\/consul\-alerts/s
+# predicate_id=111 op=contains val_norm=/usr/sbin/nginx -c /etc/nginx/nginx.conf falco_rule=Run shell untrusted
+20108, /\/usr\/sbin\/nginx\ \-c\ \/etc\/nginx\/nginx\.conf/s
+# predicate_id=113 op=startswith val_norm=sh -c /usr/local/bin/aws s3 cp falco_rule=Run shell untrusted
+20109, /^sh\ \-c\ \/usr\/local\/bin\/aws\ s3\ cp/s
+# predicate_id=115 op=startswith val_norm=sh -c serf falco_rule=Run shell untrusted
+20110, /^sh\ \-c\ serf/s
+# predicate_id=116 op=startswith val_norm=sh -c kill -0  falco_rule=Run shell untrusted
+20111, /^sh\ \-c\ kill\ \-0\ /s
+# predicate_id=124 op=startswith val_norm=sh -c /opt/splunkforwarder falco_rule=Run shell untrusted
+20112, /^sh\ \-c\ \/opt\/splunkforwarder/s
+# predicate_id=126 op=startswith val_norm=sh -c envdir /etc/wal-e.d/env /usr/local/bin/wal-e falco_rule=Run shell untrusted
+20113, /^sh\ \-c\ envdir\ \/etc\/wal\-e\.d\/env\ \/usr\/local\/bin\/wal\-e/s
+# predicate_id=127 op=startswith val_norm=sh -c envdir \"/run/etc/wal-e.d/env\" wal-g wal-push falco_rule=Run shell untrusted
+20114, /^sh\ \-c\ envdir\ \\"\/run\/etc\/wal\-e\.d\/env\\"\ wal\-g\ wal\-push/s
+# predicate_id=129 op=contains val_norm=redis-server.post-up.d falco_rule=Run shell untrusted
+20115, /redis\-server\.post\-up\.d/s
+# predicate_id=130 op=contains val_norm=redis-server.pre-up.d falco_rule=Run shell untrusted
+20116, /redis\-server\.pre\-up\.d/s
+# predicate_id=132 op=startswith val_norm=sh -c exec ps falco_rule=Run shell untrusted
+20117, /^sh\ \-c\ exec\ ps/s
+# predicate_id=133 op=startswith val_norm=sh -c exec inet_gethost falco_rule=Run shell untrusted
+20118, /^sh\ \-c\ exec\ inet_gethost/s
+# predicate_id=137 op=startswith val_norm=sh -c  falco_rule=Run shell untrusted
+20119, /^sh\ \-c\ /s
+# predicate_id=170 op=contains val_norm= -e falco_rule=Netcat Remote Code Execution in Container
+20120, /\ \-e/s
+# predicate_id=171 op=contains val_norm= -c falco_rule=Netcat Remote Code Execution in Container
+20121, /\ \-c/s

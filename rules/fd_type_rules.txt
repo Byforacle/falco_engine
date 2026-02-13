@@ -1,0 +1,5 @@
+# field=fd.type
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=230 op=in val_norm=ipv4ipv6 falco_rule=Redirect STDOUT/STDIN to Network Connection in Container
+20059, /^(?:ipv4|ipv6)$/s

@@ -1,0 +1,5 @@
+# field=evt.arg.oldpath
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=220 op=in val_norm=/etc/pam.conf/etc/security/pwquality.conf/etc/shadow/etc/sudoers falco_rule=Create Hardlink Over Sensitive Files
+20008, /^(?:\/etc\/pam\.conf|\/etc\/security\/pwquality\.conf|\/etc\/shadow|\/etc\/sudoers)$/s

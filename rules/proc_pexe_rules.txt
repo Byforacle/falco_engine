@@ -1,0 +1,25 @@
+# field=proc.pexe
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=77 op=endswith val_norm=java falco_rule=Run shell untrusted
+20158, /java$/s
+# predicate_id=79 op=endswith val_norm=java falco_rule=Run shell untrusted
+20159, /java$/s
+# predicate_id=81 op=endswith val_norm=java falco_rule=Run shell untrusted
+20160, /java$/s
+# predicate_id=83 op=endswith val_norm=java falco_rule=Run shell untrusted
+20161, /java$/s
+# predicate_id=85 op=endswith val_norm=java falco_rule=Run shell untrusted
+20162, /java$/s
+# predicate_id=88 op=endswith val_norm=java falco_rule=Run shell untrusted
+20163, /java$/s
+# predicate_id=90 op=endswith val_norm=java falco_rule=Run shell untrusted
+20164, /java$/s
+# predicate_id=92 op=endswith val_norm=java falco_rule=Run shell untrusted
+20165, /java$/s
+# predicate_id=94 op=endswith val_norm=java falco_rule=Run shell untrusted
+20166, /java$/s
+# predicate_id=97 op=endswith val_norm=java falco_rule=Run shell untrusted
+20167, /java$/s
+# predicate_id=138 op=endswith val_norm=java falco_rule=Run shell untrusted
+20168, /java$/s

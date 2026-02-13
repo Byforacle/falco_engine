@@ -1,0 +1,17 @@
+/home/alice/falco/build/jsoncpp-prefix/src/lib/pkgconfig/jsoncpp.pc
+/home/alice/falco/build/jsoncpp-prefix/src/lib/cmake/jsoncpp/jsoncpp-targets.cmake
+/home/alice/falco/build/jsoncpp-prefix/src/lib/cmake/jsoncpp/jsoncpp-targets-release.cmake
+/home/alice/falco/build/jsoncpp-prefix/src/lib/cmake/jsoncpp/jsoncppConfigVersion.cmake
+/home/alice/falco/build/jsoncpp-prefix/src/lib/cmake/jsoncpp/jsoncppConfig.cmake
+/home/alice/falco/build/jsoncpp-prefix/src/lib/cmake/jsoncpp/jsoncpp-namespaced-targets.cmake
+/home/alice/falco/build/jsoncpp-prefix/src/lib/libjsoncpp.a
+/home/alice/falco/build/jsoncpp-prefix/src/include/json/allocator.h
+/home/alice/falco/build/jsoncpp-prefix/src/include/json/assertions.h
+/home/alice/falco/build/jsoncpp-prefix/src/include/json/config.h
+/home/alice/falco/build/jsoncpp-prefix/src/include/json/forwards.h
+/home/alice/falco/build/jsoncpp-prefix/src/include/json/json.h
+/home/alice/falco/build/jsoncpp-prefix/src/include/json/json_features.h
+/home/alice/falco/build/jsoncpp-prefix/src/include/json/reader.h
+/home/alice/falco/build/jsoncpp-prefix/src/include/json/value.h
+/home/alice/falco/build/jsoncpp-prefix/src/include/json/version.h
+/home/alice/falco/build/jsoncpp-prefix/src/include/json/writer.h

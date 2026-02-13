@@ -1,0 +1,58 @@
+# Sysdig textual event parsing: prefer many narrow patterns; values will be cut from matched spans.
+
+# Header skeleton (helps ensure it's a sysdig line)
+4000, /^[0-9]+\s+[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]+\s+[0-9]+\s+[A-Za-z0-9._-]+\s+\([0-9]+\)\s+[<>]\s+\w+/
+
+# Direction + evt.type tokens (we'll still compute evt_type precisely by CPU slicing, DPU for presence)
+4010, /\s>\s+ptrace\b/
+4011, /\s<\s+ptrace\b/
+4012, /\s>\s+openat\b/
+4013, /\s<\s+openat\b/
+4014, /\s>\s+execve\b/
+4015, /\s<\s+execve\b/
+4016, /\s<\s+linkat\b/
+4017, /\s<\s+symlinkat\b/
+4018, /\s<\s+connect\b/
+4019, /\s>\s+connect\b/
+
+# Common key-value spans
+4100, /request=[0-9]+\([A-Z_]+\)/
+4101, /name=\/[^ ]+/
+4102, /flags=[A-Z0-9_|()]+/
+4103, /exe=[^ ]+/
+4104, /args=[^ ]+/
+4105, /res=[^ ]+/
+4106, /pid=[0-9]+(\([^)]+\))?/
+# e.g., olddir=-100(AT_FDCWD) -> we slice the inner name from (...)
+4107, /olddir=[^ ]+\([^)]+\)/     
+4108, /target=\/[^ ]+/
+4109, /linkpath=\/[^ ]+/
+4110, /tuple=[^ ]+/
+4111, /fd=[^ ]+/
+4112, /tty=[0-9]+/
+4113, /request=[0-9]+\(PTRACE_TRACEME\)/ 
+4114, /request=[0-9]+\(PTRACE_ATTACH\)/ 
+4115, /request=[0-9]+\(PTRACE_POKETEXT\)/
+4116, /request=[0-9]+\(PTRACE_POKEDATA\)/
+4117, /request=[0-9]+\(PTRACE_SEIZE\)/
+4118, /request=[0-9]+\(PTRACE_SETREGS\)/
+
+# Specific flags/artefacts
+4200, /O_TRUNC/
+4201, /EXE_FROM_MEMFD/
+
+# Sensitive paths
+4300, /\/etc\/shadow\b/
+4301, /\/etc\/\.\.\/etc\/\.\.\/etc\/shadow/
+
+# Useful procs (quick heuristics)
+4400, /\sfind\s/
+4401, /\sssh\s/
+# typo guard; real is shred but keep diverse tokens small cost
+4402, /\sshard\s/   
+4403, /\sshr(e|)d\b/
+4404, /\sevent-generator\b/
+4405, /\sgrep\s/
+
+# Key patterns in args for secrets scanning
+4500, /BEGIN\s+(OPENSSH\s+)?RSA?\s*PRIVATE/

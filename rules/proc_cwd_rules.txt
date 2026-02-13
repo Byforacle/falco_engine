@@ -1,0 +1,7 @@
+# field=proc.cwd
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=277 op=startswith val_norm=/dev/shm/ falco_rule=Execution from /dev/shm
+20122, /^\/dev\/shm\//s
+# predicate_id=285 op=startswith val_norm=/dev/shm/ falco_rule=Execution from /dev/shm
+20123, /^\/dev\/shm\//s

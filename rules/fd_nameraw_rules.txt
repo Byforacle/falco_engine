@@ -1,0 +1,7 @@
+# field=fd.nameraw
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=14 op=contains val_norm=../ falco_rule=Directory traversal monitored file read
+20055, /\.\.\//s
+# predicate_id=15 op=glob val_norm=*../*../* falco_rule=Directory traversal monitored file read
+20056, /^.*\.\.\/.*\.\.\/.*$/s

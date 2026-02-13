@@ -1,0 +1,42 @@
+#subset_id,rule_id,regex_rule_id,rule_direction,rule
+1,4000,4000,0,/^[0-9]+\s+[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]+\s+[0-9]+\s+[A-Za-z0-9._-]+\s+\([0-9]+\)\s+[<>]\s+\w+/s
+1,4010,4010,0,/\s>\s+ptrace\b/s
+1,4011,4011,0,/\s<\s+ptrace\b/s
+1,4012,4012,0,/\s>\s+openat\b/s
+1,4013,4013,0,/\s<\s+openat\b/s
+1,4014,4014,0,/\s>\s+execve\b/s
+1,4015,4015,0,/\s<\s+execve\b/s
+1,4016,4016,0,/\s<\s+linkat\b/s
+1,4017,4017,0,/\s<\s+symlinkat\b/s
+1,4018,4018,0,/\s<\s+connect\b/s
+1,4019,4019,0,/\s>\s+connect\b/s
+1,4100,4100,0,/request=[0-9]+\([A-Z_]+\)/s
+1,4101,4101,0,/name=\/[^ ]+/s
+1,4102,4102,0,/flags=[A-Z0-9_|()]+/s
+1,4103,4103,0,/exe=[^ ]+/s
+1,4104,4104,0,/args=[^ ]+/s
+1,4105,4105,0,/res=[^ ]+/s
+1,4106,4106,0,/pid=[0-9]+(\([^)]+\))?/s
+1,4107,4107,0,/olddir=[^ ]+\([^)]+\)/s
+1,4108,4108,0,/target=\/[^ ]+/s
+1,4109,4109,0,/linkpath=\/[^ ]+/s
+1,4110,4110,0,/tuple=[^ ]+/s
+1,4111,4111,0,/fd=[^ ]+/s
+1,4112,4112,0,/tty=[0-9]+/s
+1,4113,4113,0,/request=[0-9]+\(PTRACE_TRACEME\)/s
+1,4114,4114,0,/request=[0-9]+\(PTRACE_ATTACH\)/s
+1,4115,4115,0,/request=[0-9]+\(PTRACE_POKETEXT\)/s
+1,4116,4116,0,/request=[0-9]+\(PTRACE_POKEDATA\)/s
+1,4117,4117,0,/request=[0-9]+\(PTRACE_SEIZE\)/s
+1,4118,4118,0,/request=[0-9]+\(PTRACE_SETREGS\)/s
+1,4200,4200,0,/O_TRUNC/s
+1,4201,4201,0,/EXE_FROM_MEMFD/s
+1,4300,4300,0,/\/etc\/shadow\b/s
+1,4301,4301,0,/\/etc\/\.\.\/etc\/\.\.\/etc\/shadow/s
+1,4400,4400,0,/\sfind\s/s
+1,4401,4401,0,/\sssh\s/s
+1,4402,4402,0,/\sshard\s/s
+1,4403,4403,0,/\sshr(e|)d\b/s
+1,4404,4404,0,/\sevent-generator\b/s
+1,4405,4405,0,/\sgrep\s/s
+1,4500,4500,0,/BEGIN\s+(OPENSSH\s+)?RSA?\s*PRIVATE/s

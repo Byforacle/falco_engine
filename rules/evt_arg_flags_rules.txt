@@ -1,0 +1,5 @@
+# field=evt.arg.flags
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=201 op=contains val_norm=O_TRUNC falco_rule=Clear Log Activities
+20007, /O_TRUNC/s

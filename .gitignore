@@ -1,0 +1,5 @@
+build/
+regex_rules/generated/
+regex_rules/autogen/
+.vscode/
+logs/

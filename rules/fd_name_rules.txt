@@ -1,0 +1,23 @@
+# field=fd.name
+# format: rule_id, /pattern/flags
+# each rule has a preceding comment with predicate_id
+# predicate_id=9 op=startswith val_norm=/etc/ falco_rule=Directory traversal monitored file read
+20045, /^\/etc\//s
+# predicate_id=10 op=contains val_norm=/.ssh/ falco_rule=Directory traversal monitored file read
+20046, /\/\.ssh\//s
+# predicate_id=11 op=glob val_norm=/home/*/.ssh/* falco_rule=Directory traversal monitored file read
+20047, /^\/home\/.*\/\.ssh\/.*$/s
+# predicate_id=12 op=startswith val_norm=/root/.ssh falco_rule=Directory traversal monitored file read
+20048, /^\/root\/\.ssh/s
+# predicate_id=13 op=contains val_norm=id_rsa falco_rule=Directory traversal monitored file read
+20049, /id_rsa/s
+# predicate_id=21 op=in val_norm=/etc/pam.conf/etc/security/pwquality.conf/etc/shadow/etc/sudoers falco_rule=Read sensitive file trusted after startup
+20050, /^(?:\/etc\/pam\.conf|\/etc\/security\/pwquality\.conf|\/etc\/shadow|\/etc\/sudoers)$/s
+# predicate_id=31 op=in val_norm=/etc/pam.conf/etc/security/pwquality.conf/etc/shadow/etc/sudoers falco_rule=Read sensitive file untrusted
+20051, /^(?:\/etc\/pam\.conf|\/etc\/security\/pwquality\.conf|\/etc\/shadow|\/etc\/sudoers)$/s
+# predicate_id=203 op=startswith val_norm=/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/ falco_rule=Clear Log Activities
+20052, /^\/var\/lib\/containerd\/io\.containerd\.snapshotter\.v1\.overlayfs\/snapshots\//s
+# predicate_id=204 op=startswith val_norm=/var/lib/containerd/tmpmounts/ falco_rule=Clear Log Activities
+20053, /^\/var\/lib\/containerd\/tmpmounts\//s
+# predicate_id=247 op=endswith val_norm=release_agent falco_rule=Detect release_agent File Container Escapes
+20054, /release_agent$/s

@@ -1,0 +1,7111 @@
+{
+  "source": "rules/falco_rules.yaml",
+  "stats": {
+    "rules_total": 25,
+    "predicates_total": 314,
+    "predicates_parsed": 314,
+    "predicates_unknown": 0,
+    "unknown_atoms_samples": [],
+    "parsed_ratio": 1.0
+  },
+  "macros": {
+    "count": 86
+  },
+  "lists": {
+    "count": 49
+  },
+  "predicates": [
+    {
+      "id": 1,
+      "rule": "Directory traversal monitored file read",
+      "text": "evt.type in(open,openat,openat2)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 2,
+      "rule": "Directory traversal monitored file read",
+      "text": "evt.is_open_read=true",
+      "field": "evt.is_open_read",
+      "op": "=",
+      "val": "true",
+      "dpu_candidate": false
+    },
+    {
+      "id": 3,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.typechar='f'",
+      "field": "fd.typechar",
+      "op": "=",
+      "val": "f",
+      "dpu_candidate": false
+    },
+    {
+      "id": 4,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.num>=0",
+      "field": "fd.num",
+      "op": ">=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 5,
+      "rule": "Directory traversal monitored file read",
+      "text": "evt.type in(open,openat,openat2)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 6,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.typechar='f'",
+      "field": "fd.typechar",
+      "op": "=",
+      "val": "f",
+      "dpu_candidate": false
+    },
+    {
+      "id": 7,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.num=-1",
+      "field": "fd.num",
+      "op": "=",
+      "val": "-1",
+      "dpu_candidate": false
+    },
+    {
+      "id": 8,
+      "rule": "Directory traversal monitored file read",
+      "text": "evt.res startswith E",
+      "field": "evt.res",
+      "op": "startswith",
+      "val": "E",
+      "dpu_candidate": true
+    },
+    {
+      "id": 9,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.name startswith /etc/",
+      "field": "fd.name",
+      "op": "startswith",
+      "val": "/etc/",
+      "dpu_candidate": true
+    },
+    {
+      "id": 10,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.name contains '/.ssh/'",
+      "field": "fd.name",
+      "op": "contains",
+      "val": "/.ssh/",
+      "dpu_candidate": true
+    },
+    {
+      "id": 11,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.name glob '/home/*/.ssh/*'",
+      "field": "fd.name",
+      "op": "glob",
+      "val": "/home/*/.ssh/*",
+      "dpu_candidate": true
+    },
+    {
+      "id": 12,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.name startswith /root/.ssh",
+      "field": "fd.name",
+      "op": "startswith",
+      "val": "/root/.ssh",
+      "dpu_candidate": true
+    },
+    {
+      "id": 13,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.name contains \"id_rsa\"",
+      "field": "fd.name",
+      "op": "contains",
+      "val": "id_rsa",
+      "dpu_candidate": true
+    },
+    {
+      "id": 14,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.nameraw contains '../'",
+      "field": "fd.nameraw",
+      "op": "contains",
+      "val": "../",
+      "dpu_candidate": true
+    },
+    {
+      "id": 15,
+      "rule": "Directory traversal monitored file read",
+      "text": "fd.nameraw glob '*../*../*'",
+      "field": "fd.nameraw",
+      "op": "glob",
+      "val": "*../*../*",
+      "dpu_candidate": true
+    },
+    {
+      "id": 16,
+      "rule": "Directory traversal monitored file read",
+      "text": "proc.pname in(shell_binaries)",
+      "field": "proc.pname",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "id": 17,
+      "rule": "Read sensitive file trusted after startup",
+      "text": "evt.type in(open,openat,openat2)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 18,
+      "rule": "Read sensitive file trusted after startup",
+      "text": "evt.is_open_read=true",
+      "field": "evt.is_open_read",
+      "op": "=",
+      "val": "true",
+      "dpu_candidate": false
+    },
+    {
+      "id": 19,
+      "rule": "Read sensitive file trusted after startup",
+      "text": "fd.typechar='f'",
+      "field": "fd.typechar",
+      "op": "=",
+      "val": "f",
+      "dpu_candidate": false
+    },
+    {
+      "id": 20,
+      "rule": "Read sensitive file trusted after startup",
+      "text": "fd.num>=0",
+      "field": "fd.num",
+      "op": ">=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 21,
+      "rule": "Read sensitive file trusted after startup",
+      "text": "fd.name in(sensitive_file_names)",
+      "field": "fd.name",
+      "op": "in",
+      "val": [
+        "/etc/shadow",
+        "/etc/sudoers",
+        "/etc/pam.conf",
+        "/etc/security/pwquality.conf"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "sensitive_file_names"
+      }
+    },
+    {
+      "id": 22,
+      "rule": "Read sensitive file trusted after startup",
+      "text": "fd.directory in(/etc/sudoers.d, /etc/pam.d)",
+      "field": "fd.directory",
+      "op": "in",
+      "val": [
+        "/etc/sudoers.d",
+        "/etc/pam.d"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 23,
+      "rule": "Read sensitive file trusted after startup",
+      "text": "proc.name in(http_server_binaries, db_server_binaries, docker_binaries, sshd)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "nginx",
+        "httpd",
+        "httpd-foregroun",
+        "lighttpd",
+        "apache",
+        "apache2",
+        "mysqld",
+        "postgres",
+        "sqlplus",
+        "docker",
+        "dockerd",
+        "containerd-shim",
+        "runc:[1:CHILD]",
+        "pause",
+        "exe",
+        "docker-compose",
+        "docker-entrypoi",
+        "docker-runc-cur",
+        "docker-current",
+        "dockerd-current",
+        "sshd"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "lists": [
+          "http_server_binaries",
+          "db_server_binaries",
+          "docker_binaries"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "rule": "Read sensitive file trusted after startup",
+      "text": "proc.duration <= 5000000000",
+      "field": "proc.duration",
+      "op": "<=",
+      "val": "5000000000",
+      "dpu_candidate": false
+    },
+    {
+      "id": 25,
+      "rule": "Read sensitive file trusted after startup",
+      "text": "proc.name!=\"sshd\"",
+      "field": "proc.name",
+      "op": "!=",
+      "val": "sshd",
+      "dpu_candidate": false
+    },
+    {
+      "id": 26,
+      "rule": "Read sensitive file trusted after startup",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 27,
+      "rule": "Read sensitive file untrusted",
+      "text": "evt.type in(open,openat,openat2)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 28,
+      "rule": "Read sensitive file untrusted",
+      "text": "evt.is_open_read=true",
+      "field": "evt.is_open_read",
+      "op": "=",
+      "val": "true",
+      "dpu_candidate": false
+    },
+    {
+      "id": 29,
+      "rule": "Read sensitive file untrusted",
+      "text": "fd.typechar='f'",
+      "field": "fd.typechar",
+      "op": "=",
+      "val": "f",
+      "dpu_candidate": false
+    },
+    {
+      "id": 30,
+      "rule": "Read sensitive file untrusted",
+      "text": "fd.num>=0",
+      "field": "fd.num",
+      "op": ">=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 31,
+      "rule": "Read sensitive file untrusted",
+      "text": "fd.name in(sensitive_file_names)",
+      "field": "fd.name",
+      "op": "in",
+      "val": [
+        "/etc/shadow",
+        "/etc/sudoers",
+        "/etc/pam.conf",
+        "/etc/security/pwquality.conf"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "sensitive_file_names"
+      }
+    },
+    {
+      "id": 32,
+      "rule": "Read sensitive file untrusted",
+      "text": "fd.directory in(/etc/sudoers.d, /etc/pam.d)",
+      "field": "fd.directory",
+      "op": "in",
+      "val": [
+        "/etc/sudoers.d",
+        "/etc/pam.d"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 33,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.name in(\"<NA>\" ,\"N/A\")",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "<NA>",
+        "N/A"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 34,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.name in(user_mgmt_binaries, userexec_binaries, package_mgmt_binaries, cron_binaries, read_sensitive_file_binaries, shell_binaries, hids_binaries, vpn_binaries, mail_config_binaries, nomachine_binaries, sshkit_script_binaries, in.proftpd, mandb, salt-call, salt-minion, postgres_mgmt_binaries, google_oslogin_)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "login_binaries",
+        "passwd_binaries",
+        "shadowutils_binaries",
+        "sudo",
+        "su",
+        "suexec",
+        "critical-stack",
+        "dzdo",
+        "rpm_binaries",
+        "deb_binaries",
+        "update-alternat",
+        "gem",
+        "npm",
+        "python_package_managers",
+        "sane-utils.post",
+        "alternatives",
+        "chef-client",
+        "apk",
+        "snapd",
+        "anacron",
+        "cron",
+        "crond",
+        "crontab",
+        "iptables",
+        "ps",
+        "lsb_release",
+        "check-new-relea",
+        "dumpe2fs",
+        "accounts-daemon",
+        "sshd",
+        "vsftpd",
+        "systemd",
+        "mysql_install_d",
+        "psql",
+        "screen",
+        "debconf-show",
+        "sa-update",
+        "pam-auth-update",
+        "pam-config",
+        "/usr/sbin/spamd",
+        "polkit-agent-he",
+        "lsattr",
+        "file",
+        "sosreport",
+        "scxcimservera",
+        "adclient",
+        "rtvscand",
+        "cockpit-session",
+        "userhelper",
+        "ossec-syscheckd",
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash",
+        "aide",
+        "aide.wrapper",
+        "update-aide.con",
+        "logcheck",
+        "syslog-summary",
+        "osqueryd",
+        "ossec-syscheckd",
+        "openvpn",
+        "update_conf",
+        "parse_mc",
+        "makemap_hash",
+        "newaliases",
+        "update_mk",
+        "update_tlsm4",
+        "update_db",
+        "update_mc",
+        "ssmtp.postinst",
+        "mailq",
+        "postalias",
+        "postfix.config.",
+        "postfix.config",
+        "postfix-script",
+        "postconf",
+        "nxexec",
+        "nxnode.bin",
+        "nxserver.bin",
+        "nxclient.bin",
+        "10_etc_sudoers.",
+        "10_passwd_group",
+        "in.proftpd",
+        "mandb",
+        "salt-call",
+        "salt-minion",
+        "pg_dumpall",
+        "pg_ctl",
+        "pg_lsclusters",
+        "pg_ctlcluster",
+        "google_oslogin_"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "lists": [
+          "user_mgmt_binaries",
+          "userexec_binaries",
+          "package_mgmt_binaries",
+          "cron_binaries",
+          "read_sensitive_file_binaries",
+          "shell_binaries",
+          "hids_binaries",
+          "vpn_binaries",
+          "mail_config_binaries",
+          "nomachine_binaries",
+          "sshkit_script_binaries",
+          "postgres_mgmt_binaries"
+        ]
+      }
+    },
+    {
+      "id": 35,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.name in(cmp, cp)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "cmp",
+        "cp"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 36,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.pname in(passwd, run-parts)",
+      "field": "proc.pname",
+      "op": "in",
+      "val": [
+        "passwd",
+        "run-parts"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 37,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.name in(python, pypy, python3)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "python",
+        "pypy",
+        "python3"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 38,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.cmdline contains ansible",
+      "field": "proc.cmdline",
+      "op": "contains",
+      "val": "ansible",
+      "dpu_candidate": true
+    },
+    {
+      "id": 39,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.pname=qualys-cloud-ag",
+      "field": "proc.pname",
+      "op": "=",
+      "val": "qualys-cloud-ag",
+      "dpu_candidate": false
+    },
+    {
+      "id": 40,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[2]=qualys-cloud-ag",
+      "field": "proc.aname[2]",
+      "op": "=",
+      "val": "qualys-cloud-ag",
+      "dpu_candidate": false
+    },
+    {
+      "id": 41,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[3]=qualys-cloud-ag",
+      "field": "proc.aname[3]",
+      "op": "=",
+      "val": "qualys-cloud-ag",
+      "dpu_candidate": false
+    },
+    {
+      "id": 42,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[4]=qualys-cloud-ag",
+      "field": "proc.aname[4]",
+      "op": "=",
+      "val": "qualys-cloud-ag",
+      "dpu_candidate": false
+    },
+    {
+      "id": 43,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[2]=chef_command_wr",
+      "field": "proc.aname[2]",
+      "op": "=",
+      "val": "chef_command_wr",
+      "dpu_candidate": false
+    },
+    {
+      "id": 44,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[3]=chef_command_wr",
+      "field": "proc.aname[3]",
+      "op": "=",
+      "val": "chef_command_wr",
+      "dpu_candidate": false
+    },
+    {
+      "id": 45,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[2]=chef-client",
+      "field": "proc.aname[2]",
+      "op": "=",
+      "val": "chef-client",
+      "dpu_candidate": false
+    },
+    {
+      "id": 46,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[3]=chef-client",
+      "field": "proc.aname[3]",
+      "op": "=",
+      "val": "chef-client",
+      "dpu_candidate": false
+    },
+    {
+      "id": 47,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.name=chef-client",
+      "field": "proc.name",
+      "op": "=",
+      "val": "chef-client",
+      "dpu_candidate": false
+    },
+    {
+      "id": 48,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[1] startswith google_accounts",
+      "field": "proc.aname[1]",
+      "op": "startswith",
+      "val": "google_accounts",
+      "dpu_candidate": true
+    },
+    {
+      "id": 49,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[2] startswith google_accounts",
+      "field": "proc.aname[2]",
+      "op": "startswith",
+      "val": "google_accounts",
+      "dpu_candidate": true
+    },
+    {
+      "id": 50,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[3] startswith google_accounts",
+      "field": "proc.aname[3]",
+      "op": "startswith",
+      "val": "google_accounts",
+      "dpu_candidate": true
+    },
+    {
+      "id": 51,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.name in(cmp, cp)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "cmp",
+        "cp"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 52,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.pname in(passwd, run-parts)",
+      "field": "proc.pname",
+      "op": "in",
+      "val": [
+        "passwd",
+        "run-parts"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 53,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.name=perl",
+      "field": "proc.name",
+      "op": "=",
+      "val": "perl",
+      "dpu_candidate": false
+    },
+    {
+      "id": 54,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.args startswith \"-e\"",
+      "field": "proc.args",
+      "op": "startswith",
+      "val": "-e",
+      "dpu_candidate": true
+    },
+    {
+      "id": 55,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.args contains \"@pwd = getpwnam(\"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "@pwd = getpwnam(",
+      "dpu_candidate": true
+    },
+    {
+      "id": 56,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.args contains \"exec \"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "exec ",
+      "dpu_candidate": true
+    },
+    {
+      "id": 57,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.args contains \"/usr/bin/mandb\"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "/usr/bin/mandb",
+      "dpu_candidate": true
+    },
+    {
+      "id": 58,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.cmdline startswith \"perl /opt/psa/admin/bin/plesk_agent_manager\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "perl /opt/psa/admin/bin/plesk_agent_manager",
+      "dpu_candidate": true
+    },
+    {
+      "id": 59,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.pcmdline startswith \"perl /opt/psa/admin/bin/plesk_agent_manager\"",
+      "field": "proc.pcmdline",
+      "op": "startswith",
+      "val": "perl /opt/psa/admin/bin/plesk_agent_manager",
+      "dpu_candidate": true
+    },
+    {
+      "id": 60,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.cmdline startswith \"perl /usr/bin/updmap\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "perl /usr/bin/updmap",
+      "dpu_candidate": true
+    },
+    {
+      "id": 61,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.cmdline startswith \"perl /opt/VRTSsfmh/bin/mh_driver.pl\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "perl /opt/VRTSsfmh/bin/mh_driver.pl",
+      "dpu_candidate": true
+    },
+    {
+      "id": 62,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.cmdline startswith \"perl /usr/share/centrifydc\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "perl /usr/share/centrifydc",
+      "dpu_candidate": true
+    },
+    {
+      "id": 63,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.name=runuser",
+      "field": "proc.name",
+      "op": "=",
+      "val": "runuser",
+      "dpu_candidate": false
+    },
+    {
+      "id": 64,
+      "rule": "Read sensitive file untrusted",
+      "text": "fd.directory=/etc/pam.d",
+      "field": "fd.directory",
+      "op": "=",
+      "val": "/etc/pam.d",
+      "dpu_candidate": false
+    },
+    {
+      "id": 65,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.aname[2]=linux-bench",
+      "field": "proc.aname[2]",
+      "op": "=",
+      "val": "linux-bench",
+      "dpu_candidate": false
+    },
+    {
+      "id": 66,
+      "rule": "Read sensitive file untrusted",
+      "text": "proc.name in(awk,cut,grep)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "awk",
+        "cut",
+        "grep"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 67,
+      "rule": "Read sensitive file untrusted",
+      "text": "fd.name=/etc/shadow",
+      "field": "fd.name",
+      "op": "=",
+      "val": "/etc/shadow",
+      "dpu_candidate": false
+    },
+    {
+      "id": 68,
+      "rule": "Read sensitive file untrusted",
+      "text": "fd.directory=/etc/pam.d",
+      "field": "fd.directory",
+      "op": "=",
+      "val": "/etc/pam.d",
+      "dpu_candidate": false
+    },
+    {
+      "id": 69,
+      "rule": "Read sensitive file untrusted",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 70,
+      "rule": "Read sensitive file untrusted",
+      "text": "container.id != host",
+      "field": "container.id",
+      "op": "!=",
+      "val": "host",
+      "dpu_candidate": false
+    },
+    {
+      "id": 71,
+      "rule": "Read sensitive file untrusted",
+      "text": "container.image.repository in(read_sensitive_file_images)",
+      "field": "container.image.repository",
+      "op": "in",
+      "val": [],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "read_sensitive_file_images"
+      }
+    },
+    {
+      "id": 72,
+      "rule": "Run shell untrusted",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 73,
+      "rule": "Run shell untrusted",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 74,
+      "rule": "Run shell untrusted",
+      "text": "proc.name in(shell_binaries)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "id": 75,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname exists",
+      "field": "proc.pname",
+      "op": "exists",
+      "val": true,
+      "dpu_candidate": false
+    },
+    {
+      "id": 76,
+      "rule": "Run shell untrusted",
+      "text": "proc.aname in(protected_shell_spawning_binaries)",
+      "field": "proc.aname",
+      "op": "in",
+      "val": [
+        "http_server_binaries",
+        "db_server_binaries",
+        "nosql_server_binaries",
+        "mail_binaries",
+        "fluentd",
+        "flanneld",
+        "splunkd",
+        "consul",
+        "smbd",
+        "runsv",
+        "PM2"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "protected_shell_spawning_binaries"
+      }
+    },
+    {
+      "id": 77,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 78,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains org.apache.zookeeper.server",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "org.apache.zookeeper.server",
+      "dpu_candidate": true
+    },
+    {
+      "id": 79,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 80,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains kafka.Kafka",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "kafka.Kafka",
+      "dpu_candidate": true
+    },
+    {
+      "id": 81,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 82,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains org.elasticsearch.bootstrap.Elasticsearch",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "org.elasticsearch.bootstrap.Elasticsearch",
+      "dpu_candidate": true
+    },
+    {
+      "id": 83,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 84,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains activemq.jar",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "activemq.jar",
+      "dpu_candidate": true
+    },
+    {
+      "id": 85,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 86,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains \"-Dcassandra.config.loader\"",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "-Dcassandra.config.loader",
+      "dpu_candidate": true
+    },
+    {
+      "id": 87,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains org.apache.cassandra.service.CassandraDaemon",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "org.apache.cassandra.service.CassandraDaemon",
+      "dpu_candidate": true
+    },
+    {
+      "id": 88,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 89,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains org.jboss",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "org.jboss",
+      "dpu_candidate": true
+    },
+    {
+      "id": 90,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 91,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains com.sun.enterprise.glassfish",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "com.sun.enterprise.glassfish",
+      "dpu_candidate": true
+    },
+    {
+      "id": 92,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 93,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains org.apache.hadoop",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "org.apache.hadoop",
+      "dpu_candidate": true
+    },
+    {
+      "id": 94,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 95,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains com.datastax",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "com.datastax",
+      "dpu_candidate": true
+    },
+    {
+      "id": 96,
+      "rule": "Run shell untrusted",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 97,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 98,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains org.apache.catalina.startup.Bootstrap",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": "org.apache.catalina.startup.Bootstrap",
+      "dpu_candidate": true
+    },
+    {
+      "id": 99,
+      "rule": "Run shell untrusted",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 100,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname=node",
+      "field": "proc.pname",
+      "op": "=",
+      "val": "node",
+      "dpu_candidate": false
+    },
+    {
+      "id": 101,
+      "rule": "Run shell untrusted",
+      "text": "proc.aname[3]=docker-containe",
+      "field": "proc.aname[3]",
+      "op": "=",
+      "val": "docker-containe",
+      "dpu_candidate": false
+    },
+    {
+      "id": 102,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname in(shell_binaries, gitlab_binaries, cron_binaries, user_known_shell_spawn_binaries, needrestart_binaries, mesos_shell_binaries, erl_child_setup, exechealthz, PM2, PassengerWatchd, c_rehash, svlogd, logrotate, hhvm, serf, lb-controller, nvidia-installe, runsv, statsite, erlexec, calico-node, \"puma reactor\")",
+      "field": "proc.pname",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash",
+        "gitlab-shell",
+        "gitlab-mon",
+        "gitlab-runner-b",
+        "git",
+        "anacron",
+        "cron",
+        "crond",
+        "crontab",
+        "needrestart",
+        "10-dpkg",
+        "20-rpm",
+        "30-pacman",
+        "mesos-docker-ex",
+        "mesos-slave",
+        "mesos-health-ch",
+        "erl_child_setup",
+        "exechealthz",
+        "PM2",
+        "PassengerWatchd",
+        "c_rehash",
+        "svlogd",
+        "logrotate",
+        "hhvm",
+        "serf",
+        "lb-controller",
+        "nvidia-installe",
+        "runsv",
+        "statsite",
+        "erlexec",
+        "calico-node",
+        "puma reactor"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "lists": [
+          "shell_binaries",
+          "gitlab_binaries",
+          "cron_binaries",
+          "user_known_shell_spawn_binaries",
+          "needrestart_binaries",
+          "mesos_shell_binaries"
+        ]
+      }
+    },
+    {
+      "id": 103,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline in(known_shell_spawn_cmdlines)",
+      "field": "proc.cmdline",
+      "op": "in",
+      "val": [
+        "sh -c uname -p 2> /dev/null",
+        "sh -c uname -s 2>&1",
+        "sh -c uname -r 2>&1",
+        "sh -c uname -v 2>&1",
+        "sh -c uname -a 2>&1",
+        "sh -c ruby -v 2>&1",
+        "sh -c getconf CLK_TCK",
+        "sh -c getconf PAGESIZE",
+        "sh -c LC_ALL=C LANG=C /sbin/ldconfig -p 2>/dev/null",
+        "sh -c LANG=C /sbin/ldconfig -p 2>/dev/null",
+        "sh -c /sbin/ldconfig -p 2>/dev/null",
+        "sh -c stty -a 2>/dev/null",
+        "sh -c stty -a < /dev/tty",
+        "sh -c stty -g < /dev/tty",
+        "sh -c node index.js",
+        "sh -c node index",
+        "sh -c node ./src/start.js",
+        "sh -c node app.js",
+        "sh -c node -e \\\"require('nan')\\\"",
+        "sh -c node -e \\\"require('nan')\\\")",
+        "sh -c node $NODE_DEBUG_OPTION index.js ",
+        "sh -c crontab -l 2",
+        "sh -c lsb_release -a",
+        "sh -c lsb_release -is 2>/dev/null",
+        "sh -c whoami",
+        "sh -c node_modules/.bin/bower-installer",
+        "sh -c /bin/hostname -f 2> /dev/null",
+        "sh -c locale -a",
+        "sh -c  -t -i",
+        "sh -c openssl version",
+        "bash -c id -Gn kafadmin",
+        "sh -c /bin/sh -c 'date +%%s'",
+        "sh -c /usr/share/lighttpd/create-mime.conf.pl"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "known_shell_spawn_cmdlines"
+      }
+    },
+    {
+      "id": 104,
+      "rule": "Run shell untrusted",
+      "text": "proc.aname in(unicorn_launche)",
+      "field": "proc.aname",
+      "op": "in",
+      "val": [
+        "unicorn_launche"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 105,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname=consul",
+      "field": "proc.pname",
+      "op": "=",
+      "val": "consul",
+      "dpu_candidate": false
+    },
+    {
+      "id": 106,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c curl\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c curl",
+      "dpu_candidate": true
+    },
+    {
+      "id": 107,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c nc\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c nc",
+      "dpu_candidate": true
+    },
+    {
+      "id": 108,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname=consul",
+      "field": "proc.pname",
+      "op": "=",
+      "val": "consul",
+      "dpu_candidate": false
+    },
+    {
+      "id": 109,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c /bin/consul-alerts\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c /bin/consul-alerts",
+      "dpu_candidate": true
+    },
+    {
+      "id": 110,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname=nginx",
+      "field": "proc.pname",
+      "op": "=",
+      "val": "nginx",
+      "dpu_candidate": false
+    },
+    {
+      "id": 111,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline contains \"/usr/sbin/nginx -c /etc/nginx/nginx.conf\"",
+      "field": "proc.cmdline",
+      "op": "contains",
+      "val": "/usr/sbin/nginx -c /etc/nginx/nginx.conf",
+      "dpu_candidate": true
+    },
+    {
+      "id": 112,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname=nginx",
+      "field": "proc.pname",
+      "op": "=",
+      "val": "nginx",
+      "dpu_candidate": false
+    },
+    {
+      "id": 113,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c /usr/local/bin/aws s3 cp\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c /usr/local/bin/aws s3 cp",
+      "dpu_candidate": true
+    },
+    {
+      "id": 114,
+      "rule": "Run shell untrusted",
+      "text": "proc.aname in(package_mgmt_binaries, needrestart)",
+      "field": "proc.aname",
+      "op": "in",
+      "val": [
+        "rpm_binaries",
+        "deb_binaries",
+        "update-alternat",
+        "gem",
+        "npm",
+        "python_package_managers",
+        "sane-utils.post",
+        "alternatives",
+        "chef-client",
+        "apk",
+        "snapd",
+        "needrestart"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "package_mgmt_binaries"
+      }
+    },
+    {
+      "id": 115,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c serf\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c serf",
+      "dpu_candidate": true
+    },
+    {
+      "id": 116,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c kill -0 \"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c kill -0 ",
+      "dpu_candidate": true
+    },
+    {
+      "id": 117,
+      "rule": "Run shell untrusted",
+      "text": "user.name=foreman",
+      "field": "user.name",
+      "op": "=",
+      "val": "foreman",
+      "dpu_candidate": false
+    },
+    {
+      "id": 118,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname in(rake, ruby, scl)",
+      "field": "proc.pname",
+      "op": "in",
+      "val": [
+        "rake",
+        "ruby",
+        "scl"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 119,
+      "rule": "Run shell untrusted",
+      "text": "proc.aname[5] in(tfm-rake,tfm-ruby)",
+      "field": "proc.aname[5]",
+      "op": "in",
+      "val": [
+        "tfm-rake",
+        "tfm-ruby"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 120,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname=scl",
+      "field": "proc.pname",
+      "op": "=",
+      "val": "scl",
+      "dpu_candidate": false
+    },
+    {
+      "id": 121,
+      "rule": "Run shell untrusted",
+      "text": "proc.aname[2] in(tfm-rake,tfm-ruby)",
+      "field": "proc.aname[2]",
+      "op": "in",
+      "val": [
+        "tfm-rake",
+        "tfm-ruby"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 122,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline startswith \"python3 /marathon-lb/marathon_lb.py\"",
+      "field": "proc.pcmdline",
+      "op": "startswith",
+      "val": "python3 /marathon-lb/marathon_lb.py",
+      "dpu_candidate": true
+    },
+    {
+      "id": 123,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname=splunkd",
+      "field": "proc.pname",
+      "op": "=",
+      "val": "splunkd",
+      "dpu_candidate": false
+    },
+    {
+      "id": 124,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c /opt/splunkforwarder\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c /opt/splunkforwarder",
+      "dpu_candidate": true
+    },
+    {
+      "id": 125,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname=postgres",
+      "field": "proc.pname",
+      "op": "=",
+      "val": "postgres",
+      "dpu_candidate": false
+    },
+    {
+      "id": 126,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c envdir /etc/wal-e.d/env /usr/local/bin/wal-e\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c envdir /etc/wal-e.d/env /usr/local/bin/wal-e",
+      "dpu_candidate": true
+    },
+    {
+      "id": 127,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c envdir \\\"/run/etc/wal-e.d/env\\\" wal-g wal-push\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c envdir \\\"/run/etc/wal-e.d/env\\\" wal-g wal-push",
+      "dpu_candidate": true
+    },
+    {
+      "id": 128,
+      "rule": "Run shell untrusted",
+      "text": "proc.aname[2]=redis-server",
+      "field": "proc.aname[2]",
+      "op": "=",
+      "val": "redis-server",
+      "dpu_candidate": false
+    },
+    {
+      "id": 129,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline contains \"redis-server.post-up.d\"",
+      "field": "proc.cmdline",
+      "op": "contains",
+      "val": "redis-server.post-up.d",
+      "dpu_candidate": true
+    },
+    {
+      "id": 130,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline contains \"redis-server.pre-up.d\"",
+      "field": "proc.cmdline",
+      "op": "contains",
+      "val": "redis-server.pre-up.d",
+      "dpu_candidate": true
+    },
+    {
+      "id": 131,
+      "rule": "Run shell untrusted",
+      "text": "proc.pname=beam.smp",
+      "field": "proc.pname",
+      "op": "=",
+      "val": "beam.smp",
+      "dpu_candidate": false
+    },
+    {
+      "id": 132,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c exec ps\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c exec ps",
+      "dpu_candidate": true
+    },
+    {
+      "id": 133,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c exec inet_gethost\"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c exec inet_gethost",
+      "dpu_candidate": true
+    },
+    {
+      "id": 134,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline= \"sh -s unix:cmd\"",
+      "field": "proc.cmdline",
+      "op": "=",
+      "val": "sh -s unix:cmd",
+      "dpu_candidate": false
+    },
+    {
+      "id": 135,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline= \"sh -c exec /bin/sh -s unix:cmd 2>&1\"",
+      "field": "proc.cmdline",
+      "op": "=",
+      "val": "sh -c exec /bin/sh -s unix:cmd 2>&1",
+      "dpu_candidate": false
+    },
+    {
+      "id": 136,
+      "rule": "Run shell untrusted",
+      "text": "proc.aname[2]=rabbitmqctl",
+      "field": "proc.aname[2]",
+      "op": "=",
+      "val": "rabbitmqctl",
+      "dpu_candidate": false
+    },
+    {
+      "id": 137,
+      "rule": "Run shell untrusted",
+      "text": "proc.cmdline startswith \"sh -c \"",
+      "field": "proc.cmdline",
+      "op": "startswith",
+      "val": "sh -c ",
+      "dpu_candidate": true
+    },
+    {
+      "id": 138,
+      "rule": "Run shell untrusted",
+      "text": "proc.pexe endswith java",
+      "field": "proc.pexe",
+      "op": "endswith",
+      "val": "java",
+      "dpu_candidate": true
+    },
+    {
+      "id": 139,
+      "rule": "Run shell untrusted",
+      "text": "proc.pcmdline contains \" -jar -Dappdynamics\"",
+      "field": "proc.pcmdline",
+      "op": "contains",
+      "val": " -jar -Dappdynamics",
+      "dpu_candidate": true
+    },
+    {
+      "id": 140,
+      "rule": "Run shell untrusted",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 141,
+      "rule": "System user interactive",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 142,
+      "rule": "System user interactive",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 143,
+      "rule": "System user interactive",
+      "text": "user.name in(bin, daemon, games, lp, mail, nobody, sshd, sync, uucp, www-data)",
+      "field": "user.name",
+      "op": "in",
+      "val": [
+        "bin",
+        "daemon",
+        "games",
+        "lp",
+        "mail",
+        "nobody",
+        "sshd",
+        "sync",
+        "uucp",
+        "www-data"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 144,
+      "rule": "System user interactive",
+      "text": "proc.aname=sshd",
+      "field": "proc.aname",
+      "op": "=",
+      "val": "sshd",
+      "dpu_candidate": false
+    },
+    {
+      "id": 145,
+      "rule": "System user interactive",
+      "text": "proc.name != sshd",
+      "field": "proc.name",
+      "op": "!=",
+      "val": "sshd",
+      "dpu_candidate": false
+    },
+    {
+      "id": 146,
+      "rule": "System user interactive",
+      "text": "proc.name=systemd-logind",
+      "field": "proc.name",
+      "op": "=",
+      "val": "systemd-logind",
+      "dpu_candidate": false
+    },
+    {
+      "id": 147,
+      "rule": "System user interactive",
+      "text": "proc.name=login",
+      "field": "proc.name",
+      "op": "=",
+      "val": "login",
+      "dpu_candidate": false
+    },
+    {
+      "id": 148,
+      "rule": "System user interactive",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 149,
+      "rule": "Terminal shell in container",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 150,
+      "rule": "Terminal shell in container",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 151,
+      "rule": "Terminal shell in container",
+      "text": "container.id != host",
+      "field": "container.id",
+      "op": "!=",
+      "val": "host",
+      "dpu_candidate": false
+    },
+    {
+      "id": 152,
+      "rule": "Terminal shell in container",
+      "text": "proc.name in(shell_binaries)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "id": 153,
+      "rule": "Terminal shell in container",
+      "text": "proc.tty != 0",
+      "field": "proc.tty",
+      "op": "!=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 154,
+      "rule": "Terminal shell in container",
+      "text": "proc.pname exists",
+      "field": "proc.pname",
+      "op": "exists",
+      "val": true,
+      "dpu_candidate": false
+    },
+    {
+      "id": 155,
+      "rule": "Terminal shell in container",
+      "text": "proc.pname in(runc:[0:PARENT], runc:[1:CHILD], runc, docker-runc, exe, docker-runc-cur, containerd-shim, systemd, crio)",
+      "field": "proc.pname",
+      "op": "in",
+      "val": [
+        "runc:[0:PARENT]",
+        "runc:[1:CHILD]",
+        "runc",
+        "docker-runc",
+        "exe",
+        "docker-runc-cur",
+        "containerd-shim",
+        "systemd",
+        "crio"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 156,
+      "rule": "Terminal shell in container",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 157,
+      "rule": "Contact K8S API Server From Container",
+      "text": "evt.type=connect",
+      "field": "evt.type",
+      "op": "=",
+      "val": "connect",
+      "dpu_candidate": false
+    },
+    {
+      "id": 158,
+      "rule": "Contact K8S API Server From Container",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 159,
+      "rule": "Contact K8S API Server From Container",
+      "text": "fd.typechar=4",
+      "field": "fd.typechar",
+      "op": "=",
+      "val": "4",
+      "dpu_candidate": false
+    },
+    {
+      "id": 160,
+      "rule": "Contact K8S API Server From Container",
+      "text": "fd.typechar=6",
+      "field": "fd.typechar",
+      "op": "=",
+      "val": "6",
+      "dpu_candidate": false
+    },
+    {
+      "id": 161,
+      "rule": "Contact K8S API Server From Container",
+      "text": "container.id != host",
+      "field": "container.id",
+      "op": "!=",
+      "val": "host",
+      "dpu_candidate": false
+    },
+    {
+      "id": 162,
+      "rule": "Contact K8S API Server From Container",
+      "text": "fd.sip.name=\"kubernetes.default.svc.cluster.local\"",
+      "field": "fd.sip.name",
+      "op": "=",
+      "val": "kubernetes.default.svc.cluster.local",
+      "dpu_candidate": false
+    },
+    {
+      "id": 163,
+      "rule": "Contact K8S API Server From Container",
+      "text": "container.image.repository in(gcr.io/google_containers/hyperkube-amd64, gcr.io/google_containers/kube2sky, docker.io/sysdig/sysdig, sysdig/sysdig, fluent/fluentd-kubernetes-daemonset, prom/prometheus, falco_containers, falco_no_driver_containers, ibm_cloud_containers, velero/velero, quay.io/jetstack/cert-manager-cainjector, weaveworks/kured, quay.io/prometheus-operator/prometheus-operator, registry.k8s.io/ingress-nginx/kube-webhook-certgen, quay.io/spotahome/redis-operator, registry.opensource.zalan.do/acid/postgres-operator, registry.opensource.zalan.do/acid/postgres-operator-ui, rabbitmqoperator/cluster-operator, quay.io/kubecost1/kubecost-cost-model, docker.io/bitnami/prometheus, docker.io/bitnami/kube-state-metrics, mcr.microsoft.com/oss/azure/aad-pod-identity/nmi)",
+      "field": "container.image.repository",
+      "op": "in",
+      "val": [
+        "gcr.io/google_containers/hyperkube-amd64",
+        "gcr.io/google_containers/kube2sky",
+        "docker.io/sysdig/sysdig",
+        "sysdig/sysdig",
+        "fluent/fluentd-kubernetes-daemonset",
+        "prom/prometheus",
+        "falcosecurity/falco",
+        "docker.io/falcosecurity/falco",
+        "public.ecr.aws/falcosecurity/falco",
+        "falcosecurity/falco-no-driver",
+        "docker.io/falcosecurity/falco-no-driver",
+        "public.ecr.aws/falcosecurity/falco-no-driver",
+        "icr.io/ext/sysdig/agent",
+        "registry.ng.bluemix.net/armada-master/metrics-server-amd64",
+        "registry.ng.bluemix.net/armada-master/olm",
+        "velero/velero",
+        "quay.io/jetstack/cert-manager-cainjector",
+        "weaveworks/kured",
+        "quay.io/prometheus-operator/prometheus-operator",
+        "registry.k8s.io/ingress-nginx/kube-webhook-certgen",
+        "quay.io/spotahome/redis-operator",
+        "registry.opensource.zalan.do/acid/postgres-operator",
+        "registry.opensource.zalan.do/acid/postgres-operator-ui",
+        "rabbitmqoperator/cluster-operator",
+        "quay.io/kubecost1/kubecost-cost-model",
+        "docker.io/bitnami/prometheus",
+        "docker.io/bitnami/kube-state-metrics",
+        "mcr.microsoft.com/oss/azure/aad-pod-identity/nmi"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "lists": [
+          "falco_containers",
+          "falco_no_driver_containers",
+          "ibm_cloud_containers"
+        ]
+      }
+    },
+    {
+      "id": 164,
+      "rule": "Contact K8S API Server From Container",
+      "text": "k8s.ns.name = \"kube-system\"",
+      "field": "k8s.ns.name",
+      "op": "=",
+      "val": "kube-system",
+      "dpu_candidate": false
+    },
+    {
+      "id": 165,
+      "rule": "Contact K8S API Server From Container",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 166,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 167,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 168,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "container.id != host",
+      "field": "container.id",
+      "op": "!=",
+      "val": "host",
+      "dpu_candidate": false
+    },
+    {
+      "id": 169,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "proc.name = \"nc\"",
+      "field": "proc.name",
+      "op": "=",
+      "val": "nc",
+      "dpu_candidate": false
+    },
+    {
+      "id": 170,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "proc.cmdline contains \" -e\"",
+      "field": "proc.cmdline",
+      "op": "contains",
+      "val": " -e",
+      "dpu_candidate": true
+    },
+    {
+      "id": 171,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "proc.cmdline contains \" -c\"",
+      "field": "proc.cmdline",
+      "op": "contains",
+      "val": " -c",
+      "dpu_candidate": true
+    },
+    {
+      "id": 172,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "proc.name = \"ncat\"",
+      "field": "proc.name",
+      "op": "=",
+      "val": "ncat",
+      "dpu_candidate": false
+    },
+    {
+      "id": 173,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "proc.args contains \"--sh-exec\"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "--sh-exec",
+      "dpu_candidate": true
+    },
+    {
+      "id": 174,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "proc.args contains \"--exec\"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "--exec",
+      "dpu_candidate": true
+    },
+    {
+      "id": 175,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "proc.args contains \"-e \"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "-e ",
+      "dpu_candidate": true
+    },
+    {
+      "id": 176,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "proc.args contains \"-c \"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "-c ",
+      "dpu_candidate": true
+    },
+    {
+      "id": 177,
+      "rule": "Netcat Remote Code Execution in Container",
+      "text": "proc.args contains \"--lua-exec\"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "--lua-exec",
+      "dpu_candidate": true
+    },
+    {
+      "id": 178,
+      "rule": "Search Private Keys or Passwords",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 179,
+      "rule": "Search Private Keys or Passwords",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 180,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.name in(grep_binaries)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "grep",
+        "egrep",
+        "fgrep"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "grep_binaries"
+      }
+    },
+    {
+      "id": 181,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args icontains \"BEGIN PRIVATE\"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": "BEGIN PRIVATE",
+      "dpu_candidate": true
+    },
+    {
+      "id": 182,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args icontains \"BEGIN OPENSSH PRIVATE\"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": "BEGIN OPENSSH PRIVATE",
+      "dpu_candidate": true
+    },
+    {
+      "id": 183,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args icontains \"BEGIN RSA PRIVATE\"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": "BEGIN RSA PRIVATE",
+      "dpu_candidate": true
+    },
+    {
+      "id": 184,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args icontains \"BEGIN DSA PRIVATE\"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": "BEGIN DSA PRIVATE",
+      "dpu_candidate": true
+    },
+    {
+      "id": 185,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args icontains \"BEGIN EC PRIVATE\"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": "BEGIN EC PRIVATE",
+      "dpu_candidate": true
+    },
+    {
+      "id": 186,
+      "rule": "Search Private Keys or Passwords",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 187,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args icontains \" pass \"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": " pass ",
+      "dpu_candidate": true
+    },
+    {
+      "id": 188,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args icontains \" ssh \"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": " ssh ",
+      "dpu_candidate": true
+    },
+    {
+      "id": 189,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args icontains \" user \"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": " user ",
+      "dpu_candidate": true
+    },
+    {
+      "id": 190,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.name = \"find\"",
+      "field": "proc.name",
+      "op": "=",
+      "val": "find",
+      "dpu_candidate": false
+    },
+    {
+      "id": 191,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args contains \"id_rsa\"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "id_rsa",
+      "dpu_candidate": true
+    },
+    {
+      "id": 192,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args contains \"id_dsa\"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "id_dsa",
+      "dpu_candidate": true
+    },
+    {
+      "id": 193,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args contains \"id_ed25519\"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "id_ed25519",
+      "dpu_candidate": true
+    },
+    {
+      "id": 194,
+      "rule": "Search Private Keys or Passwords",
+      "text": "proc.args contains \"id_ecdsa\"",
+      "field": "proc.args",
+      "op": "contains",
+      "val": "id_ecdsa",
+      "dpu_candidate": true
+    },
+    {
+      "id": 195,
+      "rule": "Clear Log Activities",
+      "text": "evt.type in(open,openat,openat2)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 196,
+      "rule": "Clear Log Activities",
+      "text": "evt.is_open_write=true",
+      "field": "evt.is_open_write",
+      "op": "=",
+      "val": "true",
+      "dpu_candidate": false
+    },
+    {
+      "id": 197,
+      "rule": "Clear Log Activities",
+      "text": "fd.typechar='f'",
+      "field": "fd.typechar",
+      "op": "=",
+      "val": "f",
+      "dpu_candidate": false
+    },
+    {
+      "id": 198,
+      "rule": "Clear Log Activities",
+      "text": "fd.num>=0",
+      "field": "fd.num",
+      "op": ">=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 199,
+      "rule": "Clear Log Activities",
+      "text": "fd.directory in(log_directories)",
+      "field": "fd.directory",
+      "op": "in",
+      "val": [
+        "/var/log",
+        "/dev/log"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "log_directories"
+      }
+    },
+    {
+      "id": 200,
+      "rule": "Clear Log Activities",
+      "text": "fd.filename in(log_files)",
+      "field": "fd.filename",
+      "op": "in",
+      "val": [
+        "syslog",
+        "auth.log",
+        "secure",
+        "kern.log",
+        "cron",
+        "user.log",
+        "dpkg.log",
+        "last.log",
+        "yum.log",
+        "access_log",
+        "mysql.log",
+        "mysqld.log"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "log_files"
+      }
+    },
+    {
+      "id": 201,
+      "rule": "Clear Log Activities",
+      "text": "evt.arg.flags contains \"O_TRUNC\"",
+      "field": "evt.arg.flags",
+      "op": "contains",
+      "val": "O_TRUNC",
+      "dpu_candidate": true
+    },
+    {
+      "id": 202,
+      "rule": "Clear Log Activities",
+      "text": "proc.name=containerd",
+      "field": "proc.name",
+      "op": "=",
+      "val": "containerd",
+      "dpu_candidate": false
+    },
+    {
+      "id": 203,
+      "rule": "Clear Log Activities",
+      "text": "fd.name startswith \"/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/\"",
+      "field": "fd.name",
+      "op": "startswith",
+      "val": "/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/",
+      "dpu_candidate": true
+    },
+    {
+      "id": 204,
+      "rule": "Clear Log Activities",
+      "text": "fd.name startswith \"/var/lib/containerd/tmpmounts/\"",
+      "field": "fd.name",
+      "op": "startswith",
+      "val": "/var/lib/containerd/tmpmounts/",
+      "dpu_candidate": true
+    },
+    {
+      "id": 205,
+      "rule": "Clear Log Activities",
+      "text": "container.image.repository endswith \"splunk/fluentd-hec\"",
+      "field": "container.image.repository",
+      "op": "endswith",
+      "val": "splunk/fluentd-hec",
+      "dpu_candidate": true
+    },
+    {
+      "id": 206,
+      "rule": "Clear Log Activities",
+      "text": "container.image.repository endswith \"fluent/fluentd-kubernetes-daemonset\"",
+      "field": "container.image.repository",
+      "op": "endswith",
+      "val": "fluent/fluentd-kubernetes-daemonset",
+      "dpu_candidate": true
+    },
+    {
+      "id": 207,
+      "rule": "Clear Log Activities",
+      "text": "container.image.repository endswith \"openshift3/ose-logging-fluentd\"",
+      "field": "container.image.repository",
+      "op": "endswith",
+      "val": "openshift3/ose-logging-fluentd",
+      "dpu_candidate": true
+    },
+    {
+      "id": 208,
+      "rule": "Clear Log Activities",
+      "text": "container.image.repository endswith \"containernetworking/azure-npm\"",
+      "field": "container.image.repository",
+      "op": "endswith",
+      "val": "containernetworking/azure-npm",
+      "dpu_candidate": true
+    },
+    {
+      "id": 209,
+      "rule": "Clear Log Activities",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 210,
+      "rule": "Remove Bulk Data from Disk",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 211,
+      "rule": "Remove Bulk Data from Disk",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 212,
+      "rule": "Remove Bulk Data from Disk",
+      "text": "proc.name in(data_remove_commands)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "shred",
+        "mkfs",
+        "mke2fs"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "data_remove_commands"
+      }
+    },
+    {
+      "id": 213,
+      "rule": "Remove Bulk Data from Disk",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 214,
+      "rule": "Create Symlink Over Sensitive Files",
+      "text": "evt.type in(symlink, symlinkat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "symlink",
+        "symlinkat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 215,
+      "rule": "Create Symlink Over Sensitive Files",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 216,
+      "rule": "Create Symlink Over Sensitive Files",
+      "text": "evt.arg.target in(sensitive_file_names)",
+      "field": "evt.arg.target",
+      "op": "in",
+      "val": [
+        "/etc/shadow",
+        "/etc/sudoers",
+        "/etc/pam.conf",
+        "/etc/security/pwquality.conf"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "sensitive_file_names"
+      }
+    },
+    {
+      "id": 217,
+      "rule": "Create Symlink Over Sensitive Files",
+      "text": "evt.arg.target in(sensitive_directory_names)",
+      "field": "evt.arg.target",
+      "op": "in",
+      "val": [
+        "/",
+        "/etc",
+        "/etc/",
+        "/root",
+        "/root/"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "sensitive_directory_names"
+      }
+    },
+    {
+      "id": 218,
+      "rule": "Create Hardlink Over Sensitive Files",
+      "text": "evt.type in(link, linkat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "link",
+        "linkat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 219,
+      "rule": "Create Hardlink Over Sensitive Files",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 220,
+      "rule": "Create Hardlink Over Sensitive Files",
+      "text": "evt.arg.oldpath in(sensitive_file_names)",
+      "field": "evt.arg.oldpath",
+      "op": "in",
+      "val": [
+        "/etc/shadow",
+        "/etc/sudoers",
+        "/etc/pam.conf",
+        "/etc/security/pwquality.conf"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "sensitive_file_names"
+      }
+    },
+    {
+      "id": 221,
+      "rule": "Packet socket created in container",
+      "text": "evt.type=socket",
+      "field": "evt.type",
+      "op": "=",
+      "val": "socket",
+      "dpu_candidate": false
+    },
+    {
+      "id": 222,
+      "rule": "Packet socket created in container",
+      "text": "evt.dir=>",
+      "field": "evt.dir",
+      "op": "=",
+      "val": ">",
+      "dpu_candidate": false
+    },
+    {
+      "id": 223,
+      "rule": "Packet socket created in container",
+      "text": "container.id != host",
+      "field": "container.id",
+      "op": "!=",
+      "val": "host",
+      "dpu_candidate": false
+    },
+    {
+      "id": 224,
+      "rule": "Packet socket created in container",
+      "text": "evt.arg.domain contains AF_PACKET",
+      "field": "evt.arg.domain",
+      "op": "contains",
+      "val": "AF_PACKET",
+      "dpu_candidate": true
+    },
+    {
+      "id": 225,
+      "rule": "Packet socket created in container",
+      "text": "proc.name in(user_known_packet_socket_binaries)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "user_known_packet_socket_binaries"
+      }
+    },
+    {
+      "id": 226,
+      "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+      "text": "evt.type in(dup, dup2, dup3)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "dup",
+        "dup2",
+        "dup3"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 227,
+      "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 228,
+      "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+      "text": "container.id != host",
+      "field": "container.id",
+      "op": "!=",
+      "val": "host",
+      "dpu_candidate": false
+    },
+    {
+      "id": 229,
+      "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+      "text": "evt.rawres in(0, 1, 2)",
+      "field": "evt.rawres",
+      "op": "in",
+      "val": [
+        "0",
+        "1",
+        "2"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 230,
+      "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+      "text": "fd.type in(\"ipv4\" , \"ipv6\")",
+      "field": "fd.type",
+      "op": "in",
+      "val": [
+        "ipv4",
+        "ipv6"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 231,
+      "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 232,
+      "rule": "Linux Kernel Module Injection Detected",
+      "text": "evt.type in(init_module, finit_module)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "init_module",
+        "finit_module"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 233,
+      "rule": "Linux Kernel Module Injection Detected",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 234,
+      "rule": "Linux Kernel Module Injection Detected",
+      "text": "container.id != host",
+      "field": "container.id",
+      "op": "!=",
+      "val": "host",
+      "dpu_candidate": false
+    },
+    {
+      "id": 235,
+      "rule": "Linux Kernel Module Injection Detected",
+      "text": "thread.cap_effective icontains sys_module",
+      "field": "thread.cap_effective",
+      "op": "icontains",
+      "val": "sys_module",
+      "dpu_candidate": true
+    },
+    {
+      "id": 236,
+      "rule": "Linux Kernel Module Injection Detected",
+      "text": "container.image.repository in(allowed_container_images_loading_kernel_module)",
+      "field": "container.image.repository",
+      "op": "in",
+      "val": [],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "allowed_container_images_loading_kernel_module"
+      }
+    },
+    {
+      "id": 237,
+      "rule": "Debugfs Launched in Privileged Container",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 238,
+      "rule": "Debugfs Launched in Privileged Container",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 239,
+      "rule": "Debugfs Launched in Privileged Container",
+      "text": "container.id != host",
+      "field": "container.id",
+      "op": "!=",
+      "val": "host",
+      "dpu_candidate": false
+    },
+    {
+      "id": 240,
+      "rule": "Debugfs Launched in Privileged Container",
+      "text": "container.privileged=true",
+      "field": "container.privileged",
+      "op": "=",
+      "val": "true",
+      "dpu_candidate": false
+    },
+    {
+      "id": 241,
+      "rule": "Debugfs Launched in Privileged Container",
+      "text": "proc.name=debugfs",
+      "field": "proc.name",
+      "op": "=",
+      "val": "debugfs",
+      "dpu_candidate": false
+    },
+    {
+      "id": 242,
+      "rule": "Detect release_agent File Container Escapes",
+      "text": "evt.type in(open,openat,openat2)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "open",
+        "openat",
+        "openat2"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 243,
+      "rule": "Detect release_agent File Container Escapes",
+      "text": "evt.is_open_write=true",
+      "field": "evt.is_open_write",
+      "op": "=",
+      "val": "true",
+      "dpu_candidate": false
+    },
+    {
+      "id": 244,
+      "rule": "Detect release_agent File Container Escapes",
+      "text": "fd.typechar='f'",
+      "field": "fd.typechar",
+      "op": "=",
+      "val": "f",
+      "dpu_candidate": false
+    },
+    {
+      "id": 245,
+      "rule": "Detect release_agent File Container Escapes",
+      "text": "fd.num>=0",
+      "field": "fd.num",
+      "op": ">=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 246,
+      "rule": "Detect release_agent File Container Escapes",
+      "text": "container.id != host",
+      "field": "container.id",
+      "op": "!=",
+      "val": "host",
+      "dpu_candidate": false
+    },
+    {
+      "id": 247,
+      "rule": "Detect release_agent File Container Escapes",
+      "text": "fd.name endswith release_agent",
+      "field": "fd.name",
+      "op": "endswith",
+      "val": "release_agent",
+      "dpu_candidate": true
+    },
+    {
+      "id": 248,
+      "rule": "Detect release_agent File Container Escapes",
+      "text": "user.uid=0",
+      "field": "user.uid",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 249,
+      "rule": "Detect release_agent File Container Escapes",
+      "text": "thread.cap_effective contains CAP_DAC_OVERRIDE",
+      "field": "thread.cap_effective",
+      "op": "contains",
+      "val": "CAP_DAC_OVERRIDE",
+      "dpu_candidate": true
+    },
+    {
+      "id": 250,
+      "rule": "Detect release_agent File Container Escapes",
+      "text": "thread.cap_effective contains CAP_SYS_ADMIN",
+      "field": "thread.cap_effective",
+      "op": "contains",
+      "val": "CAP_SYS_ADMIN",
+      "dpu_candidate": true
+    },
+    {
+      "id": 251,
+      "rule": "PTRACE attached to process",
+      "text": "evt.type=ptrace",
+      "field": "evt.type",
+      "op": "=",
+      "val": "ptrace",
+      "dpu_candidate": false
+    },
+    {
+      "id": 252,
+      "rule": "PTRACE attached to process",
+      "text": "evt.dir=>",
+      "field": "evt.dir",
+      "op": "=",
+      "val": ">",
+      "dpu_candidate": false
+    },
+    {
+      "id": 253,
+      "rule": "PTRACE attached to process",
+      "text": "evt.arg.request contains PTRACE_POKETEXT",
+      "field": "evt.arg.request",
+      "op": "contains",
+      "val": "PTRACE_POKETEXT",
+      "dpu_candidate": true
+    },
+    {
+      "id": 254,
+      "rule": "PTRACE attached to process",
+      "text": "evt.arg.request contains PTRACE_POKEDATA",
+      "field": "evt.arg.request",
+      "op": "contains",
+      "val": "PTRACE_POKEDATA",
+      "dpu_candidate": true
+    },
+    {
+      "id": 255,
+      "rule": "PTRACE attached to process",
+      "text": "evt.arg.request contains PTRACE_ATTACH",
+      "field": "evt.arg.request",
+      "op": "contains",
+      "val": "PTRACE_ATTACH",
+      "dpu_candidate": true
+    },
+    {
+      "id": 256,
+      "rule": "PTRACE attached to process",
+      "text": "evt.arg.request contains PTRACE_SEIZE",
+      "field": "evt.arg.request",
+      "op": "contains",
+      "val": "PTRACE_SEIZE",
+      "dpu_candidate": true
+    },
+    {
+      "id": 257,
+      "rule": "PTRACE attached to process",
+      "text": "evt.arg.request contains PTRACE_SETREGS",
+      "field": "evt.arg.request",
+      "op": "contains",
+      "val": "PTRACE_SETREGS",
+      "dpu_candidate": true
+    },
+    {
+      "id": 258,
+      "rule": "PTRACE attached to process",
+      "text": "proc.name in(\"<NA>\" ,\"N/A\")",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "<NA>",
+        "N/A"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 259,
+      "rule": "PTRACE attached to process",
+      "text": "proc.name in(known_ptrace_binaries)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "known_ptrace_binaries"
+      }
+    },
+    {
+      "id": 260,
+      "rule": "PTRACE anti-debug attempt",
+      "text": "evt.type=ptrace",
+      "field": "evt.type",
+      "op": "=",
+      "val": "ptrace",
+      "dpu_candidate": false
+    },
+    {
+      "id": 261,
+      "rule": "PTRACE anti-debug attempt",
+      "text": "evt.dir=>",
+      "field": "evt.dir",
+      "op": "=",
+      "val": ">",
+      "dpu_candidate": false
+    },
+    {
+      "id": 262,
+      "rule": "PTRACE anti-debug attempt",
+      "text": "evt.arg.request contains PTRACE_TRACEME",
+      "field": "evt.arg.request",
+      "op": "contains",
+      "val": "PTRACE_TRACEME",
+      "dpu_candidate": true
+    },
+    {
+      "id": 263,
+      "rule": "PTRACE anti-debug attempt",
+      "text": "proc.name in(\"<NA>\" ,\"N/A\")",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "<NA>",
+        "N/A"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 264,
+      "rule": "Find AWS Credentials",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 265,
+      "rule": "Find AWS Credentials",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 266,
+      "rule": "Find AWS Credentials",
+      "text": "proc.name in(grep_binaries)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "grep",
+        "egrep",
+        "fgrep"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "grep_binaries"
+      }
+    },
+    {
+      "id": 267,
+      "rule": "Find AWS Credentials",
+      "text": "proc.args icontains \"aws_access_key_id\"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": "aws_access_key_id",
+      "dpu_candidate": true
+    },
+    {
+      "id": 268,
+      "rule": "Find AWS Credentials",
+      "text": "proc.args icontains \"aws_secret_access_key\"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": "aws_secret_access_key",
+      "dpu_candidate": true
+    },
+    {
+      "id": 269,
+      "rule": "Find AWS Credentials",
+      "text": "proc.args icontains \"aws_session_token\"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": "aws_session_token",
+      "dpu_candidate": true
+    },
+    {
+      "id": 270,
+      "rule": "Find AWS Credentials",
+      "text": "proc.args icontains \"accesskeyid\"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": "accesskeyid",
+      "dpu_candidate": true
+    },
+    {
+      "id": 271,
+      "rule": "Find AWS Credentials",
+      "text": "proc.args icontains \"secretaccesskey\"",
+      "field": "proc.args",
+      "op": "icontains",
+      "val": "secretaccesskey",
+      "dpu_candidate": true
+    },
+    {
+      "id": 272,
+      "rule": "Find AWS Credentials",
+      "text": "proc.name = \"find\"",
+      "field": "proc.name",
+      "op": "=",
+      "val": "find",
+      "dpu_candidate": false
+    },
+    {
+      "id": 273,
+      "rule": "Find AWS Credentials",
+      "text": "proc.args endswith \".aws/credentials\"",
+      "field": "proc.args",
+      "op": "endswith",
+      "val": ".aws/credentials",
+      "dpu_candidate": true
+    },
+    {
+      "id": 274,
+      "rule": "Execution from /dev/shm",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 275,
+      "rule": "Execution from /dev/shm",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 276,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.exe startswith \"/dev/shm/\"",
+      "field": "proc.exe",
+      "op": "startswith",
+      "val": "/dev/shm/",
+      "dpu_candidate": true
+    },
+    {
+      "id": 277,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.cwd startswith \"/dev/shm/\"",
+      "field": "proc.cwd",
+      "op": "startswith",
+      "val": "/dev/shm/",
+      "dpu_candidate": true
+    },
+    {
+      "id": 278,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.exe startswith \"./\"",
+      "field": "proc.exe",
+      "op": "startswith",
+      "val": "./",
+      "dpu_candidate": true
+    },
+    {
+      "id": 279,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.name in(shell_binaries)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "id": 280,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.args startswith \"-c /dev/shm\"",
+      "field": "proc.args",
+      "op": "startswith",
+      "val": "-c /dev/shm",
+      "dpu_candidate": true
+    },
+    {
+      "id": 281,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.name in(shell_binaries)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "id": 282,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.args startswith \"-i /dev/shm\"",
+      "field": "proc.args",
+      "op": "startswith",
+      "val": "-i /dev/shm",
+      "dpu_candidate": true
+    },
+    {
+      "id": 283,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.name in(shell_binaries)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [
+        "ash",
+        "bash",
+        "csh",
+        "ksh",
+        "sh",
+        "tcsh",
+        "zsh",
+        "dash"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "shell_binaries"
+      }
+    },
+    {
+      "id": 284,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.args startswith \"/dev/shm\"",
+      "field": "proc.args",
+      "op": "startswith",
+      "val": "/dev/shm",
+      "dpu_candidate": true
+    },
+    {
+      "id": 285,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.cwd startswith \"/dev/shm/\"",
+      "field": "proc.cwd",
+      "op": "startswith",
+      "val": "/dev/shm/",
+      "dpu_candidate": true
+    },
+    {
+      "id": 286,
+      "rule": "Execution from /dev/shm",
+      "text": "proc.args startswith \"./\"",
+      "field": "proc.args",
+      "op": "startswith",
+      "val": "./",
+      "dpu_candidate": true
+    },
+    {
+      "id": 287,
+      "rule": "Execution from /dev/shm",
+      "text": "container.image.repository in(falco_privileged_images, trusted_images)",
+      "field": "container.image.repository",
+      "op": "in",
+      "val": [
+        "falco_containers",
+        "docker.io/calico/node",
+        "calico/node",
+        "docker.io/cloudnativelabs/kube-router",
+        "docker.io/docker/ucp-agent",
+        "docker.io/mesosphere/mesos-slave",
+        "docker.io/rook/toolbox",
+        "docker.io/sysdig/sysdig",
+        "gcr.io/google_containers/kube-proxy",
+        "gcr.io/google-containers/startup-script",
+        "gcr.io/projectcalico-org/node",
+        "gke.gcr.io/kube-proxy",
+        "gke.gcr.io/gke-metadata-server",
+        "gke.gcr.io/netd-amd64",
+        "gke.gcr.io/watcher-daemonset",
+        "gcr.io/google-containers/prometheus-to-sd",
+        "registry.k8s.io/ip-masq-agent-amd64",
+        "registry.k8s.io/kube-proxy",
+        "registry.k8s.io/prometheus-to-sd",
+        "quay.io/calico/node",
+        "sysdig/sysdig",
+        "sematext_images",
+        "registry.k8s.io/dns/k8s-dns-node-cache",
+        "mcr.microsoft.com/oss/kubernetes/kube-proxy"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "lists": [
+          "falco_privileged_images",
+          "trusted_images"
+        ]
+      }
+    },
+    {
+      "id": 288,
+      "rule": "Drop and execute new binary in container",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 289,
+      "rule": "Drop and execute new binary in container",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 290,
+      "rule": "Drop and execute new binary in container",
+      "text": "container.id != host",
+      "field": "container.id",
+      "op": "!=",
+      "val": "host",
+      "dpu_candidate": false
+    },
+    {
+      "id": 291,
+      "rule": "Drop and execute new binary in container",
+      "text": "proc.is_exe_upper_layer=true",
+      "field": "proc.is_exe_upper_layer",
+      "op": "=",
+      "val": "true",
+      "dpu_candidate": false
+    },
+    {
+      "id": 292,
+      "rule": "Drop and execute new binary in container",
+      "text": "container.image.repository in(known_drop_and_execute_containers)",
+      "field": "container.image.repository",
+      "op": "in",
+      "val": [],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "known_drop_and_execute_containers"
+      }
+    },
+    {
+      "id": 293,
+      "rule": "Drop and execute new binary in container",
+      "text": "evt.num=0",
+      "field": "evt.num",
+      "op": "=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 294,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "evt.type = connect",
+      "field": "evt.type",
+      "op": "=",
+      "val": "connect",
+      "dpu_candidate": false
+    },
+    {
+      "id": 295,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 296,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "evt.type in(sendto,sendmsg)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "sendto",
+        "sendmsg"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 297,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 298,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "fd.l4proto != tcp",
+      "field": "fd.l4proto",
+      "op": "!=",
+      "val": "tcp",
+      "dpu_candidate": false
+    },
+    {
+      "id": 299,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "fd.connected=false",
+      "field": "fd.connected",
+      "op": "=",
+      "val": "false",
+      "dpu_candidate": false
+    },
+    {
+      "id": 300,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "fd.name_changed=true",
+      "field": "fd.name_changed",
+      "op": "=",
+      "val": "true",
+      "dpu_candidate": false
+    },
+    {
+      "id": 301,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "fd.typechar = 4",
+      "field": "fd.typechar",
+      "op": "=",
+      "val": "4",
+      "dpu_candidate": false
+    },
+    {
+      "id": 302,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "fd.typechar = 6",
+      "field": "fd.typechar",
+      "op": "=",
+      "val": "6",
+      "dpu_candidate": false
+    },
+    {
+      "id": 303,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "fd.ip != \"0.0.0.0\"",
+      "field": "fd.ip",
+      "op": "!=",
+      "val": "0.0.0.0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 304,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "fd.net != \"127.0.0.0/8\"",
+      "field": "fd.net",
+      "op": "!=",
+      "val": "127.0.0.0/8",
+      "dpu_candidate": false
+    },
+    {
+      "id": 305,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "fd.snet in(rfc_1918_addresses)",
+      "field": "fd.snet",
+      "op": "in",
+      "val": [
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "rfc_1918_addresses"
+      }
+    },
+    {
+      "id": 306,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "evt.rawres >= 0",
+      "field": "evt.rawres",
+      "op": ">=",
+      "val": "0",
+      "dpu_candidate": false
+    },
+    {
+      "id": 307,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "evt.res = EINPROGRESS",
+      "field": "evt.res",
+      "op": "=",
+      "val": "EINPROGRESS",
+      "dpu_candidate": false
+    },
+    {
+      "id": 308,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "proc.exe endswith ssh",
+      "field": "proc.exe",
+      "op": "endswith",
+      "val": "ssh",
+      "dpu_candidate": true
+    },
+    {
+      "id": 309,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "fd.l4proto=tcp",
+      "field": "fd.l4proto",
+      "op": "=",
+      "val": "tcp",
+      "dpu_candidate": false
+    },
+    {
+      "id": 310,
+      "rule": "Disallowed SSH Connection Non Standard Port",
+      "text": "fd.sport in(ssh_non_standard_ports)",
+      "field": "fd.sport",
+      "op": "in",
+      "val": [
+        "80",
+        "8080",
+        "88",
+        "443",
+        "8443",
+        "53",
+        "4444"
+      ],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "ssh_non_standard_ports"
+      }
+    },
+    {
+      "id": 311,
+      "rule": "Fileless execution via memfd_create",
+      "text": "evt.type in(execve, execveat)",
+      "field": "evt.type",
+      "op": "in",
+      "val": [
+        "execve",
+        "execveat"
+      ],
+      "dpu_candidate": true
+    },
+    {
+      "id": 312,
+      "rule": "Fileless execution via memfd_create",
+      "text": "evt.dir=<",
+      "field": "evt.dir",
+      "op": "=",
+      "val": "<",
+      "dpu_candidate": false
+    },
+    {
+      "id": 313,
+      "rule": "Fileless execution via memfd_create",
+      "text": "proc.is_exe_from_memfd=true",
+      "field": "proc.is_exe_from_memfd",
+      "op": "=",
+      "val": "true",
+      "dpu_candidate": false
+    },
+    {
+      "id": 314,
+      "rule": "Fileless execution via memfd_create",
+      "text": "proc.name in(known_memfd_execution_binaries)",
+      "field": "proc.name",
+      "op": "in",
+      "val": [],
+      "dpu_candidate": true,
+      "meta": {
+        "list": "known_memfd_execution_binaries"
+      }
+    }
+  ],
+  "by_field": {
+    "evt.type": [
+      {
+        "id": 1,
+        "rule": "Directory traversal monitored file read",
+        "text": "evt.type in(open,openat,openat2)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "open",
+          "openat",
+          "openat2"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 5,
+        "rule": "Directory traversal monitored file read",
+        "text": "evt.type in(open,openat,openat2)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "open",
+          "openat",
+          "openat2"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 17,
+        "rule": "Read sensitive file trusted after startup",
+        "text": "evt.type in(open,openat,openat2)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "open",
+          "openat",
+          "openat2"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 27,
+        "rule": "Read sensitive file untrusted",
+        "text": "evt.type in(open,openat,openat2)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "open",
+          "openat",
+          "openat2"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 72,
+        "rule": "Run shell untrusted",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 141,
+        "rule": "System user interactive",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 149,
+        "rule": "Terminal shell in container",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 157,
+        "rule": "Contact K8S API Server From Container",
+        "text": "evt.type=connect",
+        "field": "evt.type",
+        "op": "=",
+        "val": "connect",
+        "dpu_candidate": false
+      },
+      {
+        "id": 166,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 178,
+        "rule": "Search Private Keys or Passwords",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 195,
+        "rule": "Clear Log Activities",
+        "text": "evt.type in(open,openat,openat2)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "open",
+          "openat",
+          "openat2"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 210,
+        "rule": "Remove Bulk Data from Disk",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 214,
+        "rule": "Create Symlink Over Sensitive Files",
+        "text": "evt.type in(symlink, symlinkat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "symlink",
+          "symlinkat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 218,
+        "rule": "Create Hardlink Over Sensitive Files",
+        "text": "evt.type in(link, linkat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "link",
+          "linkat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 221,
+        "rule": "Packet socket created in container",
+        "text": "evt.type=socket",
+        "field": "evt.type",
+        "op": "=",
+        "val": "socket",
+        "dpu_candidate": false
+      },
+      {
+        "id": 226,
+        "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+        "text": "evt.type in(dup, dup2, dup3)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "dup",
+          "dup2",
+          "dup3"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 232,
+        "rule": "Linux Kernel Module Injection Detected",
+        "text": "evt.type in(init_module, finit_module)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "init_module",
+          "finit_module"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 237,
+        "rule": "Debugfs Launched in Privileged Container",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 242,
+        "rule": "Detect release_agent File Container Escapes",
+        "text": "evt.type in(open,openat,openat2)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "open",
+          "openat",
+          "openat2"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 251,
+        "rule": "PTRACE attached to process",
+        "text": "evt.type=ptrace",
+        "field": "evt.type",
+        "op": "=",
+        "val": "ptrace",
+        "dpu_candidate": false
+      },
+      {
+        "id": 260,
+        "rule": "PTRACE anti-debug attempt",
+        "text": "evt.type=ptrace",
+        "field": "evt.type",
+        "op": "=",
+        "val": "ptrace",
+        "dpu_candidate": false
+      },
+      {
+        "id": 264,
+        "rule": "Find AWS Credentials",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 274,
+        "rule": "Execution from /dev/shm",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 288,
+        "rule": "Drop and execute new binary in container",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 294,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "evt.type = connect",
+        "field": "evt.type",
+        "op": "=",
+        "val": "connect",
+        "dpu_candidate": false
+      },
+      {
+        "id": 296,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "evt.type in(sendto,sendmsg)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "sendto",
+          "sendmsg"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 311,
+        "rule": "Fileless execution via memfd_create",
+        "text": "evt.type in(execve, execveat)",
+        "field": "evt.type",
+        "op": "in",
+        "val": [
+          "execve",
+          "execveat"
+        ],
+        "dpu_candidate": true
+      }
+    ],
+    "evt.is_open_read": [
+      {
+        "id": 2,
+        "rule": "Directory traversal monitored file read",
+        "text": "evt.is_open_read=true",
+        "field": "evt.is_open_read",
+        "op": "=",
+        "val": "true",
+        "dpu_candidate": false
+      },
+      {
+        "id": 18,
+        "rule": "Read sensitive file trusted after startup",
+        "text": "evt.is_open_read=true",
+        "field": "evt.is_open_read",
+        "op": "=",
+        "val": "true",
+        "dpu_candidate": false
+      },
+      {
+        "id": 28,
+        "rule": "Read sensitive file untrusted",
+        "text": "evt.is_open_read=true",
+        "field": "evt.is_open_read",
+        "op": "=",
+        "val": "true",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.typechar": [
+      {
+        "id": 3,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.typechar='f'",
+        "field": "fd.typechar",
+        "op": "=",
+        "val": "f",
+        "dpu_candidate": false
+      },
+      {
+        "id": 6,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.typechar='f'",
+        "field": "fd.typechar",
+        "op": "=",
+        "val": "f",
+        "dpu_candidate": false
+      },
+      {
+        "id": 19,
+        "rule": "Read sensitive file trusted after startup",
+        "text": "fd.typechar='f'",
+        "field": "fd.typechar",
+        "op": "=",
+        "val": "f",
+        "dpu_candidate": false
+      },
+      {
+        "id": 29,
+        "rule": "Read sensitive file untrusted",
+        "text": "fd.typechar='f'",
+        "field": "fd.typechar",
+        "op": "=",
+        "val": "f",
+        "dpu_candidate": false
+      },
+      {
+        "id": 159,
+        "rule": "Contact K8S API Server From Container",
+        "text": "fd.typechar=4",
+        "field": "fd.typechar",
+        "op": "=",
+        "val": "4",
+        "dpu_candidate": false
+      },
+      {
+        "id": 160,
+        "rule": "Contact K8S API Server From Container",
+        "text": "fd.typechar=6",
+        "field": "fd.typechar",
+        "op": "=",
+        "val": "6",
+        "dpu_candidate": false
+      },
+      {
+        "id": 197,
+        "rule": "Clear Log Activities",
+        "text": "fd.typechar='f'",
+        "field": "fd.typechar",
+        "op": "=",
+        "val": "f",
+        "dpu_candidate": false
+      },
+      {
+        "id": 244,
+        "rule": "Detect release_agent File Container Escapes",
+        "text": "fd.typechar='f'",
+        "field": "fd.typechar",
+        "op": "=",
+        "val": "f",
+        "dpu_candidate": false
+      },
+      {
+        "id": 301,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "fd.typechar = 4",
+        "field": "fd.typechar",
+        "op": "=",
+        "val": "4",
+        "dpu_candidate": false
+      },
+      {
+        "id": 302,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "fd.typechar = 6",
+        "field": "fd.typechar",
+        "op": "=",
+        "val": "6",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.num": [
+      {
+        "id": 4,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.num>=0",
+        "field": "fd.num",
+        "op": ">=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 7,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.num=-1",
+        "field": "fd.num",
+        "op": "=",
+        "val": "-1",
+        "dpu_candidate": false
+      },
+      {
+        "id": 20,
+        "rule": "Read sensitive file trusted after startup",
+        "text": "fd.num>=0",
+        "field": "fd.num",
+        "op": ">=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 30,
+        "rule": "Read sensitive file untrusted",
+        "text": "fd.num>=0",
+        "field": "fd.num",
+        "op": ">=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 198,
+        "rule": "Clear Log Activities",
+        "text": "fd.num>=0",
+        "field": "fd.num",
+        "op": ">=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 245,
+        "rule": "Detect release_agent File Container Escapes",
+        "text": "fd.num>=0",
+        "field": "fd.num",
+        "op": ">=",
+        "val": "0",
+        "dpu_candidate": false
+      }
+    ],
+    "evt.res": [
+      {
+        "id": 8,
+        "rule": "Directory traversal monitored file read",
+        "text": "evt.res startswith E",
+        "field": "evt.res",
+        "op": "startswith",
+        "val": "E",
+        "dpu_candidate": true
+      },
+      {
+        "id": 307,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "evt.res = EINPROGRESS",
+        "field": "evt.res",
+        "op": "=",
+        "val": "EINPROGRESS",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.name": [
+      {
+        "id": 9,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.name startswith /etc/",
+        "field": "fd.name",
+        "op": "startswith",
+        "val": "/etc/",
+        "dpu_candidate": true
+      },
+      {
+        "id": 10,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.name contains '/.ssh/'",
+        "field": "fd.name",
+        "op": "contains",
+        "val": "/.ssh/",
+        "dpu_candidate": true
+      },
+      {
+        "id": 11,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.name glob '/home/*/.ssh/*'",
+        "field": "fd.name",
+        "op": "glob",
+        "val": "/home/*/.ssh/*",
+        "dpu_candidate": true
+      },
+      {
+        "id": 12,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.name startswith /root/.ssh",
+        "field": "fd.name",
+        "op": "startswith",
+        "val": "/root/.ssh",
+        "dpu_candidate": true
+      },
+      {
+        "id": 13,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.name contains \"id_rsa\"",
+        "field": "fd.name",
+        "op": "contains",
+        "val": "id_rsa",
+        "dpu_candidate": true
+      },
+      {
+        "id": 21,
+        "rule": "Read sensitive file trusted after startup",
+        "text": "fd.name in(sensitive_file_names)",
+        "field": "fd.name",
+        "op": "in",
+        "val": [
+          "/etc/shadow",
+          "/etc/sudoers",
+          "/etc/pam.conf",
+          "/etc/security/pwquality.conf"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "sensitive_file_names"
+        }
+      },
+      {
+        "id": 31,
+        "rule": "Read sensitive file untrusted",
+        "text": "fd.name in(sensitive_file_names)",
+        "field": "fd.name",
+        "op": "in",
+        "val": [
+          "/etc/shadow",
+          "/etc/sudoers",
+          "/etc/pam.conf",
+          "/etc/security/pwquality.conf"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "sensitive_file_names"
+        }
+      },
+      {
+        "id": 67,
+        "rule": "Read sensitive file untrusted",
+        "text": "fd.name=/etc/shadow",
+        "field": "fd.name",
+        "op": "=",
+        "val": "/etc/shadow",
+        "dpu_candidate": false
+      },
+      {
+        "id": 203,
+        "rule": "Clear Log Activities",
+        "text": "fd.name startswith \"/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/\"",
+        "field": "fd.name",
+        "op": "startswith",
+        "val": "/var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/",
+        "dpu_candidate": true
+      },
+      {
+        "id": 204,
+        "rule": "Clear Log Activities",
+        "text": "fd.name startswith \"/var/lib/containerd/tmpmounts/\"",
+        "field": "fd.name",
+        "op": "startswith",
+        "val": "/var/lib/containerd/tmpmounts/",
+        "dpu_candidate": true
+      },
+      {
+        "id": 247,
+        "rule": "Detect release_agent File Container Escapes",
+        "text": "fd.name endswith release_agent",
+        "field": "fd.name",
+        "op": "endswith",
+        "val": "release_agent",
+        "dpu_candidate": true
+      }
+    ],
+    "fd.nameraw": [
+      {
+        "id": 14,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.nameraw contains '../'",
+        "field": "fd.nameraw",
+        "op": "contains",
+        "val": "../",
+        "dpu_candidate": true
+      },
+      {
+        "id": 15,
+        "rule": "Directory traversal monitored file read",
+        "text": "fd.nameraw glob '*../*../*'",
+        "field": "fd.nameraw",
+        "op": "glob",
+        "val": "*../*../*",
+        "dpu_candidate": true
+      }
+    ],
+    "proc.pname": [
+      {
+        "id": 16,
+        "rule": "Directory traversal monitored file read",
+        "text": "proc.pname in(shell_binaries)",
+        "field": "proc.pname",
+        "op": "in",
+        "val": [
+          "ash",
+          "bash",
+          "csh",
+          "ksh",
+          "sh",
+          "tcsh",
+          "zsh",
+          "dash"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "shell_binaries"
+        }
+      },
+      {
+        "id": 36,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.pname in(passwd, run-parts)",
+        "field": "proc.pname",
+        "op": "in",
+        "val": [
+          "passwd",
+          "run-parts"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 39,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.pname=qualys-cloud-ag",
+        "field": "proc.pname",
+        "op": "=",
+        "val": "qualys-cloud-ag",
+        "dpu_candidate": false
+      },
+      {
+        "id": 52,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.pname in(passwd, run-parts)",
+        "field": "proc.pname",
+        "op": "in",
+        "val": [
+          "passwd",
+          "run-parts"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 75,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname exists",
+        "field": "proc.pname",
+        "op": "exists",
+        "val": true,
+        "dpu_candidate": false
+      },
+      {
+        "id": 100,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname=node",
+        "field": "proc.pname",
+        "op": "=",
+        "val": "node",
+        "dpu_candidate": false
+      },
+      {
+        "id": 102,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname in(shell_binaries, gitlab_binaries, cron_binaries, user_known_shell_spawn_binaries, needrestart_binaries, mesos_shell_binaries, erl_child_setup, exechealthz, PM2, PassengerWatchd, c_rehash, svlogd, logrotate, hhvm, serf, lb-controller, nvidia-installe, runsv, statsite, erlexec, calico-node, \"puma reactor\")",
+        "field": "proc.pname",
+        "op": "in",
+        "val": [
+          "ash",
+          "bash",
+          "csh",
+          "ksh",
+          "sh",
+          "tcsh",
+          "zsh",
+          "dash",
+          "gitlab-shell",
+          "gitlab-mon",
+          "gitlab-runner-b",
+          "git",
+          "anacron",
+          "cron",
+          "crond",
+          "crontab",
+          "needrestart",
+          "10-dpkg",
+          "20-rpm",
+          "30-pacman",
+          "mesos-docker-ex",
+          "mesos-slave",
+          "mesos-health-ch",
+          "erl_child_setup",
+          "exechealthz",
+          "PM2",
+          "PassengerWatchd",
+          "c_rehash",
+          "svlogd",
+          "logrotate",
+          "hhvm",
+          "serf",
+          "lb-controller",
+          "nvidia-installe",
+          "runsv",
+          "statsite",
+          "erlexec",
+          "calico-node",
+          "puma reactor"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "lists": [
+            "shell_binaries",
+            "gitlab_binaries",
+            "cron_binaries",
+            "user_known_shell_spawn_binaries",
+            "needrestart_binaries",
+            "mesos_shell_binaries"
+          ]
+        }
+      },
+      {
+        "id": 105,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname=consul",
+        "field": "proc.pname",
+        "op": "=",
+        "val": "consul",
+        "dpu_candidate": false
+      },
+      {
+        "id": 108,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname=consul",
+        "field": "proc.pname",
+        "op": "=",
+        "val": "consul",
+        "dpu_candidate": false
+      },
+      {
+        "id": 110,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname=nginx",
+        "field": "proc.pname",
+        "op": "=",
+        "val": "nginx",
+        "dpu_candidate": false
+      },
+      {
+        "id": 112,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname=nginx",
+        "field": "proc.pname",
+        "op": "=",
+        "val": "nginx",
+        "dpu_candidate": false
+      },
+      {
+        "id": 118,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname in(rake, ruby, scl)",
+        "field": "proc.pname",
+        "op": "in",
+        "val": [
+          "rake",
+          "ruby",
+          "scl"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 120,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname=scl",
+        "field": "proc.pname",
+        "op": "=",
+        "val": "scl",
+        "dpu_candidate": false
+      },
+      {
+        "id": 123,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname=splunkd",
+        "field": "proc.pname",
+        "op": "=",
+        "val": "splunkd",
+        "dpu_candidate": false
+      },
+      {
+        "id": 125,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname=postgres",
+        "field": "proc.pname",
+        "op": "=",
+        "val": "postgres",
+        "dpu_candidate": false
+      },
+      {
+        "id": 131,
+        "rule": "Run shell untrusted",
+        "text": "proc.pname=beam.smp",
+        "field": "proc.pname",
+        "op": "=",
+        "val": "beam.smp",
+        "dpu_candidate": false
+      },
+      {
+        "id": 154,
+        "rule": "Terminal shell in container",
+        "text": "proc.pname exists",
+        "field": "proc.pname",
+        "op": "exists",
+        "val": true,
+        "dpu_candidate": false
+      },
+      {
+        "id": 155,
+        "rule": "Terminal shell in container",
+        "text": "proc.pname in(runc:[0:PARENT], runc:[1:CHILD], runc, docker-runc, exe, docker-runc-cur, containerd-shim, systemd, crio)",
+        "field": "proc.pname",
+        "op": "in",
+        "val": [
+          "runc:[0:PARENT]",
+          "runc:[1:CHILD]",
+          "runc",
+          "docker-runc",
+          "exe",
+          "docker-runc-cur",
+          "containerd-shim",
+          "systemd",
+          "crio"
+        ],
+        "dpu_candidate": true
+      }
+    ],
+    "fd.directory": [
+      {
+        "id": 22,
+        "rule": "Read sensitive file trusted after startup",
+        "text": "fd.directory in(/etc/sudoers.d, /etc/pam.d)",
+        "field": "fd.directory",
+        "op": "in",
+        "val": [
+          "/etc/sudoers.d",
+          "/etc/pam.d"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 32,
+        "rule": "Read sensitive file untrusted",
+        "text": "fd.directory in(/etc/sudoers.d, /etc/pam.d)",
+        "field": "fd.directory",
+        "op": "in",
+        "val": [
+          "/etc/sudoers.d",
+          "/etc/pam.d"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 64,
+        "rule": "Read sensitive file untrusted",
+        "text": "fd.directory=/etc/pam.d",
+        "field": "fd.directory",
+        "op": "=",
+        "val": "/etc/pam.d",
+        "dpu_candidate": false
+      },
+      {
+        "id": 68,
+        "rule": "Read sensitive file untrusted",
+        "text": "fd.directory=/etc/pam.d",
+        "field": "fd.directory",
+        "op": "=",
+        "val": "/etc/pam.d",
+        "dpu_candidate": false
+      },
+      {
+        "id": 199,
+        "rule": "Clear Log Activities",
+        "text": "fd.directory in(log_directories)",
+        "field": "fd.directory",
+        "op": "in",
+        "val": [
+          "/var/log",
+          "/dev/log"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "log_directories"
+        }
+      }
+    ],
+    "proc.name": [
+      {
+        "id": 23,
+        "rule": "Read sensitive file trusted after startup",
+        "text": "proc.name in(http_server_binaries, db_server_binaries, docker_binaries, sshd)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "nginx",
+          "httpd",
+          "httpd-foregroun",
+          "lighttpd",
+          "apache",
+          "apache2",
+          "mysqld",
+          "postgres",
+          "sqlplus",
+          "docker",
+          "dockerd",
+          "containerd-shim",
+          "runc:[1:CHILD]",
+          "pause",
+          "exe",
+          "docker-compose",
+          "docker-entrypoi",
+          "docker-runc-cur",
+          "docker-current",
+          "dockerd-current",
+          "sshd"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "lists": [
+            "http_server_binaries",
+            "db_server_binaries",
+            "docker_binaries"
+          ]
+        }
+      },
+      {
+        "id": 25,
+        "rule": "Read sensitive file trusted after startup",
+        "text": "proc.name!=\"sshd\"",
+        "field": "proc.name",
+        "op": "!=",
+        "val": "sshd",
+        "dpu_candidate": false
+      },
+      {
+        "id": 33,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.name in(\"<NA>\" ,\"N/A\")",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "<NA>",
+          "N/A"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 34,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.name in(user_mgmt_binaries, userexec_binaries, package_mgmt_binaries, cron_binaries, read_sensitive_file_binaries, shell_binaries, hids_binaries, vpn_binaries, mail_config_binaries, nomachine_binaries, sshkit_script_binaries, in.proftpd, mandb, salt-call, salt-minion, postgres_mgmt_binaries, google_oslogin_)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "login_binaries",
+          "passwd_binaries",
+          "shadowutils_binaries",
+          "sudo",
+          "su",
+          "suexec",
+          "critical-stack",
+          "dzdo",
+          "rpm_binaries",
+          "deb_binaries",
+          "update-alternat",
+          "gem",
+          "npm",
+          "python_package_managers",
+          "sane-utils.post",
+          "alternatives",
+          "chef-client",
+          "apk",
+          "snapd",
+          "anacron",
+          "cron",
+          "crond",
+          "crontab",
+          "iptables",
+          "ps",
+          "lsb_release",
+          "check-new-relea",
+          "dumpe2fs",
+          "accounts-daemon",
+          "sshd",
+          "vsftpd",
+          "systemd",
+          "mysql_install_d",
+          "psql",
+          "screen",
+          "debconf-show",
+          "sa-update",
+          "pam-auth-update",
+          "pam-config",
+          "/usr/sbin/spamd",
+          "polkit-agent-he",
+          "lsattr",
+          "file",
+          "sosreport",
+          "scxcimservera",
+          "adclient",
+          "rtvscand",
+          "cockpit-session",
+          "userhelper",
+          "ossec-syscheckd",
+          "ash",
+          "bash",
+          "csh",
+          "ksh",
+          "sh",
+          "tcsh",
+          "zsh",
+          "dash",
+          "aide",
+          "aide.wrapper",
+          "update-aide.con",
+          "logcheck",
+          "syslog-summary",
+          "osqueryd",
+          "ossec-syscheckd",
+          "openvpn",
+          "update_conf",
+          "parse_mc",
+          "makemap_hash",
+          "newaliases",
+          "update_mk",
+          "update_tlsm4",
+          "update_db",
+          "update_mc",
+          "ssmtp.postinst",
+          "mailq",
+          "postalias",
+          "postfix.config.",
+          "postfix.config",
+          "postfix-script",
+          "postconf",
+          "nxexec",
+          "nxnode.bin",
+          "nxserver.bin",
+          "nxclient.bin",
+          "10_etc_sudoers.",
+          "10_passwd_group",
+          "in.proftpd",
+          "mandb",
+          "salt-call",
+          "salt-minion",
+          "pg_dumpall",
+          "pg_ctl",
+          "pg_lsclusters",
+          "pg_ctlcluster",
+          "google_oslogin_"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "lists": [
+            "user_mgmt_binaries",
+            "userexec_binaries",
+            "package_mgmt_binaries",
+            "cron_binaries",
+            "read_sensitive_file_binaries",
+            "shell_binaries",
+            "hids_binaries",
+            "vpn_binaries",
+            "mail_config_binaries",
+            "nomachine_binaries",
+            "sshkit_script_binaries",
+            "postgres_mgmt_binaries"
+          ]
+        }
+      },
+      {
+        "id": 35,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.name in(cmp, cp)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "cmp",
+          "cp"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 37,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.name in(python, pypy, python3)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "python",
+          "pypy",
+          "python3"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 47,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.name=chef-client",
+        "field": "proc.name",
+        "op": "=",
+        "val": "chef-client",
+        "dpu_candidate": false
+      },
+      {
+        "id": 51,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.name in(cmp, cp)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "cmp",
+          "cp"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 53,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.name=perl",
+        "field": "proc.name",
+        "op": "=",
+        "val": "perl",
+        "dpu_candidate": false
+      },
+      {
+        "id": 63,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.name=runuser",
+        "field": "proc.name",
+        "op": "=",
+        "val": "runuser",
+        "dpu_candidate": false
+      },
+      {
+        "id": 66,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.name in(awk,cut,grep)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "awk",
+          "cut",
+          "grep"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 74,
+        "rule": "Run shell untrusted",
+        "text": "proc.name in(shell_binaries)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "ash",
+          "bash",
+          "csh",
+          "ksh",
+          "sh",
+          "tcsh",
+          "zsh",
+          "dash"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "shell_binaries"
+        }
+      },
+      {
+        "id": 145,
+        "rule": "System user interactive",
+        "text": "proc.name != sshd",
+        "field": "proc.name",
+        "op": "!=",
+        "val": "sshd",
+        "dpu_candidate": false
+      },
+      {
+        "id": 146,
+        "rule": "System user interactive",
+        "text": "proc.name=systemd-logind",
+        "field": "proc.name",
+        "op": "=",
+        "val": "systemd-logind",
+        "dpu_candidate": false
+      },
+      {
+        "id": 147,
+        "rule": "System user interactive",
+        "text": "proc.name=login",
+        "field": "proc.name",
+        "op": "=",
+        "val": "login",
+        "dpu_candidate": false
+      },
+      {
+        "id": 152,
+        "rule": "Terminal shell in container",
+        "text": "proc.name in(shell_binaries)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "ash",
+          "bash",
+          "csh",
+          "ksh",
+          "sh",
+          "tcsh",
+          "zsh",
+          "dash"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "shell_binaries"
+        }
+      },
+      {
+        "id": 169,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "proc.name = \"nc\"",
+        "field": "proc.name",
+        "op": "=",
+        "val": "nc",
+        "dpu_candidate": false
+      },
+      {
+        "id": 172,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "proc.name = \"ncat\"",
+        "field": "proc.name",
+        "op": "=",
+        "val": "ncat",
+        "dpu_candidate": false
+      },
+      {
+        "id": 180,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.name in(grep_binaries)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "grep",
+          "egrep",
+          "fgrep"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "grep_binaries"
+        }
+      },
+      {
+        "id": 190,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.name = \"find\"",
+        "field": "proc.name",
+        "op": "=",
+        "val": "find",
+        "dpu_candidate": false
+      },
+      {
+        "id": 202,
+        "rule": "Clear Log Activities",
+        "text": "proc.name=containerd",
+        "field": "proc.name",
+        "op": "=",
+        "val": "containerd",
+        "dpu_candidate": false
+      },
+      {
+        "id": 212,
+        "rule": "Remove Bulk Data from Disk",
+        "text": "proc.name in(data_remove_commands)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "shred",
+          "mkfs",
+          "mke2fs"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "data_remove_commands"
+        }
+      },
+      {
+        "id": 225,
+        "rule": "Packet socket created in container",
+        "text": "proc.name in(user_known_packet_socket_binaries)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "user_known_packet_socket_binaries"
+        }
+      },
+      {
+        "id": 241,
+        "rule": "Debugfs Launched in Privileged Container",
+        "text": "proc.name=debugfs",
+        "field": "proc.name",
+        "op": "=",
+        "val": "debugfs",
+        "dpu_candidate": false
+      },
+      {
+        "id": 258,
+        "rule": "PTRACE attached to process",
+        "text": "proc.name in(\"<NA>\" ,\"N/A\")",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "<NA>",
+          "N/A"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 259,
+        "rule": "PTRACE attached to process",
+        "text": "proc.name in(known_ptrace_binaries)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "known_ptrace_binaries"
+        }
+      },
+      {
+        "id": 263,
+        "rule": "PTRACE anti-debug attempt",
+        "text": "proc.name in(\"<NA>\" ,\"N/A\")",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "<NA>",
+          "N/A"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 266,
+        "rule": "Find AWS Credentials",
+        "text": "proc.name in(grep_binaries)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "grep",
+          "egrep",
+          "fgrep"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "grep_binaries"
+        }
+      },
+      {
+        "id": 272,
+        "rule": "Find AWS Credentials",
+        "text": "proc.name = \"find\"",
+        "field": "proc.name",
+        "op": "=",
+        "val": "find",
+        "dpu_candidate": false
+      },
+      {
+        "id": 279,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.name in(shell_binaries)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "ash",
+          "bash",
+          "csh",
+          "ksh",
+          "sh",
+          "tcsh",
+          "zsh",
+          "dash"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "shell_binaries"
+        }
+      },
+      {
+        "id": 281,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.name in(shell_binaries)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "ash",
+          "bash",
+          "csh",
+          "ksh",
+          "sh",
+          "tcsh",
+          "zsh",
+          "dash"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "shell_binaries"
+        }
+      },
+      {
+        "id": 283,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.name in(shell_binaries)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [
+          "ash",
+          "bash",
+          "csh",
+          "ksh",
+          "sh",
+          "tcsh",
+          "zsh",
+          "dash"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "shell_binaries"
+        }
+      },
+      {
+        "id": 314,
+        "rule": "Fileless execution via memfd_create",
+        "text": "proc.name in(known_memfd_execution_binaries)",
+        "field": "proc.name",
+        "op": "in",
+        "val": [],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "known_memfd_execution_binaries"
+        }
+      }
+    ],
+    "proc.duration": [
+      {
+        "id": 24,
+        "rule": "Read sensitive file trusted after startup",
+        "text": "proc.duration <= 5000000000",
+        "field": "proc.duration",
+        "op": "<=",
+        "val": "5000000000",
+        "dpu_candidate": false
+      }
+    ],
+    "evt.num": [
+      {
+        "id": 26,
+        "rule": "Read sensitive file trusted after startup",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 69,
+        "rule": "Read sensitive file untrusted",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 96,
+        "rule": "Run shell untrusted",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 99,
+        "rule": "Run shell untrusted",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 140,
+        "rule": "Run shell untrusted",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 148,
+        "rule": "System user interactive",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 156,
+        "rule": "Terminal shell in container",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 165,
+        "rule": "Contact K8S API Server From Container",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 186,
+        "rule": "Search Private Keys or Passwords",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 209,
+        "rule": "Clear Log Activities",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 213,
+        "rule": "Remove Bulk Data from Disk",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 231,
+        "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      },
+      {
+        "id": 293,
+        "rule": "Drop and execute new binary in container",
+        "text": "evt.num=0",
+        "field": "evt.num",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      }
+    ],
+    "proc.cmdline": [
+      {
+        "id": 38,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.cmdline contains ansible",
+        "field": "proc.cmdline",
+        "op": "contains",
+        "val": "ansible",
+        "dpu_candidate": true
+      },
+      {
+        "id": 58,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.cmdline startswith \"perl /opt/psa/admin/bin/plesk_agent_manager\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "perl /opt/psa/admin/bin/plesk_agent_manager",
+        "dpu_candidate": true
+      },
+      {
+        "id": 60,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.cmdline startswith \"perl /usr/bin/updmap\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "perl /usr/bin/updmap",
+        "dpu_candidate": true
+      },
+      {
+        "id": 61,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.cmdline startswith \"perl /opt/VRTSsfmh/bin/mh_driver.pl\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "perl /opt/VRTSsfmh/bin/mh_driver.pl",
+        "dpu_candidate": true
+      },
+      {
+        "id": 62,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.cmdline startswith \"perl /usr/share/centrifydc\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "perl /usr/share/centrifydc",
+        "dpu_candidate": true
+      },
+      {
+        "id": 103,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline in(known_shell_spawn_cmdlines)",
+        "field": "proc.cmdline",
+        "op": "in",
+        "val": [
+          "sh -c uname -p 2> /dev/null",
+          "sh -c uname -s 2>&1",
+          "sh -c uname -r 2>&1",
+          "sh -c uname -v 2>&1",
+          "sh -c uname -a 2>&1",
+          "sh -c ruby -v 2>&1",
+          "sh -c getconf CLK_TCK",
+          "sh -c getconf PAGESIZE",
+          "sh -c LC_ALL=C LANG=C /sbin/ldconfig -p 2>/dev/null",
+          "sh -c LANG=C /sbin/ldconfig -p 2>/dev/null",
+          "sh -c /sbin/ldconfig -p 2>/dev/null",
+          "sh -c stty -a 2>/dev/null",
+          "sh -c stty -a < /dev/tty",
+          "sh -c stty -g < /dev/tty",
+          "sh -c node index.js",
+          "sh -c node index",
+          "sh -c node ./src/start.js",
+          "sh -c node app.js",
+          "sh -c node -e \\\"require('nan')\\\"",
+          "sh -c node -e \\\"require('nan')\\\")",
+          "sh -c node $NODE_DEBUG_OPTION index.js ",
+          "sh -c crontab -l 2",
+          "sh -c lsb_release -a",
+          "sh -c lsb_release -is 2>/dev/null",
+          "sh -c whoami",
+          "sh -c node_modules/.bin/bower-installer",
+          "sh -c /bin/hostname -f 2> /dev/null",
+          "sh -c locale -a",
+          "sh -c  -t -i",
+          "sh -c openssl version",
+          "bash -c id -Gn kafadmin",
+          "sh -c /bin/sh -c 'date +%%s'",
+          "sh -c /usr/share/lighttpd/create-mime.conf.pl"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "known_shell_spawn_cmdlines"
+        }
+      },
+      {
+        "id": 106,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c curl\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c curl",
+        "dpu_candidate": true
+      },
+      {
+        "id": 107,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c nc\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c nc",
+        "dpu_candidate": true
+      },
+      {
+        "id": 109,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c /bin/consul-alerts\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c /bin/consul-alerts",
+        "dpu_candidate": true
+      },
+      {
+        "id": 111,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline contains \"/usr/sbin/nginx -c /etc/nginx/nginx.conf\"",
+        "field": "proc.cmdline",
+        "op": "contains",
+        "val": "/usr/sbin/nginx -c /etc/nginx/nginx.conf",
+        "dpu_candidate": true
+      },
+      {
+        "id": 113,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c /usr/local/bin/aws s3 cp\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c /usr/local/bin/aws s3 cp",
+        "dpu_candidate": true
+      },
+      {
+        "id": 115,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c serf\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c serf",
+        "dpu_candidate": true
+      },
+      {
+        "id": 116,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c kill -0 \"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c kill -0 ",
+        "dpu_candidate": true
+      },
+      {
+        "id": 124,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c /opt/splunkforwarder\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c /opt/splunkforwarder",
+        "dpu_candidate": true
+      },
+      {
+        "id": 126,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c envdir /etc/wal-e.d/env /usr/local/bin/wal-e\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c envdir /etc/wal-e.d/env /usr/local/bin/wal-e",
+        "dpu_candidate": true
+      },
+      {
+        "id": 127,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c envdir \\\"/run/etc/wal-e.d/env\\\" wal-g wal-push\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c envdir \\\"/run/etc/wal-e.d/env\\\" wal-g wal-push",
+        "dpu_candidate": true
+      },
+      {
+        "id": 129,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline contains \"redis-server.post-up.d\"",
+        "field": "proc.cmdline",
+        "op": "contains",
+        "val": "redis-server.post-up.d",
+        "dpu_candidate": true
+      },
+      {
+        "id": 130,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline contains \"redis-server.pre-up.d\"",
+        "field": "proc.cmdline",
+        "op": "contains",
+        "val": "redis-server.pre-up.d",
+        "dpu_candidate": true
+      },
+      {
+        "id": 132,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c exec ps\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c exec ps",
+        "dpu_candidate": true
+      },
+      {
+        "id": 133,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c exec inet_gethost\"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c exec inet_gethost",
+        "dpu_candidate": true
+      },
+      {
+        "id": 134,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline= \"sh -s unix:cmd\"",
+        "field": "proc.cmdline",
+        "op": "=",
+        "val": "sh -s unix:cmd",
+        "dpu_candidate": false
+      },
+      {
+        "id": 135,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline= \"sh -c exec /bin/sh -s unix:cmd 2>&1\"",
+        "field": "proc.cmdline",
+        "op": "=",
+        "val": "sh -c exec /bin/sh -s unix:cmd 2>&1",
+        "dpu_candidate": false
+      },
+      {
+        "id": 137,
+        "rule": "Run shell untrusted",
+        "text": "proc.cmdline startswith \"sh -c \"",
+        "field": "proc.cmdline",
+        "op": "startswith",
+        "val": "sh -c ",
+        "dpu_candidate": true
+      },
+      {
+        "id": 170,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "proc.cmdline contains \" -e\"",
+        "field": "proc.cmdline",
+        "op": "contains",
+        "val": " -e",
+        "dpu_candidate": true
+      },
+      {
+        "id": 171,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "proc.cmdline contains \" -c\"",
+        "field": "proc.cmdline",
+        "op": "contains",
+        "val": " -c",
+        "dpu_candidate": true
+      }
+    ],
+    "proc.aname[2]": [
+      {
+        "id": 40,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[2]=qualys-cloud-ag",
+        "field": "proc.aname[2]",
+        "op": "=",
+        "val": "qualys-cloud-ag",
+        "dpu_candidate": false
+      },
+      {
+        "id": 43,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[2]=chef_command_wr",
+        "field": "proc.aname[2]",
+        "op": "=",
+        "val": "chef_command_wr",
+        "dpu_candidate": false
+      },
+      {
+        "id": 45,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[2]=chef-client",
+        "field": "proc.aname[2]",
+        "op": "=",
+        "val": "chef-client",
+        "dpu_candidate": false
+      },
+      {
+        "id": 49,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[2] startswith google_accounts",
+        "field": "proc.aname[2]",
+        "op": "startswith",
+        "val": "google_accounts",
+        "dpu_candidate": true
+      },
+      {
+        "id": 65,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[2]=linux-bench",
+        "field": "proc.aname[2]",
+        "op": "=",
+        "val": "linux-bench",
+        "dpu_candidate": false
+      },
+      {
+        "id": 121,
+        "rule": "Run shell untrusted",
+        "text": "proc.aname[2] in(tfm-rake,tfm-ruby)",
+        "field": "proc.aname[2]",
+        "op": "in",
+        "val": [
+          "tfm-rake",
+          "tfm-ruby"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 128,
+        "rule": "Run shell untrusted",
+        "text": "proc.aname[2]=redis-server",
+        "field": "proc.aname[2]",
+        "op": "=",
+        "val": "redis-server",
+        "dpu_candidate": false
+      },
+      {
+        "id": 136,
+        "rule": "Run shell untrusted",
+        "text": "proc.aname[2]=rabbitmqctl",
+        "field": "proc.aname[2]",
+        "op": "=",
+        "val": "rabbitmqctl",
+        "dpu_candidate": false
+      }
+    ],
+    "proc.aname[3]": [
+      {
+        "id": 41,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[3]=qualys-cloud-ag",
+        "field": "proc.aname[3]",
+        "op": "=",
+        "val": "qualys-cloud-ag",
+        "dpu_candidate": false
+      },
+      {
+        "id": 44,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[3]=chef_command_wr",
+        "field": "proc.aname[3]",
+        "op": "=",
+        "val": "chef_command_wr",
+        "dpu_candidate": false
+      },
+      {
+        "id": 46,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[3]=chef-client",
+        "field": "proc.aname[3]",
+        "op": "=",
+        "val": "chef-client",
+        "dpu_candidate": false
+      },
+      {
+        "id": 50,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[3] startswith google_accounts",
+        "field": "proc.aname[3]",
+        "op": "startswith",
+        "val": "google_accounts",
+        "dpu_candidate": true
+      },
+      {
+        "id": 101,
+        "rule": "Run shell untrusted",
+        "text": "proc.aname[3]=docker-containe",
+        "field": "proc.aname[3]",
+        "op": "=",
+        "val": "docker-containe",
+        "dpu_candidate": false
+      }
+    ],
+    "proc.aname[4]": [
+      {
+        "id": 42,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[4]=qualys-cloud-ag",
+        "field": "proc.aname[4]",
+        "op": "=",
+        "val": "qualys-cloud-ag",
+        "dpu_candidate": false
+      }
+    ],
+    "proc.aname[1]": [
+      {
+        "id": 48,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.aname[1] startswith google_accounts",
+        "field": "proc.aname[1]",
+        "op": "startswith",
+        "val": "google_accounts",
+        "dpu_candidate": true
+      }
+    ],
+    "proc.args": [
+      {
+        "id": 54,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.args startswith \"-e\"",
+        "field": "proc.args",
+        "op": "startswith",
+        "val": "-e",
+        "dpu_candidate": true
+      },
+      {
+        "id": 55,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.args contains \"@pwd = getpwnam(\"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "@pwd = getpwnam(",
+        "dpu_candidate": true
+      },
+      {
+        "id": 56,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.args contains \"exec \"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "exec ",
+        "dpu_candidate": true
+      },
+      {
+        "id": 57,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.args contains \"/usr/bin/mandb\"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "/usr/bin/mandb",
+        "dpu_candidate": true
+      },
+      {
+        "id": 173,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "proc.args contains \"--sh-exec\"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "--sh-exec",
+        "dpu_candidate": true
+      },
+      {
+        "id": 174,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "proc.args contains \"--exec\"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "--exec",
+        "dpu_candidate": true
+      },
+      {
+        "id": 175,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "proc.args contains \"-e \"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "-e ",
+        "dpu_candidate": true
+      },
+      {
+        "id": 176,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "proc.args contains \"-c \"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "-c ",
+        "dpu_candidate": true
+      },
+      {
+        "id": 177,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "proc.args contains \"--lua-exec\"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "--lua-exec",
+        "dpu_candidate": true
+      },
+      {
+        "id": 181,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args icontains \"BEGIN PRIVATE\"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": "BEGIN PRIVATE",
+        "dpu_candidate": true
+      },
+      {
+        "id": 182,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args icontains \"BEGIN OPENSSH PRIVATE\"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": "BEGIN OPENSSH PRIVATE",
+        "dpu_candidate": true
+      },
+      {
+        "id": 183,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args icontains \"BEGIN RSA PRIVATE\"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": "BEGIN RSA PRIVATE",
+        "dpu_candidate": true
+      },
+      {
+        "id": 184,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args icontains \"BEGIN DSA PRIVATE\"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": "BEGIN DSA PRIVATE",
+        "dpu_candidate": true
+      },
+      {
+        "id": 185,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args icontains \"BEGIN EC PRIVATE\"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": "BEGIN EC PRIVATE",
+        "dpu_candidate": true
+      },
+      {
+        "id": 187,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args icontains \" pass \"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": " pass ",
+        "dpu_candidate": true
+      },
+      {
+        "id": 188,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args icontains \" ssh \"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": " ssh ",
+        "dpu_candidate": true
+      },
+      {
+        "id": 189,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args icontains \" user \"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": " user ",
+        "dpu_candidate": true
+      },
+      {
+        "id": 191,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args contains \"id_rsa\"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "id_rsa",
+        "dpu_candidate": true
+      },
+      {
+        "id": 192,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args contains \"id_dsa\"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "id_dsa",
+        "dpu_candidate": true
+      },
+      {
+        "id": 193,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args contains \"id_ed25519\"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "id_ed25519",
+        "dpu_candidate": true
+      },
+      {
+        "id": 194,
+        "rule": "Search Private Keys or Passwords",
+        "text": "proc.args contains \"id_ecdsa\"",
+        "field": "proc.args",
+        "op": "contains",
+        "val": "id_ecdsa",
+        "dpu_candidate": true
+      },
+      {
+        "id": 267,
+        "rule": "Find AWS Credentials",
+        "text": "proc.args icontains \"aws_access_key_id\"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": "aws_access_key_id",
+        "dpu_candidate": true
+      },
+      {
+        "id": 268,
+        "rule": "Find AWS Credentials",
+        "text": "proc.args icontains \"aws_secret_access_key\"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": "aws_secret_access_key",
+        "dpu_candidate": true
+      },
+      {
+        "id": 269,
+        "rule": "Find AWS Credentials",
+        "text": "proc.args icontains \"aws_session_token\"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": "aws_session_token",
+        "dpu_candidate": true
+      },
+      {
+        "id": 270,
+        "rule": "Find AWS Credentials",
+        "text": "proc.args icontains \"accesskeyid\"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": "accesskeyid",
+        "dpu_candidate": true
+      },
+      {
+        "id": 271,
+        "rule": "Find AWS Credentials",
+        "text": "proc.args icontains \"secretaccesskey\"",
+        "field": "proc.args",
+        "op": "icontains",
+        "val": "secretaccesskey",
+        "dpu_candidate": true
+      },
+      {
+        "id": 273,
+        "rule": "Find AWS Credentials",
+        "text": "proc.args endswith \".aws/credentials\"",
+        "field": "proc.args",
+        "op": "endswith",
+        "val": ".aws/credentials",
+        "dpu_candidate": true
+      },
+      {
+        "id": 280,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.args startswith \"-c /dev/shm\"",
+        "field": "proc.args",
+        "op": "startswith",
+        "val": "-c /dev/shm",
+        "dpu_candidate": true
+      },
+      {
+        "id": 282,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.args startswith \"-i /dev/shm\"",
+        "field": "proc.args",
+        "op": "startswith",
+        "val": "-i /dev/shm",
+        "dpu_candidate": true
+      },
+      {
+        "id": 284,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.args startswith \"/dev/shm\"",
+        "field": "proc.args",
+        "op": "startswith",
+        "val": "/dev/shm",
+        "dpu_candidate": true
+      },
+      {
+        "id": 286,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.args startswith \"./\"",
+        "field": "proc.args",
+        "op": "startswith",
+        "val": "./",
+        "dpu_candidate": true
+      }
+    ],
+    "proc.pcmdline": [
+      {
+        "id": 59,
+        "rule": "Read sensitive file untrusted",
+        "text": "proc.pcmdline startswith \"perl /opt/psa/admin/bin/plesk_agent_manager\"",
+        "field": "proc.pcmdline",
+        "op": "startswith",
+        "val": "perl /opt/psa/admin/bin/plesk_agent_manager",
+        "dpu_candidate": true
+      },
+      {
+        "id": 78,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains org.apache.zookeeper.server",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "org.apache.zookeeper.server",
+        "dpu_candidate": true
+      },
+      {
+        "id": 80,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains kafka.Kafka",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "kafka.Kafka",
+        "dpu_candidate": true
+      },
+      {
+        "id": 82,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains org.elasticsearch.bootstrap.Elasticsearch",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "org.elasticsearch.bootstrap.Elasticsearch",
+        "dpu_candidate": true
+      },
+      {
+        "id": 84,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains activemq.jar",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "activemq.jar",
+        "dpu_candidate": true
+      },
+      {
+        "id": 86,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains \"-Dcassandra.config.loader\"",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "-Dcassandra.config.loader",
+        "dpu_candidate": true
+      },
+      {
+        "id": 87,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains org.apache.cassandra.service.CassandraDaemon",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "org.apache.cassandra.service.CassandraDaemon",
+        "dpu_candidate": true
+      },
+      {
+        "id": 89,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains org.jboss",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "org.jboss",
+        "dpu_candidate": true
+      },
+      {
+        "id": 91,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains com.sun.enterprise.glassfish",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "com.sun.enterprise.glassfish",
+        "dpu_candidate": true
+      },
+      {
+        "id": 93,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains org.apache.hadoop",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "org.apache.hadoop",
+        "dpu_candidate": true
+      },
+      {
+        "id": 95,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains com.datastax",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "com.datastax",
+        "dpu_candidate": true
+      },
+      {
+        "id": 98,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains org.apache.catalina.startup.Bootstrap",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": "org.apache.catalina.startup.Bootstrap",
+        "dpu_candidate": true
+      },
+      {
+        "id": 122,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline startswith \"python3 /marathon-lb/marathon_lb.py\"",
+        "field": "proc.pcmdline",
+        "op": "startswith",
+        "val": "python3 /marathon-lb/marathon_lb.py",
+        "dpu_candidate": true
+      },
+      {
+        "id": 139,
+        "rule": "Run shell untrusted",
+        "text": "proc.pcmdline contains \" -jar -Dappdynamics\"",
+        "field": "proc.pcmdline",
+        "op": "contains",
+        "val": " -jar -Dappdynamics",
+        "dpu_candidate": true
+      }
+    ],
+    "container.id": [
+      {
+        "id": 70,
+        "rule": "Read sensitive file untrusted",
+        "text": "container.id != host",
+        "field": "container.id",
+        "op": "!=",
+        "val": "host",
+        "dpu_candidate": false
+      },
+      {
+        "id": 151,
+        "rule": "Terminal shell in container",
+        "text": "container.id != host",
+        "field": "container.id",
+        "op": "!=",
+        "val": "host",
+        "dpu_candidate": false
+      },
+      {
+        "id": 161,
+        "rule": "Contact K8S API Server From Container",
+        "text": "container.id != host",
+        "field": "container.id",
+        "op": "!=",
+        "val": "host",
+        "dpu_candidate": false
+      },
+      {
+        "id": 168,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "container.id != host",
+        "field": "container.id",
+        "op": "!=",
+        "val": "host",
+        "dpu_candidate": false
+      },
+      {
+        "id": 223,
+        "rule": "Packet socket created in container",
+        "text": "container.id != host",
+        "field": "container.id",
+        "op": "!=",
+        "val": "host",
+        "dpu_candidate": false
+      },
+      {
+        "id": 228,
+        "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+        "text": "container.id != host",
+        "field": "container.id",
+        "op": "!=",
+        "val": "host",
+        "dpu_candidate": false
+      },
+      {
+        "id": 234,
+        "rule": "Linux Kernel Module Injection Detected",
+        "text": "container.id != host",
+        "field": "container.id",
+        "op": "!=",
+        "val": "host",
+        "dpu_candidate": false
+      },
+      {
+        "id": 239,
+        "rule": "Debugfs Launched in Privileged Container",
+        "text": "container.id != host",
+        "field": "container.id",
+        "op": "!=",
+        "val": "host",
+        "dpu_candidate": false
+      },
+      {
+        "id": 246,
+        "rule": "Detect release_agent File Container Escapes",
+        "text": "container.id != host",
+        "field": "container.id",
+        "op": "!=",
+        "val": "host",
+        "dpu_candidate": false
+      },
+      {
+        "id": 290,
+        "rule": "Drop and execute new binary in container",
+        "text": "container.id != host",
+        "field": "container.id",
+        "op": "!=",
+        "val": "host",
+        "dpu_candidate": false
+      }
+    ],
+    "container.image.repository": [
+      {
+        "id": 71,
+        "rule": "Read sensitive file untrusted",
+        "text": "container.image.repository in(read_sensitive_file_images)",
+        "field": "container.image.repository",
+        "op": "in",
+        "val": [],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "read_sensitive_file_images"
+        }
+      },
+      {
+        "id": 163,
+        "rule": "Contact K8S API Server From Container",
+        "text": "container.image.repository in(gcr.io/google_containers/hyperkube-amd64, gcr.io/google_containers/kube2sky, docker.io/sysdig/sysdig, sysdig/sysdig, fluent/fluentd-kubernetes-daemonset, prom/prometheus, falco_containers, falco_no_driver_containers, ibm_cloud_containers, velero/velero, quay.io/jetstack/cert-manager-cainjector, weaveworks/kured, quay.io/prometheus-operator/prometheus-operator, registry.k8s.io/ingress-nginx/kube-webhook-certgen, quay.io/spotahome/redis-operator, registry.opensource.zalan.do/acid/postgres-operator, registry.opensource.zalan.do/acid/postgres-operator-ui, rabbitmqoperator/cluster-operator, quay.io/kubecost1/kubecost-cost-model, docker.io/bitnami/prometheus, docker.io/bitnami/kube-state-metrics, mcr.microsoft.com/oss/azure/aad-pod-identity/nmi)",
+        "field": "container.image.repository",
+        "op": "in",
+        "val": [
+          "gcr.io/google_containers/hyperkube-amd64",
+          "gcr.io/google_containers/kube2sky",
+          "docker.io/sysdig/sysdig",
+          "sysdig/sysdig",
+          "fluent/fluentd-kubernetes-daemonset",
+          "prom/prometheus",
+          "falcosecurity/falco",
+          "docker.io/falcosecurity/falco",
+          "public.ecr.aws/falcosecurity/falco",
+          "falcosecurity/falco-no-driver",
+          "docker.io/falcosecurity/falco-no-driver",
+          "public.ecr.aws/falcosecurity/falco-no-driver",
+          "icr.io/ext/sysdig/agent",
+          "registry.ng.bluemix.net/armada-master/metrics-server-amd64",
+          "registry.ng.bluemix.net/armada-master/olm",
+          "velero/velero",
+          "quay.io/jetstack/cert-manager-cainjector",
+          "weaveworks/kured",
+          "quay.io/prometheus-operator/prometheus-operator",
+          "registry.k8s.io/ingress-nginx/kube-webhook-certgen",
+          "quay.io/spotahome/redis-operator",
+          "registry.opensource.zalan.do/acid/postgres-operator",
+          "registry.opensource.zalan.do/acid/postgres-operator-ui",
+          "rabbitmqoperator/cluster-operator",
+          "quay.io/kubecost1/kubecost-cost-model",
+          "docker.io/bitnami/prometheus",
+          "docker.io/bitnami/kube-state-metrics",
+          "mcr.microsoft.com/oss/azure/aad-pod-identity/nmi"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "lists": [
+            "falco_containers",
+            "falco_no_driver_containers",
+            "ibm_cloud_containers"
+          ]
+        }
+      },
+      {
+        "id": 205,
+        "rule": "Clear Log Activities",
+        "text": "container.image.repository endswith \"splunk/fluentd-hec\"",
+        "field": "container.image.repository",
+        "op": "endswith",
+        "val": "splunk/fluentd-hec",
+        "dpu_candidate": true
+      },
+      {
+        "id": 206,
+        "rule": "Clear Log Activities",
+        "text": "container.image.repository endswith \"fluent/fluentd-kubernetes-daemonset\"",
+        "field": "container.image.repository",
+        "op": "endswith",
+        "val": "fluent/fluentd-kubernetes-daemonset",
+        "dpu_candidate": true
+      },
+      {
+        "id": 207,
+        "rule": "Clear Log Activities",
+        "text": "container.image.repository endswith \"openshift3/ose-logging-fluentd\"",
+        "field": "container.image.repository",
+        "op": "endswith",
+        "val": "openshift3/ose-logging-fluentd",
+        "dpu_candidate": true
+      },
+      {
+        "id": 208,
+        "rule": "Clear Log Activities",
+        "text": "container.image.repository endswith \"containernetworking/azure-npm\"",
+        "field": "container.image.repository",
+        "op": "endswith",
+        "val": "containernetworking/azure-npm",
+        "dpu_candidate": true
+      },
+      {
+        "id": 236,
+        "rule": "Linux Kernel Module Injection Detected",
+        "text": "container.image.repository in(allowed_container_images_loading_kernel_module)",
+        "field": "container.image.repository",
+        "op": "in",
+        "val": [],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "allowed_container_images_loading_kernel_module"
+        }
+      },
+      {
+        "id": 287,
+        "rule": "Execution from /dev/shm",
+        "text": "container.image.repository in(falco_privileged_images, trusted_images)",
+        "field": "container.image.repository",
+        "op": "in",
+        "val": [
+          "falco_containers",
+          "docker.io/calico/node",
+          "calico/node",
+          "docker.io/cloudnativelabs/kube-router",
+          "docker.io/docker/ucp-agent",
+          "docker.io/mesosphere/mesos-slave",
+          "docker.io/rook/toolbox",
+          "docker.io/sysdig/sysdig",
+          "gcr.io/google_containers/kube-proxy",
+          "gcr.io/google-containers/startup-script",
+          "gcr.io/projectcalico-org/node",
+          "gke.gcr.io/kube-proxy",
+          "gke.gcr.io/gke-metadata-server",
+          "gke.gcr.io/netd-amd64",
+          "gke.gcr.io/watcher-daemonset",
+          "gcr.io/google-containers/prometheus-to-sd",
+          "registry.k8s.io/ip-masq-agent-amd64",
+          "registry.k8s.io/kube-proxy",
+          "registry.k8s.io/prometheus-to-sd",
+          "quay.io/calico/node",
+          "sysdig/sysdig",
+          "sematext_images",
+          "registry.k8s.io/dns/k8s-dns-node-cache",
+          "mcr.microsoft.com/oss/kubernetes/kube-proxy"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "lists": [
+            "falco_privileged_images",
+            "trusted_images"
+          ]
+        }
+      },
+      {
+        "id": 292,
+        "rule": "Drop and execute new binary in container",
+        "text": "container.image.repository in(known_drop_and_execute_containers)",
+        "field": "container.image.repository",
+        "op": "in",
+        "val": [],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "known_drop_and_execute_containers"
+        }
+      }
+    ],
+    "evt.dir": [
+      {
+        "id": 73,
+        "rule": "Run shell untrusted",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 142,
+        "rule": "System user interactive",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 150,
+        "rule": "Terminal shell in container",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 158,
+        "rule": "Contact K8S API Server From Container",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 167,
+        "rule": "Netcat Remote Code Execution in Container",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 179,
+        "rule": "Search Private Keys or Passwords",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 211,
+        "rule": "Remove Bulk Data from Disk",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 215,
+        "rule": "Create Symlink Over Sensitive Files",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 219,
+        "rule": "Create Hardlink Over Sensitive Files",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 222,
+        "rule": "Packet socket created in container",
+        "text": "evt.dir=>",
+        "field": "evt.dir",
+        "op": "=",
+        "val": ">",
+        "dpu_candidate": false
+      },
+      {
+        "id": 227,
+        "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 233,
+        "rule": "Linux Kernel Module Injection Detected",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 238,
+        "rule": "Debugfs Launched in Privileged Container",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 252,
+        "rule": "PTRACE attached to process",
+        "text": "evt.dir=>",
+        "field": "evt.dir",
+        "op": "=",
+        "val": ">",
+        "dpu_candidate": false
+      },
+      {
+        "id": 261,
+        "rule": "PTRACE anti-debug attempt",
+        "text": "evt.dir=>",
+        "field": "evt.dir",
+        "op": "=",
+        "val": ">",
+        "dpu_candidate": false
+      },
+      {
+        "id": 265,
+        "rule": "Find AWS Credentials",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 275,
+        "rule": "Execution from /dev/shm",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 289,
+        "rule": "Drop and execute new binary in container",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 295,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 297,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      },
+      {
+        "id": 312,
+        "rule": "Fileless execution via memfd_create",
+        "text": "evt.dir=<",
+        "field": "evt.dir",
+        "op": "=",
+        "val": "<",
+        "dpu_candidate": false
+      }
+    ],
+    "proc.aname": [
+      {
+        "id": 76,
+        "rule": "Run shell untrusted",
+        "text": "proc.aname in(protected_shell_spawning_binaries)",
+        "field": "proc.aname",
+        "op": "in",
+        "val": [
+          "http_server_binaries",
+          "db_server_binaries",
+          "nosql_server_binaries",
+          "mail_binaries",
+          "fluentd",
+          "flanneld",
+          "splunkd",
+          "consul",
+          "smbd",
+          "runsv",
+          "PM2"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "protected_shell_spawning_binaries"
+        }
+      },
+      {
+        "id": 104,
+        "rule": "Run shell untrusted",
+        "text": "proc.aname in(unicorn_launche)",
+        "field": "proc.aname",
+        "op": "in",
+        "val": [
+          "unicorn_launche"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 114,
+        "rule": "Run shell untrusted",
+        "text": "proc.aname in(package_mgmt_binaries, needrestart)",
+        "field": "proc.aname",
+        "op": "in",
+        "val": [
+          "rpm_binaries",
+          "deb_binaries",
+          "update-alternat",
+          "gem",
+          "npm",
+          "python_package_managers",
+          "sane-utils.post",
+          "alternatives",
+          "chef-client",
+          "apk",
+          "snapd",
+          "needrestart"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "package_mgmt_binaries"
+        }
+      },
+      {
+        "id": 144,
+        "rule": "System user interactive",
+        "text": "proc.aname=sshd",
+        "field": "proc.aname",
+        "op": "=",
+        "val": "sshd",
+        "dpu_candidate": false
+      }
+    ],
+    "proc.pexe": [
+      {
+        "id": 77,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      },
+      {
+        "id": 79,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      },
+      {
+        "id": 81,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      },
+      {
+        "id": 83,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      },
+      {
+        "id": 85,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      },
+      {
+        "id": 88,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      },
+      {
+        "id": 90,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      },
+      {
+        "id": 92,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      },
+      {
+        "id": 94,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      },
+      {
+        "id": 97,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      },
+      {
+        "id": 138,
+        "rule": "Run shell untrusted",
+        "text": "proc.pexe endswith java",
+        "field": "proc.pexe",
+        "op": "endswith",
+        "val": "java",
+        "dpu_candidate": true
+      }
+    ],
+    "user.name": [
+      {
+        "id": 117,
+        "rule": "Run shell untrusted",
+        "text": "user.name=foreman",
+        "field": "user.name",
+        "op": "=",
+        "val": "foreman",
+        "dpu_candidate": false
+      },
+      {
+        "id": 143,
+        "rule": "System user interactive",
+        "text": "user.name in(bin, daemon, games, lp, mail, nobody, sshd, sync, uucp, www-data)",
+        "field": "user.name",
+        "op": "in",
+        "val": [
+          "bin",
+          "daemon",
+          "games",
+          "lp",
+          "mail",
+          "nobody",
+          "sshd",
+          "sync",
+          "uucp",
+          "www-data"
+        ],
+        "dpu_candidate": true
+      }
+    ],
+    "proc.aname[5]": [
+      {
+        "id": 119,
+        "rule": "Run shell untrusted",
+        "text": "proc.aname[5] in(tfm-rake,tfm-ruby)",
+        "field": "proc.aname[5]",
+        "op": "in",
+        "val": [
+          "tfm-rake",
+          "tfm-ruby"
+        ],
+        "dpu_candidate": true
+      }
+    ],
+    "proc.tty": [
+      {
+        "id": 153,
+        "rule": "Terminal shell in container",
+        "text": "proc.tty != 0",
+        "field": "proc.tty",
+        "op": "!=",
+        "val": "0",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.sip.name": [
+      {
+        "id": 162,
+        "rule": "Contact K8S API Server From Container",
+        "text": "fd.sip.name=\"kubernetes.default.svc.cluster.local\"",
+        "field": "fd.sip.name",
+        "op": "=",
+        "val": "kubernetes.default.svc.cluster.local",
+        "dpu_candidate": false
+      }
+    ],
+    "k8s.ns.name": [
+      {
+        "id": 164,
+        "rule": "Contact K8S API Server From Container",
+        "text": "k8s.ns.name = \"kube-system\"",
+        "field": "k8s.ns.name",
+        "op": "=",
+        "val": "kube-system",
+        "dpu_candidate": false
+      }
+    ],
+    "evt.is_open_write": [
+      {
+        "id": 196,
+        "rule": "Clear Log Activities",
+        "text": "evt.is_open_write=true",
+        "field": "evt.is_open_write",
+        "op": "=",
+        "val": "true",
+        "dpu_candidate": false
+      },
+      {
+        "id": 243,
+        "rule": "Detect release_agent File Container Escapes",
+        "text": "evt.is_open_write=true",
+        "field": "evt.is_open_write",
+        "op": "=",
+        "val": "true",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.filename": [
+      {
+        "id": 200,
+        "rule": "Clear Log Activities",
+        "text": "fd.filename in(log_files)",
+        "field": "fd.filename",
+        "op": "in",
+        "val": [
+          "syslog",
+          "auth.log",
+          "secure",
+          "kern.log",
+          "cron",
+          "user.log",
+          "dpkg.log",
+          "last.log",
+          "yum.log",
+          "access_log",
+          "mysql.log",
+          "mysqld.log"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "log_files"
+        }
+      }
+    ],
+    "evt.arg.flags": [
+      {
+        "id": 201,
+        "rule": "Clear Log Activities",
+        "text": "evt.arg.flags contains \"O_TRUNC\"",
+        "field": "evt.arg.flags",
+        "op": "contains",
+        "val": "O_TRUNC",
+        "dpu_candidate": true
+      }
+    ],
+    "evt.arg.target": [
+      {
+        "id": 216,
+        "rule": "Create Symlink Over Sensitive Files",
+        "text": "evt.arg.target in(sensitive_file_names)",
+        "field": "evt.arg.target",
+        "op": "in",
+        "val": [
+          "/etc/shadow",
+          "/etc/sudoers",
+          "/etc/pam.conf",
+          "/etc/security/pwquality.conf"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "sensitive_file_names"
+        }
+      },
+      {
+        "id": 217,
+        "rule": "Create Symlink Over Sensitive Files",
+        "text": "evt.arg.target in(sensitive_directory_names)",
+        "field": "evt.arg.target",
+        "op": "in",
+        "val": [
+          "/",
+          "/etc",
+          "/etc/",
+          "/root",
+          "/root/"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "sensitive_directory_names"
+        }
+      }
+    ],
+    "evt.arg.oldpath": [
+      {
+        "id": 220,
+        "rule": "Create Hardlink Over Sensitive Files",
+        "text": "evt.arg.oldpath in(sensitive_file_names)",
+        "field": "evt.arg.oldpath",
+        "op": "in",
+        "val": [
+          "/etc/shadow",
+          "/etc/sudoers",
+          "/etc/pam.conf",
+          "/etc/security/pwquality.conf"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "sensitive_file_names"
+        }
+      }
+    ],
+    "evt.arg.domain": [
+      {
+        "id": 224,
+        "rule": "Packet socket created in container",
+        "text": "evt.arg.domain contains AF_PACKET",
+        "field": "evt.arg.domain",
+        "op": "contains",
+        "val": "AF_PACKET",
+        "dpu_candidate": true
+      }
+    ],
+    "evt.rawres": [
+      {
+        "id": 229,
+        "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+        "text": "evt.rawres in(0, 1, 2)",
+        "field": "evt.rawres",
+        "op": "in",
+        "val": [
+          "0",
+          "1",
+          "2"
+        ],
+        "dpu_candidate": true
+      },
+      {
+        "id": 306,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "evt.rawres >= 0",
+        "field": "evt.rawres",
+        "op": ">=",
+        "val": "0",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.type": [
+      {
+        "id": 230,
+        "rule": "Redirect STDOUT/STDIN to Network Connection in Container",
+        "text": "fd.type in(\"ipv4\" , \"ipv6\")",
+        "field": "fd.type",
+        "op": "in",
+        "val": [
+          "ipv4",
+          "ipv6"
+        ],
+        "dpu_candidate": true
+      }
+    ],
+    "thread.cap_effective": [
+      {
+        "id": 235,
+        "rule": "Linux Kernel Module Injection Detected",
+        "text": "thread.cap_effective icontains sys_module",
+        "field": "thread.cap_effective",
+        "op": "icontains",
+        "val": "sys_module",
+        "dpu_candidate": true
+      },
+      {
+        "id": 249,
+        "rule": "Detect release_agent File Container Escapes",
+        "text": "thread.cap_effective contains CAP_DAC_OVERRIDE",
+        "field": "thread.cap_effective",
+        "op": "contains",
+        "val": "CAP_DAC_OVERRIDE",
+        "dpu_candidate": true
+      },
+      {
+        "id": 250,
+        "rule": "Detect release_agent File Container Escapes",
+        "text": "thread.cap_effective contains CAP_SYS_ADMIN",
+        "field": "thread.cap_effective",
+        "op": "contains",
+        "val": "CAP_SYS_ADMIN",
+        "dpu_candidate": true
+      }
+    ],
+    "container.privileged": [
+      {
+        "id": 240,
+        "rule": "Debugfs Launched in Privileged Container",
+        "text": "container.privileged=true",
+        "field": "container.privileged",
+        "op": "=",
+        "val": "true",
+        "dpu_candidate": false
+      }
+    ],
+    "user.uid": [
+      {
+        "id": 248,
+        "rule": "Detect release_agent File Container Escapes",
+        "text": "user.uid=0",
+        "field": "user.uid",
+        "op": "=",
+        "val": "0",
+        "dpu_candidate": false
+      }
+    ],
+    "evt.arg.request": [
+      {
+        "id": 253,
+        "rule": "PTRACE attached to process",
+        "text": "evt.arg.request contains PTRACE_POKETEXT",
+        "field": "evt.arg.request",
+        "op": "contains",
+        "val": "PTRACE_POKETEXT",
+        "dpu_candidate": true
+      },
+      {
+        "id": 254,
+        "rule": "PTRACE attached to process",
+        "text": "evt.arg.request contains PTRACE_POKEDATA",
+        "field": "evt.arg.request",
+        "op": "contains",
+        "val": "PTRACE_POKEDATA",
+        "dpu_candidate": true
+      },
+      {
+        "id": 255,
+        "rule": "PTRACE attached to process",
+        "text": "evt.arg.request contains PTRACE_ATTACH",
+        "field": "evt.arg.request",
+        "op": "contains",
+        "val": "PTRACE_ATTACH",
+        "dpu_candidate": true
+      },
+      {
+        "id": 256,
+        "rule": "PTRACE attached to process",
+        "text": "evt.arg.request contains PTRACE_SEIZE",
+        "field": "evt.arg.request",
+        "op": "contains",
+        "val": "PTRACE_SEIZE",
+        "dpu_candidate": true
+      },
+      {
+        "id": 257,
+        "rule": "PTRACE attached to process",
+        "text": "evt.arg.request contains PTRACE_SETREGS",
+        "field": "evt.arg.request",
+        "op": "contains",
+        "val": "PTRACE_SETREGS",
+        "dpu_candidate": true
+      },
+      {
+        "id": 262,
+        "rule": "PTRACE anti-debug attempt",
+        "text": "evt.arg.request contains PTRACE_TRACEME",
+        "field": "evt.arg.request",
+        "op": "contains",
+        "val": "PTRACE_TRACEME",
+        "dpu_candidate": true
+      }
+    ],
+    "proc.exe": [
+      {
+        "id": 276,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.exe startswith \"/dev/shm/\"",
+        "field": "proc.exe",
+        "op": "startswith",
+        "val": "/dev/shm/",
+        "dpu_candidate": true
+      },
+      {
+        "id": 278,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.exe startswith \"./\"",
+        "field": "proc.exe",
+        "op": "startswith",
+        "val": "./",
+        "dpu_candidate": true
+      },
+      {
+        "id": 308,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "proc.exe endswith ssh",
+        "field": "proc.exe",
+        "op": "endswith",
+        "val": "ssh",
+        "dpu_candidate": true
+      }
+    ],
+    "proc.cwd": [
+      {
+        "id": 277,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.cwd startswith \"/dev/shm/\"",
+        "field": "proc.cwd",
+        "op": "startswith",
+        "val": "/dev/shm/",
+        "dpu_candidate": true
+      },
+      {
+        "id": 285,
+        "rule": "Execution from /dev/shm",
+        "text": "proc.cwd startswith \"/dev/shm/\"",
+        "field": "proc.cwd",
+        "op": "startswith",
+        "val": "/dev/shm/",
+        "dpu_candidate": true
+      }
+    ],
+    "proc.is_exe_upper_layer": [
+      {
+        "id": 291,
+        "rule": "Drop and execute new binary in container",
+        "text": "proc.is_exe_upper_layer=true",
+        "field": "proc.is_exe_upper_layer",
+        "op": "=",
+        "val": "true",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.l4proto": [
+      {
+        "id": 298,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "fd.l4proto != tcp",
+        "field": "fd.l4proto",
+        "op": "!=",
+        "val": "tcp",
+        "dpu_candidate": false
+      },
+      {
+        "id": 309,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "fd.l4proto=tcp",
+        "field": "fd.l4proto",
+        "op": "=",
+        "val": "tcp",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.connected": [
+      {
+        "id": 299,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "fd.connected=false",
+        "field": "fd.connected",
+        "op": "=",
+        "val": "false",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.name_changed": [
+      {
+        "id": 300,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "fd.name_changed=true",
+        "field": "fd.name_changed",
+        "op": "=",
+        "val": "true",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.ip": [
+      {
+        "id": 303,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "fd.ip != \"0.0.0.0\"",
+        "field": "fd.ip",
+        "op": "!=",
+        "val": "0.0.0.0",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.net": [
+      {
+        "id": 304,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "fd.net != \"127.0.0.0/8\"",
+        "field": "fd.net",
+        "op": "!=",
+        "val": "127.0.0.0/8",
+        "dpu_candidate": false
+      }
+    ],
+    "fd.snet": [
+      {
+        "id": 305,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "fd.snet in(rfc_1918_addresses)",
+        "field": "fd.snet",
+        "op": "in",
+        "val": [
+          "10.0.0.0/8",
+          "172.16.0.0/12",
+          "192.168.0.0/16"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "rfc_1918_addresses"
+        }
+      }
+    ],
+    "fd.sport": [
+      {
+        "id": 310,
+        "rule": "Disallowed SSH Connection Non Standard Port",
+        "text": "fd.sport in(ssh_non_standard_ports)",
+        "field": "fd.sport",
+        "op": "in",
+        "val": [
+          "80",
+          "8080",
+          "88",
+          "443",
+          "8443",
+          "53",
+          "4444"
+        ],
+        "dpu_candidate": true,
+        "meta": {
+          "list": "ssh_non_standard_ports"
+        }
+      }
+    ],
+    "proc.is_exe_from_memfd": [
+      {
+        "id": 313,
+        "rule": "Fileless execution via memfd_create",
+        "text": "proc.is_exe_from_memfd=true",
+        "field": "proc.is_exe_from_memfd",
+        "op": "=",
+        "val": "true",
+        "dpu_candidate": false
+      }
+    ]
+  }
+}
